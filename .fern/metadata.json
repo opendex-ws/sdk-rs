@@ -1,0 +1,9 @@
+{
+  "cliVersion": "*",
+  "generatorName": "fernapi/fern-rust-sdk",
+  "generatorVersion": "latest",
+  "generatorConfig": {
+    "generateWebSocketClients": true
+  },
+  "invokedBy": "manual"
+}
