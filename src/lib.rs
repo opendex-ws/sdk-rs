@@ -5,7 +5,7 @@
 //! ## Getting Started
 //!
 //! ```rust
-//! use drakula_trade_api::prelude::*;
+//! use opendex_api::prelude::*;
 //!
 //! #[tokio::main]
 //! async fn main() {

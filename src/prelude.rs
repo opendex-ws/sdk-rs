@@ -1,7 +1,7 @@
 //! Prelude module for convenient imports
 //!
 //! This module re-exports the most commonly used types and traits.
-//! Import it with: `use drakula_trade_api::prelude::*;`
+//! Import it with: `use opendex_api::prelude::*;`
 
 // Client and configuration
 pub use crate::config::ClientConfig;

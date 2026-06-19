@@ -1,9 +1,9 @@
-# DrakulaTrade Rust Library
+# OpenDexTrade Rust Library
 
-[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=DrakulaTrade%2FRust)
-[![crates.io shield](https://img.shields.io/crates/v/drakula_trade_api)](https://crates.io/crates/drakula_trade_api)
+[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=OpenDexTrade%2FRust)
+[![crates.io shield](https://img.shields.io/crates/v/opendex_api)](https://crates.io/crates/opendex_api)
 
-The DrakulaTrade Rust library provides convenient access to the DrakulaTrade APIs from Rust.
+The OpenDexTrade Rust library provides convenient access to the OpenDexTrade APIs from Rust.
 
 ## Table of Contents
 
@@ -25,13 +25,13 @@ Add this to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-drakula_trade_api = "0.1.0"
+opendex_api = "0.1.0"
 ```
 
 Or install via cargo:
 
 ```sh
-cargo add drakula_trade_api
+cargo add opendex_api
 ```
 
 ## Reference
@@ -43,7 +43,7 @@ A full reference for this library is available [here](./reference.md).
 Instantiate and use the client with the following:
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -137,7 +137,7 @@ match client.autobuy_v2.autobuy_create_bot(None)?.await {
 The SDK exports all request types as Rust structs. Simply import them from the crate to access them:
 
 ```rust
-use drakula_trade_api::prelude::{*};
+use opendex_api::prelude::{*};
 
 let request = UpdateWalletSelectedRequest {
     ...

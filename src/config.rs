@@ -31,7 +31,7 @@ impl Default for ClientConfig {
                 ("X-Fern-Language".to_string(), "Rust".to_string()),
                 (
                     "X-Fern-SDK-Name".to_string(),
-                    "drakula_trade_api".to_string(),
+                    "opendex_api".to_string(),
                 ),
                 ("X-Fern-SDK-Version".to_string(), "0.1.0".to_string()),
             ]),

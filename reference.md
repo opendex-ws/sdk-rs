@@ -13,7 +13,7 @@
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -48,7 +48,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -123,7 +123,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -158,7 +158,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -290,7 +290,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -343,7 +343,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -396,7 +396,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -488,7 +488,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -547,7 +547,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -600,7 +600,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -665,7 +665,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -724,7 +724,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -787,7 +787,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -848,7 +848,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -920,7 +920,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -995,7 +995,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -1070,7 +1070,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -1105,7 +1105,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -1171,7 +1171,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -1238,7 +1238,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -1331,7 +1331,7 @@ Covers all caller types: built-in callers, user-connected Telegram chats, custom
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -1511,7 +1511,7 @@ Unauthenticated requests always return built-in callers regardless of this flag.
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -1577,7 +1577,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -1643,7 +1643,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -1709,7 +1709,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -1776,7 +1776,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -1811,7 +1811,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -1939,7 +1939,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -1992,7 +1992,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -2045,7 +2045,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -2121,7 +2121,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -2180,7 +2180,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -2233,7 +2233,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -2298,7 +2298,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -2357,7 +2357,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -2420,7 +2420,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -2481,7 +2481,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -2553,7 +2553,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -2628,7 +2628,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -2703,7 +2703,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -2738,7 +2738,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -2804,7 +2804,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -2870,7 +2870,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -2905,7 +2905,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -2981,7 +2981,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -3052,7 +3052,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -3120,7 +3120,7 @@ Returns the user's autobuy and copytrade bots, aggregate stats per bot, source c
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -3169,7 +3169,7 @@ Returns the first page of each bonding-curve phase (new, graduating, graduated) 
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -3218,7 +3218,7 @@ Returns the first page of each scanner tab (new, hot, volume, gainers) using def
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -3267,7 +3267,7 @@ Aggregates token info, stats, trades, traders, holders, candles, dev tokens, saf
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -3346,7 +3346,7 @@ Returns the first page of active and completed trades, the user's trade config p
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -3395,7 +3395,7 @@ Aggregates profile (stats, PnL, rank), wallets, favourites, trade config presets
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -3444,7 +3444,7 @@ Returns the authenticated user's connected wallets with per-token balances, the 
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -3495,7 +3495,7 @@ The `x-org-id` header is injected by the gateway based on the request domain —
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -3576,7 +3576,7 @@ Returns the watchlist feed for each tab (callers, copy-trade, telegram, user-lis
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -3612,7 +3612,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -3656,7 +3656,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -3691,7 +3691,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -3757,7 +3757,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -3795,7 +3795,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -3853,7 +3853,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -3888,7 +3888,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -3946,7 +3946,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -4004,7 +4004,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -4049,7 +4049,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -4998,7 +4998,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -5947,7 +5947,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -6896,7 +6896,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -7845,7 +7845,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -7969,7 +7969,7 @@ Returns bonding-curve (meme) tokens filtered by lifecycle phase. Any supplied fi
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -8927,7 +8927,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -9877,7 +9877,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -9912,7 +9912,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -9947,7 +9947,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -10008,7 +10008,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -10058,7 +10058,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -10181,7 +10181,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -10234,7 +10234,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -10284,7 +10284,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -10342,7 +10342,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -10377,7 +10377,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -10453,7 +10453,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -10503,7 +10503,7 @@ Proxied token image with CDN fallback chain. Responses are cached for 10 minutes
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -10568,7 +10568,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -10629,7 +10629,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -10690,7 +10690,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -10774,7 +10774,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -10877,7 +10877,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -10938,7 +10938,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -11022,7 +11022,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -11083,7 +11083,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -11144,7 +11144,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -11205,7 +11205,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -11297,7 +11297,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -11422,7 +11422,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -11507,7 +11507,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -11592,7 +11592,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -11713,7 +11713,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -11780,7 +11780,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -11880,7 +11880,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -11930,7 +11930,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -11980,7 +11980,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -12030,7 +12030,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -12089,7 +12089,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -12148,7 +12148,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -12211,7 +12211,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -12272,7 +12272,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -12345,7 +12345,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -12411,7 +12411,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -12458,7 +12458,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -12521,7 +12521,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -12575,7 +12575,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -12641,7 +12641,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -12708,7 +12708,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -12769,7 +12769,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -12835,7 +12835,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -12901,7 +12901,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -12936,7 +12936,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -12994,7 +12994,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -13052,7 +13052,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -13087,7 +13087,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -13151,7 +13151,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -13186,7 +13186,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -13235,7 +13235,7 @@ Creates a new trade config preset. Max 10 configs per user. If `default` is `tru
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -13327,7 +13327,7 @@ Returns the trade config marked as `default: true`, if one exists. The default c
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -13376,7 +13376,7 @@ Updates an existing trade config. All fields are optional — only provided fiel
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -13459,7 +13459,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -13512,7 +13512,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -13594,7 +13594,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -13652,7 +13652,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -13705,7 +13705,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -13758,7 +13758,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -13812,7 +13812,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -13989,7 +13989,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -14065,7 +14065,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -14149,7 +14149,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -14252,7 +14252,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -14337,7 +14337,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -14431,7 +14431,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
@@ -14579,7 +14579,7 @@ async fn main() {
 <dd>
 
 ```rust
-use drakula_trade_api::prelude::*;
+use opendex_api::prelude::*;
 
 #[tokio::main]
 async fn main() {
