@@ -98,7 +98,8 @@ let swaps = bootstrap_token_swaps(
 ```
 
 Realtime lives under `opendex::realtime`. The REST transport is used for snapshot
-bootstrap, auth callbacks, and pagination.
+bootstrap, auth callbacks, and pagination. With `--features websocket`, the built-in
+transport supports both `ws://` and `wss://` using rustls and bundled WebPKI roots.
 
 ## Test
 

@@ -55,47 +55,74 @@ pub fn is_plain_object(value: &Value) -> bool {
 /// A bare field name (for example `state.nextCursor`) is treated as a path
 /// without the `$` root marker. Roots other than `$` are resolved by the caller.
 pub fn get_path(root: &Value, path: &str) -> Option<Value> {
+    get_path_ref(root, path).cloned()
+}
+
+/// Borrowing path lookup used by the reducer hot path. It avoids cloning every
+/// intermediate value and allocating a normalized path string.
+pub fn get_path_ref<'a>(root: &'a Value, path: &str) -> Option<&'a Value> {
     if path.is_empty() {
         return None;
     }
-    let normalized: String =
-        if path.starts_with('$') || path.starts_with('.') || path.starts_with('[') {
-            path.to_string()
-        } else {
-            format!(".{path}")
+    let mut rest = path;
+    if let Some(stripped) = rest.strip_prefix('$') {
+        rest = stripped;
+    }
+    rest = rest.strip_prefix('.').unwrap_or(rest);
+    if rest.is_empty() {
+        return None;
+    }
+
+    if !rest.contains('.') && !rest.contains('[') {
+        if let Some(object) = root.as_object() {
+            return object.get(rest);
+        }
+        if let Some(items) = root.as_array() {
+            return rest
+                .parse::<usize>()
+                .ok()
+                .and_then(|index| items.get(index));
+        }
+        return None;
+    }
+
+    let bytes = rest.as_bytes();
+    let mut current = root;
+    let mut index = 0usize;
+    if !rest.starts_with('.') && !rest.starts_with('[') {
+        let end = rest.find(['.', '[']).unwrap_or(rest.len());
+        let key = &rest[..end];
+        current = match current {
+            Value::Object(map) => map.get(key)?,
+            Value::Array(items) => items.get(key.parse::<usize>().ok()?)?,
+            _ => return None,
         };
-
-    let chars: Vec<char> = normalized.chars().collect();
-    let mut index = if chars.first() == Some(&'$') { 1 } else { 0 };
-    let mut current = root.clone();
-
-    while index < chars.len() {
-        match chars[index] {
-            '.' => {
+        index = end;
+    }
+    while index < bytes.len() {
+        match bytes[index] {
+            b'.' => {
                 index += 1;
                 let start = index;
-                while index < chars.len() && chars[index] != '.' && chars[index] != '[' {
+                while index < bytes.len() && bytes[index] != b'.' && bytes[index] != b'[' {
                     index += 1;
                 }
                 if start == index {
                     return None;
                 }
-                let key: String = chars[start..index].iter().collect();
-                current = match &current {
-                    Value::Object(map) => map.get(&key)?.clone(),
-                    Value::Array(items) => {
-                        let position: usize = key.parse().ok()?;
-                        items.get(position)?.clone()
-                    }
+                let key = &rest[start..index];
+                current = match current {
+                    Value::Object(map) => map.get(key)?,
+                    Value::Array(items) => items.get(key.parse::<usize>().ok()?)?,
                     _ => return None,
                 };
             }
-            '[' => {
-                let end = chars[index..].iter().position(|c| *c == ']')? + index;
-                let key: String = chars[index + 1..end].iter().collect();
-                let position: usize = key.parse().ok()?;
-                current = match &current {
-                    Value::Array(items) => items.get(position)?.clone(),
+            b'[' => {
+                let end = rest[index..].find(']')? + index;
+                let key = &rest[index + 1..end];
+                let position = key.parse::<usize>().ok()?;
+                current = match current {
+                    Value::Array(items) => items.get(position)?,
                     _ => return None,
                 };
                 index = end + 1;
@@ -129,32 +156,33 @@ pub fn render_key(template: &str, row: &Value) -> Option<String> {
         return None;
     }
     if !template.contains('{') {
-        return scalar_key(&get_path(row, template)?);
+        return scalar_key(get_path_ref(row, template)?);
     }
 
-    let chars: Vec<char> = template.chars().collect();
+    let bytes = template.as_bytes();
     let mut out = String::new();
-    let mut index = 0;
-    while index < chars.len() {
-        match chars[index] {
-            '{' if chars.get(index + 1) == Some(&'{') => {
+    let mut index = 0usize;
+    while index < bytes.len() {
+        match bytes[index] {
+            b'{' if bytes.get(index + 1) == Some(&b'{') => {
                 out.push('{');
                 index += 2;
             }
-            '}' if chars.get(index + 1) == Some(&'}') => {
+            b'}' if bytes.get(index + 1) == Some(&b'}') => {
                 out.push('}');
                 index += 2;
             }
-            '{' => {
-                let end = chars[index + 1..].iter().position(|c| *c == '}')? + index + 1;
-                let field: String = chars[index + 1..end].iter().collect();
-                let value = get_path(row, &field)?;
-                out.push_str(&scalar_key(&value)?);
+            b'{' => {
+                let end = template[index + 1..].find('}')? + index + 1;
+                let field = &template[index + 1..end];
+                let value = get_path_ref(row, field)?;
+                out.push_str(&scalar_key(value)?);
                 index = end + 1;
             }
-            other => {
-                out.push(other);
-                index += 1;
+            _ => {
+                let character = template[index..].chars().next()?;
+                out.push(character);
+                index += character.len_utf8();
             }
         }
     }

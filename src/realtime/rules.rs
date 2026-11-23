@@ -11,7 +11,7 @@ use crate::realtime::canonical::{
 use crate::realtime::protocol::{topic_matches, Frame};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -492,7 +492,7 @@ pub fn apply_rule_event_owned(
     let mut current = state;
     let mut rejected = 0;
     for operation in matching {
-        let application = apply_operation(&current, rule, &frame_value, operation);
+        let application = apply_operation_owned(current, rule, &frame_value, operation);
         current = application.state;
         rejected += application.rejected;
     }
@@ -559,6 +559,97 @@ pub fn seed_rule_state_selected(rule: &LiveRule, selected: &Value) -> Value {
     .state
 }
 
+fn upsert_rows(
+    rows: &mut Vec<Value>,
+    incoming: &[Value],
+    rule: &LiveRule,
+    operation: &RuleOperation,
+) -> usize {
+    let mut index: HashMap<String, usize> = HashMap::with_capacity(rows.len());
+    for (position, row) in rows.iter().enumerate() {
+        if let Some(key) = row_key(row, Some(rule), operation.key.as_deref()) {
+            index.entry(key).or_insert(position);
+        }
+    }
+    let mut rejected = 0usize;
+    for row in incoming {
+        let Some(key) = row_key(row, Some(rule), operation.key.as_deref()) else {
+            rejected += 1;
+            continue;
+        };
+        if let Some(position) = index.get(&key).copied() {
+            rows[position] = row.clone();
+        } else {
+            rows.insert(0, row.clone());
+            for value in index.values_mut() {
+                *value += 1;
+            }
+            index.insert(key, 0);
+        }
+    }
+    rejected
+}
+
+/// Fast path for an event operation that can take ownership of the current
+/// state. Upsert is the hot reducer path for scanner/watchlist pages; it moves
+/// the rows vector out instead of deep-cloning the page and the rows twice.
+fn apply_operation_owned(
+    state: Value,
+    rule: &LiveRule,
+    frame: &Value,
+    operation: &RuleOperation,
+) -> RuleApplication {
+    if operation.op != ReducerOperation::Upsert {
+        return apply_operation(&state, rule, frame, operation);
+    }
+    let rows_path = operation.rows.as_deref().or(rule.state.rows.as_deref());
+    let rows_value = rows_path.and_then(|path| get_path(frame, path));
+    let rows = rows_value.as_ref().and_then(Value::as_array);
+    let single_row;
+    let incoming: &[Value] = if let Some(rows) = rows {
+        rows
+    } else if let Some(path) = operation.row.as_deref() {
+        single_row = [get_path(frame, path).unwrap_or(Value::Null)];
+        &single_row
+    } else {
+        return RuleApplication { state, rejected: 1 };
+    };
+    let mut rejected = 0usize;
+    match rule.state.kind {
+        StateKind::Page => {
+            let mut page = match state {
+                Value::Object(page) => page,
+                _ => Map::new(),
+            };
+            let mut next = match page.remove("rows") {
+                Some(Value::Array(rows)) => rows,
+                _ => Vec::new(),
+            };
+            rejected += upsert_rows(&mut next, incoming, rule, operation);
+            page.insert(
+                "rows".into(),
+                Value::Array(cap_rows(next, rule.state.cap, true)),
+            );
+            RuleApplication {
+                state: Value::Object(page),
+                rejected,
+            }
+        }
+        StateKind::Collection => {
+            let mut next = match state {
+                Value::Array(rows) => rows,
+                _ => Vec::new(),
+            };
+            rejected += upsert_rows(&mut next, incoming, rule, operation);
+            RuleApplication {
+                state: Value::Array(cap_rows(next, rule.state.cap, true)),
+                rejected,
+            }
+        }
+        _ => RuleApplication { state, rejected: 0 },
+    }
+}
+
 fn apply_operation(
     state: &Value,
     rule: &LiveRule,
@@ -617,16 +708,7 @@ fn apply_operation(
             match kind {
                 StateKind::Collection => {
                     let mut next = state.as_array().cloned().unwrap_or_default();
-                    for row in &incoming {
-                        let Some(key) = row_key(row, Some(rule), operation.key.as_deref()) else {
-                            rejected += 1;
-                            continue;
-                        };
-                        match find_row(&next, rule, operation.key.as_deref(), &key) {
-                            Some(index) => next[index] = row.clone(),
-                            None => next.insert(0, row.clone()),
-                        }
-                    }
+                    rejected += upsert_rows(&mut next, &incoming, rule, operation);
                     RuleApplication {
                         state: Value::Array(cap_rows(next, rule.state.cap, true)),
                         rejected,
@@ -639,16 +721,7 @@ fn apply_operation(
                         .and_then(Value::as_array)
                         .cloned()
                         .unwrap_or_default();
-                    for row in &incoming {
-                        let Some(key) = row_key(row, Some(rule), operation.key.as_deref()) else {
-                            rejected += 1;
-                            continue;
-                        };
-                        match find_row(&next, rule, operation.key.as_deref(), &key) {
-                            Some(index) => next[index] = row.clone(),
-                            None => next.insert(0, row.clone()),
-                        }
-                    }
+                    rejected += upsert_rows(&mut next, &incoming, rule, operation);
                     page.insert(
                         "rows".into(),
                         Value::Array(cap_rows(next, rule.state.cap, true)),

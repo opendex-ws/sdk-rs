@@ -15,7 +15,7 @@
 //! ```text
 //! OPENDEX_BASE_URL   REST base URL
 //! OPENDEX_TOKEN      JWT used by REST and the WebSocket
-//! OPENDEX_WS_URL     ws:// WebSocket URL
+//! OPENDEX_WS_URL     ws:// or wss:// WebSocket URL
 //! ```
 //!
 //! Optional:
@@ -32,8 +32,8 @@
 //! cargo run --features websocket --example realtime_agent
 //! ```
 //!
-//! The built-in transport currently supports `ws://`; production `wss://`
-//! requires a TLS-enabled transport adapter.
+//! Build with `--features websocket` for the built-in `ws://`/`wss://`
+//! transport.
 
 use opendex::api::types::{
     Chain, ScannerTokensRequest, ScannerView as ApiScannerView, TimeFrame as ApiTimeFrame,

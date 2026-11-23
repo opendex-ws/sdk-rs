@@ -16,6 +16,10 @@ use std::time::Duration;
 use tungstenite::stream::MaybeTlsStream;
 use tungstenite::{connect, Message};
 
+fn install_tls_provider() {
+    let _ = rustls::crypto::ring::default_provider().install_default();
+}
+
 const READ_POLL_INTERVAL: Duration = Duration::from_millis(25);
 
 /// One inbound frame or close notification from the socket thread.
@@ -61,10 +65,9 @@ impl InboundReceiver {
     }
 }
 
-/// Blocking `tungstenite` transport for `ws://` endpoints.
+/// Blocking `tungstenite` transport for `ws://` and `wss://` endpoints.
 ///
-/// `wss://` requires a TLS-enabled build and is intentionally not enabled by the
-/// small default dependency set.
+/// TLS uses rustls with bundled WebPKI roots; the `websocket` feature enables it.
 pub struct WebSocketTransport {
     outbound: Sender<Command>,
     inbound: InboundReceiver,
@@ -76,6 +79,7 @@ impl WebSocketTransport {
     /// Open a blocking WebSocket connection and start the reader thread.
     pub fn connect(url: impl Into<String>) -> Result<Self, TransportError> {
         let url = url.into();
+        install_tls_provider();
         let (outbound, commands) = mpsc::channel();
         let (inbound_tx, inbound_rx) = mpsc::channel();
         let (ready_tx, ready_rx) = mpsc::channel();

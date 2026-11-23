@@ -200,7 +200,7 @@ struct SubscriptionInner {
     request_id: Option<String>,
     sub_id: Option<String>,
     rule: Option<LiveRule>,
-    state: Value,
+    state: Rc<RefCell<Value>>,
     events: VecDeque<RealtimeEvent>,
     batches: VecDeque<RealtimeBatch>,
     resyncs: VecDeque<Value>,
@@ -245,7 +245,7 @@ impl Subscription {
                 request_id: None,
                 sub_id: None,
                 rule,
-                state: Value::Null,
+                state: Rc::new(RefCell::new(Value::Null)),
                 events: VecDeque::new(),
                 batches: VecDeque::new(),
                 resyncs: VecDeque::new(),
@@ -312,7 +312,8 @@ impl Subscription {
     /// Canonical managed state for the rule attached to this handle.
     pub fn canonical_snapshot(&self) -> Value {
         let inner = self.inner.borrow();
-        canonical_rule_state(&inner.state, inner.rule.as_ref())
+        let state = inner.state.borrow();
+        canonical_rule_state(&state, inner.rule.as_ref())
     }
 
     pub fn entry_key(&self) -> String {
@@ -343,7 +344,7 @@ impl Subscription {
         self.inner.borrow_mut().sub_id = sub_id;
     }
 
-    fn set_state(&self, state: Value, rule: Option<LiveRule>) {
+    fn set_state(&self, state: Rc<RefCell<Value>>, rule: Option<LiveRule>) {
         let mut inner = self.inner.borrow_mut();
         inner.state = state;
         inner.rule = rule;
@@ -806,6 +807,7 @@ struct Entry {
     key_params: Value,
     params: Value,
     rule: Option<LiveRule>,
+    state: Rc<RefCell<Value>>,
     request_id: Option<String>,
     pending_request_id: Option<String>,
     sub_id: Option<String>,
@@ -814,7 +816,6 @@ struct Entry {
     source_states: BTreeMap<String, Value>,
     ready: bool,
     handles: Vec<String>,
-    state: Value,
     queue: VecDeque<QueuedFrame>,
     flush_timer: Option<u64>,
     updating: Option<Updating>,
@@ -839,7 +840,9 @@ impl Entry {
         rule: Option<LiveRule>,
         generation: u64,
     ) -> Self {
-        let state = empty_state(rule.as_ref().map(|rule| rule.state.kind.as_str()));
+        let state = Rc::new(RefCell::new(empty_state(
+            rule.as_ref().map(|rule| rule.state.kind.as_str()),
+        )));
         let mut routing_topics = BTreeSet::new();
         routing_topics.insert(topic.clone());
         Self {
@@ -2585,9 +2588,10 @@ impl RealtimeSession {
     fn apply_event(&mut self, entry_key: &str, frame: &Frame) -> RealtimeEvent {
         let rejected = match self.entries.get_mut(entry_key) {
             Some(entry) => {
-                let state = std::mem::take(&mut entry.state);
+                let mut slot = entry.state.borrow_mut();
+                let state = std::mem::take(&mut *slot);
                 let application = apply_rule_event_owned(state, entry.rule.as_ref(), frame);
-                entry.state = application.state;
+                *slot = application.state;
                 application.rejected
             }
             None => return RealtimeEvent::from_frame(frame),
@@ -2614,7 +2618,7 @@ impl RealtimeSession {
         RealtimeEvent::from_frame(frame)
     }
 
-    fn deliver_events(&mut self, entry_key: &str, events: Vec<RealtimeEvent>) {
+    fn deliver_events(&mut self, entry_key: &str, mut events: Vec<RealtimeEvent>) {
         if events.is_empty() {
             return;
         }
@@ -2622,12 +2626,21 @@ impl RealtimeSession {
             let Some(entry) = self.entries.get(entry_key) else {
                 return;
             };
-            (entry.handles.clone(), entry.state.clone())
+            (entry.handles.clone(), entry.state.borrow().clone())
         };
         let batch = RealtimeBatch {
             events: events.clone(),
             state,
         };
+        if let [handle_id] = handle_ids.as_slice() {
+            if let Some(handle) = self.handles.get(handle_id) {
+                for event in events.drain(..) {
+                    handle.push_event(event);
+                }
+                handle.push_batch(batch);
+            }
+            return;
+        }
         for handle_id in handle_ids {
             if let Some(handle) = self.handles.get(&handle_id) {
                 for event in &events {
@@ -2647,7 +2660,7 @@ impl RealtimeSession {
         };
         for handle_id in self.entry_handle_ids(entry_key) {
             if let Some(handle) = self.handles.get(&handle_id) {
-                handle.set_state(state.clone(), rule.clone());
+                handle.set_state(Rc::clone(&state), rule.clone());
             }
         }
     }
@@ -2760,7 +2773,7 @@ impl RealtimeSession {
             None => seed_rule_state(&rule, &snapshot),
         };
         if let Some(entry) = self.entries.get_mut(entry_key) {
-            entry.state = state;
+            *entry.state.borrow_mut() = state;
             entry.bootstrapping = false;
             entry.bootstrapped = true;
         }
@@ -2874,7 +2887,7 @@ impl RealtimeSession {
             }
             ResyncStrategy::ResetOnly => {
                 if let Some(entry) = self.entries.get_mut(entry_key) {
-                    entry.state = empty_state(Some(rule.state.kind.as_str()));
+                    *entry.state.borrow_mut() = empty_state(Some(rule.state.kind.as_str()));
                     entry.resyncing = false;
                 }
                 self.sync_entry_state(entry_key);
@@ -2886,7 +2899,7 @@ impl RealtimeSession {
             ResyncStrategy::RefetchThenReplay | ResyncStrategy::DropAndRefetch => {
                 if strategy == ResyncStrategy::DropAndRefetch {
                     if let Some(entry) = self.entries.get_mut(entry_key) {
-                        entry.state = empty_state(Some(rule.state.kind.as_str()));
+                        *entry.state.borrow_mut() = empty_state(Some(rule.state.kind.as_str()));
                     }
                     self.sync_entry_state(entry_key);
                 }
@@ -2950,7 +2963,7 @@ impl RealtimeSession {
         };
         let state = seed_rule_state(&rule, &data);
         if let Some(entry) = self.entries.get_mut(&request.entry_key) {
-            entry.state = state;
+            *entry.state.borrow_mut() = state;
             entry.resyncing = false;
             entry.awaiting_snapshot = false;
         }
@@ -3070,10 +3083,11 @@ impl RealtimeSession {
         };
         for (name, source) in &rule.resync.params_from {
             let value = match source.as_str() {
-                Some(path) if path.starts_with("state.") => {
-                    crate::realtime::canonical::get_path(&entry.state, &path["state.".len()..])
-                        .unwrap_or(Value::Null)
-                }
+                Some(path) if path.starts_with("state.") => crate::realtime::canonical::get_path(
+                    &entry.state.borrow(),
+                    &path["state.".len()..],
+                )
+                .unwrap_or(Value::Null),
                 Some(path) if path.starts_with("params.") => crate::realtime::canonical::get_path(
                     &Value::Object(params.clone()),
                     &path["params.".len()..],

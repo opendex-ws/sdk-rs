@@ -53,8 +53,11 @@ fn main() {
             "event": "SCANNER_UPDATE",
             "data": {"tokens": rows(tick)},
         }));
-        session.flush_all();
+        if tick % 32 == 31 {
+            session.flush_all();
+        }
     }
+    session.flush_all();
     let elapsed = start.elapsed();
     println!(
         "RESULT {}",
