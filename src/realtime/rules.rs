@@ -571,6 +571,8 @@ fn upsert_rows(
             index.entry(key).or_insert(position);
         }
     }
+    let mut pending: Vec<Value> = Vec::with_capacity(incoming.len());
+    let mut pending_index: HashMap<String, usize> = HashMap::with_capacity(incoming.len());
     let mut rejected = 0usize;
     for row in incoming {
         let Some(key) = row_key(row, Some(rule), operation.key.as_deref()) else {
@@ -579,13 +581,19 @@ fn upsert_rows(
         };
         if let Some(position) = index.get(&key).copied() {
             rows[position] = row.clone();
-        } else {
-            rows.insert(0, row.clone());
-            for value in index.values_mut() {
-                *value += 1;
-            }
-            index.insert(key, 0);
+            continue;
         }
+        if let Some(position) = pending_index.get(&key).copied() {
+            pending[position] = row.clone();
+            continue;
+        }
+        pending_index.insert(key, pending.len());
+        pending.push(row.clone());
+    }
+    if !pending.is_empty() {
+        pending.reverse();
+        pending.extend(rows.drain(..));
+        *rows = pending;
     }
     rejected
 }
