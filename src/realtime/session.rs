@@ -20,7 +20,7 @@ use crate::realtime::protocol::{
     collect_topics, end_cursor_of, normalize_windows, window_id_of, AckWindow, Frame,
 };
 use crate::realtime::rules::{
-    apply_rule_event, canonical_rule_state, delivery_kind, seed_rule_state,
+    apply_rule_event_owned, canonical_rule_state, delivery_kind, seed_rule_state,
     seed_rule_state_selected, snapshot_key, DeliveryKind, LiveRule, OverflowPolicy,
     ReducerOperation, ResyncReason, ResyncStrategy,
 };
@@ -2583,18 +2583,17 @@ impl RealtimeSession {
     }
 
     fn apply_event(&mut self, entry_key: &str, frame: &Frame) -> RealtimeEvent {
-        let (rule, state) = {
-            let Some(entry) = self.entries.get(entry_key) else {
-                return RealtimeEvent::from_frame(frame);
-            };
-            (entry.rule.clone(), entry.state.clone())
+        let rejected = match self.entries.get_mut(entry_key) {
+            Some(entry) => {
+                let state = std::mem::take(&mut entry.state);
+                let application = apply_rule_event_owned(state, entry.rule.as_ref(), frame);
+                entry.state = application.state;
+                application.rejected
+            }
+            None => return RealtimeEvent::from_frame(frame),
         };
-        let application = apply_rule_event(&state, rule.as_ref(), frame);
-        if let Some(entry) = self.entries.get_mut(entry_key) {
-            entry.state = application.state.clone();
-        }
-        if application.rejected > 0 {
-            self.rejected_rows += application.rejected as u64;
+        if rejected > 0 {
+            self.rejected_rows += rejected as u64;
             let topic = self
                 .entries
                 .get(entry_key)
@@ -2606,7 +2605,7 @@ impl RealtimeSession {
                 "error": {
                     "category": "state",
                     "code": "STATE_INVALID",
-                    "message": format!("{} rows rejected", application.rejected),
+                    "message": format!("{} rows rejected", rejected),
                 }
             }));
         }

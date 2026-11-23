@@ -179,8 +179,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         &refreshed.token[..refreshed.token.len().min(12)]
     );
 
-    // The refreshed token belongs to the same user; rebuild the facade so the
-    // snapshot and exact-withdrawal helpers use it too.
-    let _sdk = OpenDexSdk::new(base_url, refreshed.token, api_key)?;
+    // The same facade rotates its REST/snapshot token while preserving config.
+    let _sdk = sdk.with_token(refreshed.token)?;
     Ok(())
 }

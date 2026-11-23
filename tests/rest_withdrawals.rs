@@ -119,3 +119,28 @@ async fn referral_create_withdrawal_sends_idempotency_key() {
     );
     assert!(request.contains("idempotency-key: idem-1"), "{request}");
 }
+
+#[tokio::test]
+async fn with_token_rotates_without_rebuilding_the_caller() {
+    let (base_url, handle) = spawn_server(
+        r#"{"transactionToSign":"tx","sourceAddress":"src","signatureModel":"server"}"#,
+    );
+    let sdk = OpenDexSdk::new(base_url, "old", "key").expect("sdk");
+    let rotated = sdk.with_token("new").expect("rotate");
+    rotated
+        .prepare_wallet_withdrawal_exact(&ExactWalletWithdrawRequest::native(
+            "0.01",
+            Chain::Sol,
+            ADDRESS,
+        ))
+        .await
+        .expect("prepare");
+    let request = handle.join().expect("join");
+    assert!(
+        request
+            .to_ascii_lowercase()
+            .contains("authorization: bearer new"),
+        "{request}"
+    );
+    assert!(!request.contains("Bearer old"), "{request}");
+}

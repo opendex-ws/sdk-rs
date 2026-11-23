@@ -6,8 +6,9 @@
 //! JSON number token, matching the wallet UI.
 
 use crate::api::types::{Chain, WalletWithdrawResponse};
-use crate::{ApiError, ClientConfig};
-use reqwest::Client;
+use crate::core::HttpClient;
+use crate::ApiError;
+use reqwest::Method;
 use serde_json::{json, Map};
 
 const EXACT_AMOUNT_SENTINEL: &str = "__OPENDEX_EXACT_AMOUNT__";
@@ -125,42 +126,17 @@ impl ExactWalletWithdrawRequest {
     }
 }
 
-/// Prepare a withdrawal with the SDK's base URL, bearer token, API key, and headers.
+/// Prepare a withdrawal with the generated REST transport.
+///
+/// The transport owns the base URL, bearer token, API key, custom headers,
+/// timeout, retries, and error mapping.
 pub async fn prepare_wallet_withdrawal_exact(
-    config: &ClientConfig,
-    http: &Client,
+    http: &HttpClient,
     request: &ExactWalletWithdrawRequest,
 ) -> Result<WalletWithdrawResponse, ApiError> {
     let body = request.body_json()?;
-    let mut builder = http
-        .post(format!(
-            "{}{WITHDRAW_PATH}",
-            config.base_url.trim_end_matches('/')
-        ))
-        .header(reqwest::header::CONTENT_TYPE, "application/json")
-        .body(body);
-
-    for (name, value) in &config.custom_headers {
-        builder = builder.header(name, value);
-    }
-    if let Some(token) = &config.token {
-        if !token.is_empty() {
-            builder = builder.bearer_auth(token);
-        }
-    }
-    if let Some(api_key) = &config.api_key {
-        if !api_key.is_empty() {
-            builder = builder.header("X-API-Key", api_key);
-        }
-    }
-
-    let response = builder.send().await.map_err(ApiError::Network)?;
-    let status = response.status();
-    let text = response.text().await.map_err(ApiError::Network)?;
-    if !status.is_success() {
-        return Err(ApiError::from_response(status.as_u16(), Some(&text)));
-    }
-    serde_json::from_str(&text).map_err(ApiError::Serialization)
+    http.execute_request_json_body(Method::POST, "v2/user/wallets/withdraw", body, None)
+        .await
 }
 
 fn validate_amount(amount: &str) -> Result<(), String> {

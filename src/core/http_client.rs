@@ -282,6 +282,39 @@ impl HttpClient {
         self.parse_response(response).await
     }
 
+    /// Execute a request with a pre-serialized JSON body.
+    ///
+    /// Use this for endpoints whose generated model cannot preserve a decimal
+    /// token exactly (for example the legacy wallet-withdraw `amount`). It still
+    /// uses the client's auth, API key, custom headers, timeout, and retries.
+    pub async fn execute_request_json_body<T>(
+        &self,
+        method: Method,
+        path: &str,
+        body: String,
+        options: Option<RequestOptions>,
+    ) -> Result<T, ApiError>
+    where
+        T: DeserializeOwned,
+    {
+        let url = join_url(&self.config.base_url, path);
+        let mut request = self
+            .client
+            .request(method, &url)
+            .header(reqwest::header::CONTENT_TYPE, "application/json")
+            .body(body);
+
+        if let Some(opts) = &options {
+            if !opts.additional_query_params.is_empty() {
+                request = request.query(&opts.additional_query_params);
+            }
+        }
+
+        let req = request.build().map_err(|e| ApiError::Network(e))?;
+        let response = self.send_request(req, &options).await?;
+        self.parse_response(response).await
+    }
+
     /// Execute a request with an explicit base URL override.
     ///
     /// Used for multi-URL environments where different endpoints
@@ -355,7 +388,7 @@ impl HttpClient {
         if let Some(key) = api_key {
             let header_value = key.to_string();
             headers.insert(
-                "api_key",
+                "X-API-Key",
                 header_value.parse().map_err(|_| ApiError::InvalidHeader)?,
             );
         }

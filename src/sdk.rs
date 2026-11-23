@@ -2,6 +2,7 @@
 
 use crate::api::resources::ApiClient;
 use crate::api::types::WalletWithdrawResponse;
+use crate::core::HttpClient;
 use crate::realtime::{SessionOptions, Transport};
 use crate::rest_snapshot::RestSnapshotSource;
 use crate::withdrawals::{prepare_wallet_withdrawal_exact, ExactWalletWithdrawRequest};
@@ -11,7 +12,7 @@ use crate::{ApiClientBuilder, ApiError};
 pub struct OpenDexSdk {
     pub rest: ApiClient,
     pub snapshots: RestSnapshotSource,
-    http: reqwest::Client,
+    http: HttpClient,
 }
 
 impl OpenDexSdk {
@@ -28,12 +29,27 @@ impl OpenDexSdk {
             .token(token.clone())
             .api_key(api_key.clone())
             .build()?;
-        let snapshots =
-            RestSnapshotSource::without_client(base_url, Some(token), Some(api_key), vec![]);
+        let http = HttpClient::new(rest.config.clone())?;
+        let snapshots = RestSnapshotSource::from_http(http.clone());
         Ok(Self {
             rest,
             snapshots,
-            http: reqwest::Client::new(),
+            http,
+        })
+    }
+
+    /// Rebuild the facade with a rotated JWT while preserving base URL, API
+    /// key, headers, timeout, and retry settings.
+    pub fn with_token(&self, token: impl Into<String>) -> Result<Self, ApiError> {
+        let mut config = self.rest.config.clone();
+        config.token = Some(token.into());
+        let rest = ApiClient::new(config.clone())?;
+        let http = HttpClient::new(config.clone())?;
+        let snapshots = RestSnapshotSource::from_http(http.clone());
+        Ok(Self {
+            rest,
+            snapshots,
+            http,
         })
     }
 
@@ -53,6 +69,6 @@ impl OpenDexSdk {
         &self,
         request: &ExactWalletWithdrawRequest,
     ) -> Result<WalletWithdrawResponse, ApiError> {
-        prepare_wallet_withdrawal_exact(&self.rest.config, &self.http, request).await
+        prepare_wallet_withdrawal_exact(&self.http, request).await
     }
 }

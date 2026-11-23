@@ -456,28 +456,42 @@ pub struct RuleApplication {
 }
 
 /// Apply every operation configured for the frame's event, in array order.
+///
+/// This compatibility form clones the incoming state. Hot paths should call
+/// [`apply_rule_event_owned`] so an event with no matching operation does not
+/// copy a large page.
 pub fn apply_rule_event(state: &Value, rule: Option<&LiveRule>, frame: &Frame) -> RuleApplication {
+    apply_rule_event_owned(state.clone(), rule, frame)
+}
+
+/// Apply every operation configured for the frame's event, taking ownership of
+/// the current state. If the event has no configured operation, the original
+/// allocation is returned unchanged.
+pub fn apply_rule_event_owned(
+    state: Value,
+    rule: Option<&LiveRule>,
+    frame: &Frame,
+) -> RuleApplication {
     let Some(rule) = rule else {
-        return RuleApplication {
-            state: state.clone(),
-            rejected: 0,
-        };
+        return RuleApplication { state, rejected: 0 };
     };
     if rule.state.kind == StateKind::None {
-        return RuleApplication {
-            state: state.clone(),
-            rejected: 0,
-        };
+        return RuleApplication { state, rejected: 0 };
     }
-    let frame_value = Value::Object(frame.clone());
     let event = frame.get("event").and_then(Value::as_str);
-    let mut current = state.clone();
-    let mut rejected = 0;
-    for operation in rule
+    let matching: Vec<_> = rule
         .events
         .iter()
         .filter(|operation| Some(operation.event.as_str()) == event)
-    {
+        .collect();
+    if matching.is_empty() {
+        return RuleApplication { state, rejected: 0 };
+    }
+
+    let frame_value = Value::Object(frame.clone());
+    let mut current = state;
+    let mut rejected = 0;
+    for operation in matching {
         let application = apply_operation(&current, rule, &frame_value, operation);
         current = application.state;
         rejected += application.rejected;

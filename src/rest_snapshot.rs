@@ -1,25 +1,40 @@
 //! REST-backed snapshot source for realtime bootstrap.
 //!
 //! Rules name an OpenAPI operation id; this source executes the generated REST
-//! operation with the SDK's base URL, bearer token, API key, and headers.
+//! operation with the SDK's base URL, bearer token, API key, headers, timeout,
+//! retries, and error mapping.
+//!
+//! The realtime session is synchronous, so `fetch` is synchronous. The actual
+//! HTTP call runs on a dedicated Tokio runtime thread. That keeps the caller
+//! from nesting runtimes (the old `reqwest::blocking` path panicked when used
+//! inside an async runtime) and avoids constructing a blocking client at all.
 
+use crate::core::HttpClient;
 use crate::realtime::rest_operations_generated::rest_operation;
 use crate::realtime::{
     ErrorCategory, ErrorCode, RealtimeError, SnapshotFetch, SnapshotFetchContext,
 };
+use crate::ClientConfig;
 use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 use reqwest::blocking::Client;
+use reqwest::Method;
 use serde_json::{Map, Value};
-use std::sync::Arc;
+use std::sync::{mpsc, Arc, OnceLock};
+use std::thread;
 
-/// Synchronous REST snapshot executor.
+struct SnapshotJob {
+    method: Method,
+    path: String,
+    body: Option<Value>,
+    query: Vec<(String, String)>,
+    reply: mpsc::Sender<Result<Value, String>>,
+}
+
+/// Synchronous REST snapshot executor backed by the generated async transport.
 #[derive(Clone)]
 pub struct RestSnapshotSource {
-    base_url: String,
-    token: Option<String>,
-    api_key: Option<String>,
-    headers: Vec<(String, String)>,
-    client: Option<Client>,
+    http: Option<Arc<HttpClient>>,
+    sender: Arc<OnceLock<mpsc::Sender<SnapshotJob>>>,
 }
 
 impl RestSnapshotSource {
@@ -28,39 +43,77 @@ impl RestSnapshotSource {
         token: Option<String>,
         api_key: Option<String>,
         headers: Vec<(String, String)>,
-        client: Client,
+        _client: Client,
     ) -> Self {
-        Self {
-            base_url: base_url.into().trim_end_matches('/').to_string(),
-            token,
-            api_key,
-            headers,
-            client: Some(client),
+        let mut config = ClientConfig::default();
+        config.base_url = base_url.into();
+        config.token = token;
+        config.api_key = api_key;
+        config.custom_headers.extend(headers);
+        Self::from_config(config)
+    }
+
+    /// Build a snapshot source from the same config as the REST client.
+    pub fn from_config(config: ClientConfig) -> Self {
+        match HttpClient::new(config) {
+            Ok(http) => Self::from_http(http),
+            Err(_) => Self {
+                http: None,
+                sender: Arc::new(OnceLock::new()),
+            },
         }
     }
 
-    /// Build a snapshot source without a blocking client.
-    ///
-    /// The blocking client is created only when a snapshot is fetched. This
-    /// keeps constructing [`crate::sdk::OpenDexSdk`] safe inside an async
-    /// runtime.
-    pub fn without_client(
-        base_url: impl Into<String>,
-        token: Option<String>,
-        api_key: Option<String>,
-        headers: Vec<(String, String)>,
-    ) -> Self {
+    /// Share the REST client's connection pool and configuration. The worker
+    /// thread is started lazily on the first snapshot fetch.
+    pub fn from_http(http: HttpClient) -> Self {
         Self {
-            base_url: base_url.into().trim_end_matches('/').to_string(),
-            token,
-            api_key,
-            headers,
-            client: None,
+            http: Some(Arc::new(http)),
+            sender: Arc::new(OnceLock::new()),
         }
     }
 
-    fn http_client(&self) -> Client {
-        self.client.clone().unwrap_or_else(Client::new)
+    fn sender(&self) -> Result<&mpsc::Sender<SnapshotJob>, RealtimeError> {
+        let Some(http) = &self.http else {
+            return Err(
+                RealtimeError::new(ErrorCategory::Resync, ErrorCode::SnapshotFailed)
+                    .with_message("snapshot HTTP client is not configured"),
+            );
+        };
+        Ok(self.sender.get_or_init(|| {
+            let (sender, receiver) = mpsc::channel::<SnapshotJob>();
+            let http = Arc::clone(http);
+            thread::Builder::new()
+                .name("opendex-snapshot-http".into())
+                .spawn(move || {
+                    let runtime = match tokio::runtime::Builder::new_current_thread()
+                        .enable_all()
+                        .build()
+                    {
+                        Ok(runtime) => runtime,
+                        Err(_) => return,
+                    };
+                    while let Ok(job) = receiver.recv() {
+                        let result = runtime.block_on(async {
+                            http.execute_request(
+                                job.method,
+                                &job.path,
+                                job.body,
+                                if job.query.is_empty() {
+                                    None
+                                } else {
+                                    Some(job.query)
+                                },
+                                None,
+                            )
+                            .await
+                        });
+                        let _ = job.reply.send(result.map_err(|error| error.to_string()));
+                    }
+                })
+                .expect("start snapshot HTTP worker");
+            sender
+        }))
     }
 
     pub fn fetch(
@@ -121,57 +174,60 @@ impl RestSnapshotSource {
             }
         }
 
-        let client = self.http_client();
-        let mut request = client
-            .request(
-                operation.method.parse().unwrap_or(reqwest::Method::GET),
-                format!("{}{}", self.base_url, path),
-            )
-            .query(&query)
-            .headers(self.headers.iter().fold(
-                reqwest::header::HeaderMap::new(),
-                |mut map, (name, value)| {
-                    if let (Ok(name), Ok(value)) = (
-                        reqwest::header::HeaderName::try_from(name.as_str()),
-                        reqwest::header::HeaderValue::try_from(value.as_str()),
-                    ) {
-                        map.insert(name, value);
-                    }
-                    map
-                },
-            ));
-        if let Some(token) = &self.token {
-            request = request.bearer_auth(token);
-        }
-        if let Some(api_key) = &self.api_key {
-            request = request.header("X-API-Key", api_key);
-        }
-        if operation.body {
+        let body = if operation.body {
             let body: Map<String, Value> = merged
                 .into_iter()
                 .filter(|(key, _)| !operation.query_params.contains(&key.as_str()))
                 .collect();
-            request = request.json(&Value::Object(body));
-        }
+            Some(Value::Object(body))
+        } else {
+            None
+        };
 
-        let response = request.send().map_err(|error| {
-            RealtimeError::new(ErrorCategory::Resync, ErrorCode::SnapshotFailed)
-                .with_message(format!("snapshot {operation_id} request failed: {error}"))
-        })?;
-        let status = response.status();
-        if !status.is_success() {
-            let body = response.text().unwrap_or_default();
-            return Err(
-                RealtimeError::new(ErrorCategory::Resync, ErrorCode::SnapshotFailed).with_message(
-                    format!("snapshot {operation_id} failed with {status}: {body}"),
-                ),
-            );
-        }
-        response.json::<Value>().map_err(|error| {
-            RealtimeError::new(ErrorCategory::Resync, ErrorCode::SnapshotFailed).with_message(
-                format!("snapshot {operation_id} returned invalid JSON: {error}"),
+        let (reply, response) = mpsc::channel();
+        self.sender()?
+            .send(SnapshotJob {
+                method: operation.method.parse().unwrap_or(Method::GET),
+                path,
+                body,
+                query,
+                reply,
+            })
+            .map_err(|_| {
+                RealtimeError::new(ErrorCategory::Resync, ErrorCode::SnapshotFailed)
+                    .with_message(format!("snapshot {operation_id} worker is not running"))
+            })?;
+        match response.recv() {
+            Ok(Ok(value)) => Ok(value),
+            Ok(Err(error)) => Err(RealtimeError::new(
+                ErrorCategory::Resync,
+                ErrorCode::SnapshotFailed,
             )
+            .with_message(format!("snapshot {operation_id} failed: {error}"))),
+            Err(_) => Err(
+                RealtimeError::new(ErrorCategory::Resync, ErrorCode::SnapshotFailed)
+                    .with_message(format!("snapshot {operation_id} worker stopped")),
+            ),
+        }
+    }
+
+    /// Async callers can run the synchronous contract on Tokio's blocking pool
+    /// instead of blocking an async worker thread.
+    pub async fn fetch_async(
+        &self,
+        operation_id: Option<String>,
+        params: Value,
+        context: SnapshotFetchContext,
+    ) -> Result<Value, RealtimeError> {
+        let source = self.clone();
+        tokio::task::spawn_blocking(move || {
+            source.fetch(operation_id.as_deref(), &params, &context)
         })
+        .await
+        .map_err(|error| {
+            RealtimeError::new(ErrorCategory::Resync, ErrorCode::SnapshotFailed)
+                .with_message(format!("snapshot task failed: {error}"))
+        })?
     }
 
     /// Wrap this source as a realtime snapshot fetcher.

@@ -63,7 +63,9 @@ let confirmed = sdk
 ```
 
 `managed_transfer` takes atomic units as a string. `referral_create_withdrawal` takes the
-required idempotency key as its first argument.
+required idempotency key as its first argument. `scanner_tokens_pager` and
+`token_swaps_pager` stream pages without accumulating the full feed. `sdk.with_token(...)`
+rotates the JWT while preserving the rest of the client config.
 
 ## Realtime + REST snapshots
 
