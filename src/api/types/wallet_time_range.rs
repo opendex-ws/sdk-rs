@@ -1,5 +1,6 @@
 pub use crate::prelude::*;
 
+/// Time window for wallet statistics: `ONE_DAY` (1 day), `SEVEN_DAY` (7 days), `THIRTY_DAY` (30 days), or `NINETY_DAY` (90 days).
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum WalletTimeRange {

@@ -1,5 +1,6 @@
 pub use crate::prelude::*;
 
+/// Metric used to order scanner results. Accepted values are `price5M`, `price1H`, `price6H`, `price24H`, `volume`, `txns`, `buys`, `sells`, `trending`, `age`, `liquidity`, `mcap`, and `migration`.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum RankBy {

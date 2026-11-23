@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct SetUsernameRequest {
-    #[serde(default)]
+    /// Username to assign. 4 to 32 ASCII characters, no whitespace, unique within the organization.
     pub username: String,
 }
 

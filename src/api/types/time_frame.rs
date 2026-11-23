@@ -1,5 +1,6 @@
 pub use crate::prelude::*;
 
+/// Token-activity time window: 5M (5 minutes), 1H (1 hour), 6H (6 hours), or 24H (24 hours).
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum TimeFrame {

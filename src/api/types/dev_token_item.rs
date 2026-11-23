@@ -1,31 +1,34 @@
 pub use crate::prelude::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
+/// Token associated with a developer address, including its chain, creation time, migration status, current market valuation, and all-time-high market data.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct DevTokenItem {
-    #[serde(default)]
-    pub address: Address,
-    #[serde(default)]
-    pub ath: StringEncodedDecimal,
-    pub chain: SupportedChainName,
-    #[serde(rename = "createdAt")]
-    #[serde(default)]
-    pub created_at: i64,
-    #[serde(default)]
-    pub marketcap: StringEncodedDecimal,
-    #[serde(default)]
-    pub migrated: bool,
-    /// Bonding curve graduation progress (0–100). See `TokenInfoResponse.migrationProgress`.
-    #[serde(rename = "migrationProgress")]
-    #[serde(default)]
-    pub migration_progress: StringEncodedDecimal,
-    #[serde(rename = "priceUsd")]
-    #[serde(default)]
-    pub price_usd: StringEncodedDecimal,
-    #[serde(default)]
-    pub symbol: String,
-    #[serde(rename = "tokenImage")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub token_image: Option<String>,
+    #[serde(flatten)]
+    pub token_migration_summary_fields: TokenMigrationSummary,
+    #[serde(flatten)]
+    pub token_market_valuation_fields: TokenMarketValuation,
+    #[serde(flatten)]
+    pub token_market_ath_fields: TokenMarketAth,
+    /// Chain on which the token exists. One of SOL or RH.
+    pub chain: DevTokenItemChain,
+    /// Elapsed age of the token creation time, in whole seconds, measured when the response is serialized. It may differ between otherwise identical responses.
+    #[serde(rename = "createdAtAgeSeconds")]
+    pub created_at_age_seconds: i64,
+    /// Token creation time as Unix epoch milliseconds.
+    #[serde(rename = "createdAtTimestamp")]
+    pub created_at_timestamp: i64,
+    /// Token creation time as an ISO 8601 timestamp string, including its UTC offset.
+    #[serde(rename = "createdAtTimestampStr")]
+    pub created_at_timestamp_str: String,
+    /// Address of the token.
+    #[serde(rename = "tokenAddress")]
+    pub token_address: String,
+    /// Human-readable name of the token.
+    #[serde(rename = "tokenName")]
+    pub token_name: String,
+    /// Short ticker symbol identifying the token.
+    #[serde(rename = "tokenSymbol")]
+    pub token_symbol: String,
 }
 
 impl DevTokenItem {
@@ -37,108 +40,113 @@ impl DevTokenItem {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct DevTokenItemBuilder {
-    address: Option<Address>,
-    ath: Option<StringEncodedDecimal>,
-    chain: Option<SupportedChainName>,
-    created_at: Option<i64>,
-    marketcap: Option<StringEncodedDecimal>,
-    migrated: Option<bool>,
-    migration_progress: Option<StringEncodedDecimal>,
-    price_usd: Option<StringEncodedDecimal>,
-    symbol: Option<String>,
-    token_image: Option<String>,
+    token_migration_summary_fields: Option<TokenMigrationSummary>,
+    token_market_valuation_fields: Option<TokenMarketValuation>,
+    token_market_ath_fields: Option<TokenMarketAth>,
+    chain: Option<DevTokenItemChain>,
+    created_at_age_seconds: Option<i64>,
+    created_at_timestamp: Option<i64>,
+    created_at_timestamp_str: Option<String>,
+    token_address: Option<String>,
+    token_name: Option<String>,
+    token_symbol: Option<String>,
 }
 
 impl DevTokenItemBuilder {
-    pub fn address(mut self, value: Address) -> Self {
-        self.address = Some(value);
+    pub fn token_migration_summary_fields(mut self, value: TokenMigrationSummary) -> Self {
+        self.token_migration_summary_fields = Some(value);
         self
     }
 
-    pub fn ath(mut self, value: StringEncodedDecimal) -> Self {
-        self.ath = Some(value);
+    pub fn token_market_valuation_fields(mut self, value: TokenMarketValuation) -> Self {
+        self.token_market_valuation_fields = Some(value);
         self
     }
 
-    pub fn chain(mut self, value: SupportedChainName) -> Self {
+    pub fn token_market_ath_fields(mut self, value: TokenMarketAth) -> Self {
+        self.token_market_ath_fields = Some(value);
+        self
+    }
+
+    pub fn chain(mut self, value: DevTokenItemChain) -> Self {
         self.chain = Some(value);
         self
     }
 
-    pub fn created_at(mut self, value: i64) -> Self {
-        self.created_at = Some(value);
+    pub fn created_at_age_seconds(mut self, value: i64) -> Self {
+        self.created_at_age_seconds = Some(value);
         self
     }
 
-    pub fn marketcap(mut self, value: StringEncodedDecimal) -> Self {
-        self.marketcap = Some(value);
+    pub fn created_at_timestamp(mut self, value: i64) -> Self {
+        self.created_at_timestamp = Some(value);
         self
     }
 
-    pub fn migrated(mut self, value: bool) -> Self {
-        self.migrated = Some(value);
+    pub fn created_at_timestamp_str(mut self, value: impl Into<String>) -> Self {
+        self.created_at_timestamp_str = Some(value.into());
         self
     }
 
-    pub fn migration_progress(mut self, value: StringEncodedDecimal) -> Self {
-        self.migration_progress = Some(value);
+    pub fn token_address(mut self, value: impl Into<String>) -> Self {
+        self.token_address = Some(value.into());
         self
     }
 
-    pub fn price_usd(mut self, value: StringEncodedDecimal) -> Self {
-        self.price_usd = Some(value);
+    pub fn token_name(mut self, value: impl Into<String>) -> Self {
+        self.token_name = Some(value.into());
         self
     }
 
-    pub fn symbol(mut self, value: impl Into<String>) -> Self {
-        self.symbol = Some(value.into());
-        self
-    }
-
-    pub fn token_image(mut self, value: impl Into<String>) -> Self {
-        self.token_image = Some(value.into());
+    pub fn token_symbol(mut self, value: impl Into<String>) -> Self {
+        self.token_symbol = Some(value.into());
         self
     }
 
     /// Consumes the builder and constructs a [`DevTokenItem`].
     /// This method will fail if any of the following fields are not set:
-    /// - [`address`](DevTokenItemBuilder::address)
-    /// - [`ath`](DevTokenItemBuilder::ath)
+    /// - [`token_migration_summary_fields`](DevTokenItemBuilder::token_migration_summary_fields)
+    /// - [`token_market_valuation_fields`](DevTokenItemBuilder::token_market_valuation_fields)
+    /// - [`token_market_ath_fields`](DevTokenItemBuilder::token_market_ath_fields)
     /// - [`chain`](DevTokenItemBuilder::chain)
-    /// - [`created_at`](DevTokenItemBuilder::created_at)
-    /// - [`marketcap`](DevTokenItemBuilder::marketcap)
-    /// - [`migrated`](DevTokenItemBuilder::migrated)
-    /// - [`migration_progress`](DevTokenItemBuilder::migration_progress)
-    /// - [`price_usd`](DevTokenItemBuilder::price_usd)
-    /// - [`symbol`](DevTokenItemBuilder::symbol)
+    /// - [`created_at_age_seconds`](DevTokenItemBuilder::created_at_age_seconds)
+    /// - [`created_at_timestamp`](DevTokenItemBuilder::created_at_timestamp)
+    /// - [`created_at_timestamp_str`](DevTokenItemBuilder::created_at_timestamp_str)
+    /// - [`token_address`](DevTokenItemBuilder::token_address)
+    /// - [`token_name`](DevTokenItemBuilder::token_name)
+    /// - [`token_symbol`](DevTokenItemBuilder::token_symbol)
     pub fn build(self) -> Result<DevTokenItem, BuildError> {
         Ok(DevTokenItem {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
-            ath: self.ath.ok_or_else(|| BuildError::missing_field("ath"))?,
+            token_migration_summary_fields: self
+                .token_migration_summary_fields
+                .ok_or_else(|| BuildError::missing_field("token_migration_summary_fields"))?,
+            token_market_valuation_fields: self
+                .token_market_valuation_fields
+                .ok_or_else(|| BuildError::missing_field("token_market_valuation_fields"))?,
+            token_market_ath_fields: self
+                .token_market_ath_fields
+                .ok_or_else(|| BuildError::missing_field("token_market_ath_fields"))?,
             chain: self
                 .chain
                 .ok_or_else(|| BuildError::missing_field("chain"))?,
-            created_at: self
-                .created_at
-                .ok_or_else(|| BuildError::missing_field("created_at"))?,
-            marketcap: self
-                .marketcap
-                .ok_or_else(|| BuildError::missing_field("marketcap"))?,
-            migrated: self
-                .migrated
-                .ok_or_else(|| BuildError::missing_field("migrated"))?,
-            migration_progress: self
-                .migration_progress
-                .ok_or_else(|| BuildError::missing_field("migration_progress"))?,
-            price_usd: self
-                .price_usd
-                .ok_or_else(|| BuildError::missing_field("price_usd"))?,
-            symbol: self
-                .symbol
-                .ok_or_else(|| BuildError::missing_field("symbol"))?,
-            token_image: self.token_image,
+            created_at_age_seconds: self
+                .created_at_age_seconds
+                .ok_or_else(|| BuildError::missing_field("created_at_age_seconds"))?,
+            created_at_timestamp: self
+                .created_at_timestamp
+                .ok_or_else(|| BuildError::missing_field("created_at_timestamp"))?,
+            created_at_timestamp_str: self
+                .created_at_timestamp_str
+                .ok_or_else(|| BuildError::missing_field("created_at_timestamp_str"))?,
+            token_address: self
+                .token_address
+                .ok_or_else(|| BuildError::missing_field("token_address"))?,
+            token_name: self
+                .token_name
+                .ok_or_else(|| BuildError::missing_field("token_name"))?,
+            token_symbol: self
+                .token_symbol
+                .ok_or_else(|| BuildError::missing_field("token_symbol"))?,
         })
     }
 }

@@ -1,12 +1,13 @@
 pub use crate::prelude::*;
 
+/// Payload for a Telegram user-left-chat event, identifying the affected Telegram account by phone number and the chat it left.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct UserLeftChatSerde {
+    /// ID of the Telegram chat that the associated account left. Use it with `phoneNumber` to identify the affected chat in a USER_TG_ACTION event.
     #[serde(rename = "chatId")]
-    #[serde(default)]
     pub chat_id: i64,
+    /// Phone number identifying the Telegram account associated with this user-left-chat event. Treat it as an opaque string; no canonical formatting or normalization is defined.
     #[serde(rename = "phoneNumber")]
-    #[serde(default)]
     pub phone_number: String,
 }
 

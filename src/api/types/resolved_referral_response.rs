@@ -1,10 +1,12 @@
 pub use crate::prelude::*;
 
+/// The user matched by a referral code, identified by their UUID and, when set, their username.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct ResolvedReferralResponse {
+    /// UUID of the user the code resolves to.
     #[serde(rename = "userId")]
-    #[serde(default)]
     pub user_id: String,
+    /// Username of the matched user, when they have one.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub username: Option<String>,
 }

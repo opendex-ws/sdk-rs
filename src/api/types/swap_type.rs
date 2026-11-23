@@ -1,5 +1,6 @@
 pub use crate::prelude::*;
 
+/// Specifies the swap direction: `BUY` purchases the token, while `SELL` sells the token.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum SwapType {

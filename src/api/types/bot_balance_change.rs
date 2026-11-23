@@ -1,13 +1,14 @@
 pub use crate::prelude::*;
 
+/// Represents a bot balance change and the time it was recorded.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct BotBalanceChange {
-    #[serde(default)]
+    /// Balance change amount in US dollars.
+    #[serde(rename = "amountUsd")]
     #[serde(with = "crate::core::number_serializers")]
-    pub amount: f64,
-    #[serde(default)]
-    #[serde(with = "crate::core::flexible_datetime::offset")]
-    pub timestamp: DateTime<FixedOffset>,
+    pub amount_usd: f64,
+    /// When the balance changed.
+    pub timestamp: ReadableTimestamp,
 }
 
 impl BotBalanceChange {
@@ -19,30 +20,30 @@ impl BotBalanceChange {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct BotBalanceChangeBuilder {
-    amount: Option<f64>,
-    timestamp: Option<DateTime<FixedOffset>>,
+    amount_usd: Option<f64>,
+    timestamp: Option<ReadableTimestamp>,
 }
 
 impl BotBalanceChangeBuilder {
-    pub fn amount(mut self, value: f64) -> Self {
-        self.amount = Some(value);
+    pub fn amount_usd(mut self, value: f64) -> Self {
+        self.amount_usd = Some(value);
         self
     }
 
-    pub fn timestamp(mut self, value: DateTime<FixedOffset>) -> Self {
+    pub fn timestamp(mut self, value: ReadableTimestamp) -> Self {
         self.timestamp = Some(value);
         self
     }
 
     /// Consumes the builder and constructs a [`BotBalanceChange`].
     /// This method will fail if any of the following fields are not set:
-    /// - [`amount`](BotBalanceChangeBuilder::amount)
+    /// - [`amount_usd`](BotBalanceChangeBuilder::amount_usd)
     /// - [`timestamp`](BotBalanceChangeBuilder::timestamp)
     pub fn build(self) -> Result<BotBalanceChange, BuildError> {
         Ok(BotBalanceChange {
-            amount: self
-                .amount
-                .ok_or_else(|| BuildError::missing_field("amount"))?,
+            amount_usd: self
+                .amount_usd
+                .ok_or_else(|| BuildError::missing_field("amount_usd"))?,
             timestamp: self
                 .timestamp
                 .ok_or_else(|| BuildError::missing_field("timestamp"))?,

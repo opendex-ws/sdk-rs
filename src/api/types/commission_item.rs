@@ -1,18 +1,20 @@
 pub use crate::prelude::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
+/// A referral commission record containing the referred user, chain, fee type, recording time, and commission revenue in USD.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct CommissionItem {
-    pub chain: SupportedChainName,
+    /// Chain the commission was generated on.
+    pub chain: Chain,
+    /// Fee category behind the commission. Currently always `AffiliateTrade`.
     #[serde(rename = "feeType")]
-    #[serde(default)]
     pub fee_type: String,
+    /// Username of the referred user who generated the fee, or their user ID when unset.
     #[serde(rename = "fromUser")]
-    #[serde(default)]
     pub from_user: String,
+    /// Commission earned, in USD.
     #[serde(rename = "revenueUsd")]
-    #[serde(default)]
-    pub revenue_usd: StringEncodedDecimal,
-    #[serde(default)]
+    pub revenue_usd: DecimalNumber,
+    /// Unix seconds when the commission was recorded.
     pub timestamp: i64,
 }
 
@@ -25,15 +27,15 @@ impl CommissionItem {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct CommissionItemBuilder {
-    chain: Option<SupportedChainName>,
+    chain: Option<Chain>,
     fee_type: Option<String>,
     from_user: Option<String>,
-    revenue_usd: Option<StringEncodedDecimal>,
+    revenue_usd: Option<DecimalNumber>,
     timestamp: Option<i64>,
 }
 
 impl CommissionItemBuilder {
-    pub fn chain(mut self, value: SupportedChainName) -> Self {
+    pub fn chain(mut self, value: Chain) -> Self {
         self.chain = Some(value);
         self
     }
@@ -48,7 +50,7 @@ impl CommissionItemBuilder {
         self
     }
 
-    pub fn revenue_usd(mut self, value: StringEncodedDecimal) -> Self {
+    pub fn revenue_usd(mut self, value: DecimalNumber) -> Self {
         self.revenue_usd = Some(value);
         self
     }

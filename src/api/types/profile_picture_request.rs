@@ -2,8 +2,8 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct ProfilePictureRequest {
+    /// Base64-encoded JPEG, PNG, WebP, or GIF, optionally with a `data:image/...;base64,` prefix. At most 5 MB and 256x256 pixels.
     #[serde(rename = "imageData")]
-    #[serde(default)]
     pub image_data: String,
 }
 

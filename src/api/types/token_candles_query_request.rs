@@ -3,13 +3,20 @@ pub use crate::prelude::*;
 /// Query parameters for token_candles
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct TokenCandlesQueryRequest {
-    pub frame: CandleFrame,
+    /// Interval each candle covers.
+    pub timeframe: CandleFrame,
+    /// Whether the candle values are token price or market cap. Defaults to `price`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mode: Option<CandleMode>,
+    /// Inclusive start of the window, as Unix epoch seconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub from: Option<i64>,
+    /// Inclusive end of the window, as Unix epoch seconds. Defaults to now.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub to: Option<i64>,
+    /// Maximum candles to return. Defaults to 300 and is capped at 5000. It cannot be combined with both `from` and `to`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub marketcap: Option<bool>,
 }
 
 impl TokenCandlesQueryRequest {
@@ -21,15 +28,26 @@ impl TokenCandlesQueryRequest {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct TokenCandlesQueryRequestBuilder {
-    frame: Option<CandleFrame>,
+    timeframe: Option<CandleFrame>,
+    mode: Option<CandleMode>,
+    from: Option<i64>,
     to: Option<i64>,
     count: Option<i64>,
-    marketcap: Option<bool>,
 }
 
 impl TokenCandlesQueryRequestBuilder {
-    pub fn frame(mut self, value: CandleFrame) -> Self {
-        self.frame = Some(value);
+    pub fn timeframe(mut self, value: CandleFrame) -> Self {
+        self.timeframe = Some(value);
+        self
+    }
+
+    pub fn mode(mut self, value: CandleMode) -> Self {
+        self.mode = Some(value);
+        self
+    }
+
+    pub fn from(mut self, value: i64) -> Self {
+        self.from = Some(value);
         self
     }
 
@@ -43,22 +61,18 @@ impl TokenCandlesQueryRequestBuilder {
         self
     }
 
-    pub fn marketcap(mut self, value: bool) -> Self {
-        self.marketcap = Some(value);
-        self
-    }
-
     /// Consumes the builder and constructs a [`TokenCandlesQueryRequest`].
     /// This method will fail if any of the following fields are not set:
-    /// - [`frame`](TokenCandlesQueryRequestBuilder::frame)
+    /// - [`timeframe`](TokenCandlesQueryRequestBuilder::timeframe)
     pub fn build(self) -> Result<TokenCandlesQueryRequest, BuildError> {
         Ok(TokenCandlesQueryRequest {
-            frame: self
-                .frame
-                .ok_or_else(|| BuildError::missing_field("frame"))?,
+            timeframe: self
+                .timeframe
+                .ok_or_else(|| BuildError::missing_field("timeframe"))?,
+            mode: self.mode,
+            from: self.from,
             to: self.to,
             count: self.count,
-            marketcap: self.marketcap,
         })
     }
 }

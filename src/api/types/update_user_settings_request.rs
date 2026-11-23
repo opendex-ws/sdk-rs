@@ -1,9 +1,9 @@
 pub use crate::prelude::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct UpdateUserSettingsRequest {
-    #[serde(default)]
-    pub settings: UserSettings,
+    /// The settings to save. Replaces the stored settings.
+    pub settings: PublicUserSettings,
 }
 
 impl UpdateUserSettingsRequest {
@@ -15,11 +15,11 @@ impl UpdateUserSettingsRequest {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct UpdateUserSettingsRequestBuilder {
-    settings: Option<UserSettings>,
+    settings: Option<PublicUserSettings>,
 }
 
 impl UpdateUserSettingsRequestBuilder {
-    pub fn settings(mut self, value: UserSettings) -> Self {
+    pub fn settings(mut self, value: PublicUserSettings) -> Self {
         self.settings = Some(value);
         self
     }

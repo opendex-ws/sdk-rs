@@ -1,25 +1,16 @@
 pub use crate::prelude::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
+/// Paginated response with page metadata and wallet data when available.
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct WalletPageResponse {
-    /// Fee rates for all supported chains.
-    #[serde(rename = "feeRates")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub fee_rates: Option<Vec<ChainFeeRateResponse>>,
-    /// JWT token. Present only in the login (`POST`) response.
+    /// Pagination metadata and failure information for each source for the requested page.
+    pub meta: PageMeta,
+    /// JWT issued by wallet-connect sign-in. Omitted from `GET` wallet-page responses.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub token: Option<String>,
-    /// Sum of `totalValueUsd` across all wallet slots.
-    #[serde(rename = "totalValueUsd")]
-    #[serde(default)]
-    pub total_value_usd: StringEncodedDecimal,
+    /// The user's wallets and their assets, or `null` when the source fails. An empty result means the user has no wallets.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub wallets: Option<WalletsResponse>,
-    /// Addresses eligible for commission withdrawal, with accrued balances.
-    /// Merges current `FeeBalance` entries with legacy `Fee` aggregates.
-    #[serde(rename = "withdrawDestinations")]
-    #[serde(default)]
-    pub withdraw_destinations: Vec<WithdrawDestination>,
+    pub wallets: Option<UserWalletsResponse>,
 }
 
 impl WalletPageResponse {
@@ -31,16 +22,14 @@ impl WalletPageResponse {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct WalletPageResponseBuilder {
-    fee_rates: Option<Vec<ChainFeeRateResponse>>,
+    meta: Option<PageMeta>,
     token: Option<String>,
-    total_value_usd: Option<StringEncodedDecimal>,
-    wallets: Option<WalletsResponse>,
-    withdraw_destinations: Option<Vec<WithdrawDestination>>,
+    wallets: Option<UserWalletsResponse>,
 }
 
 impl WalletPageResponseBuilder {
-    pub fn fee_rates(mut self, value: Vec<ChainFeeRateResponse>) -> Self {
-        self.fee_rates = Some(value);
+    pub fn meta(mut self, value: PageMeta) -> Self {
+        self.meta = Some(value);
         self
     }
 
@@ -49,36 +38,19 @@ impl WalletPageResponseBuilder {
         self
     }
 
-    pub fn total_value_usd(mut self, value: StringEncodedDecimal) -> Self {
-        self.total_value_usd = Some(value);
-        self
-    }
-
-    pub fn wallets(mut self, value: WalletsResponse) -> Self {
+    pub fn wallets(mut self, value: UserWalletsResponse) -> Self {
         self.wallets = Some(value);
-        self
-    }
-
-    pub fn withdraw_destinations(mut self, value: Vec<WithdrawDestination>) -> Self {
-        self.withdraw_destinations = Some(value);
         self
     }
 
     /// Consumes the builder and constructs a [`WalletPageResponse`].
     /// This method will fail if any of the following fields are not set:
-    /// - [`total_value_usd`](WalletPageResponseBuilder::total_value_usd)
-    /// - [`withdraw_destinations`](WalletPageResponseBuilder::withdraw_destinations)
+    /// - [`meta`](WalletPageResponseBuilder::meta)
     pub fn build(self) -> Result<WalletPageResponse, BuildError> {
         Ok(WalletPageResponse {
-            fee_rates: self.fee_rates,
+            meta: self.meta.ok_or_else(|| BuildError::missing_field("meta"))?,
             token: self.token,
-            total_value_usd: self
-                .total_value_usd
-                .ok_or_else(|| BuildError::missing_field("total_value_usd"))?,
             wallets: self.wallets,
-            withdraw_destinations: self
-                .withdraw_destinations
-                .ok_or_else(|| BuildError::missing_field("withdraw_destinations"))?,
         })
     }
 }

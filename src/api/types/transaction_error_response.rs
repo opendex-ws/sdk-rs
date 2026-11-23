@@ -1,39 +1,48 @@
 pub use crate::prelude::*;
 
+/// A record of a failed swap or automated-buy attempt, including when and where it failed, the token and trade context, and the reported error.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct TransactionErrorResponse {
+    /// Name of the caller behind an auto-buy attempt. Copy-trade failures leave it out.
     #[serde(rename = "callerName")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caller_name: Option<String>,
-    pub chain: SupportedChainName,
+    /// Chain the failure happened on.
+    pub chain: Chain,
+    /// Name of the wallet behind a copy-trade attempt.
     #[serde(rename = "copyWalletName")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub copy_wallet_name: Option<String>,
+    /// When the failure happened.
     #[serde(rename = "createdAt")]
-    #[serde(default)]
     #[serde(with = "crate::core::flexible_datetime::offset")]
     pub created_at: DateTime<FixedOffset>,
-    #[serde(default)]
+    /// Message explaining why the swap failed.
     pub error: String,
+    /// Direction of the failed swap.
     pub side: SwapType,
+    /// What triggered the failed attempt, such as `AUTOBUY` or `COPYTRADE`.
     #[serde(rename = "sourceType")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub source_type: Option<String>,
+    /// Identifier of the failed swap. `0` when the failure happened before a swap existed.
     #[serde(rename = "swapId")]
-    #[serde(default)]
     pub swap_id: i64,
+    /// Address of the token involved.
     #[serde(rename = "tokenAddress")]
-    #[serde(default)]
-    pub token_address: String,
+    pub token_address: Address,
+    /// Name of the token involved.
     #[serde(rename = "tokenName")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub token_name: Option<String>,
+    /// Ticker symbol of the token involved.
     #[serde(rename = "tokenSymbol")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub token_symbol: Option<String>,
+    /// Identifier of the parent trade. `0` when the failure happened before a trade existed.
     #[serde(rename = "tradeId")]
-    #[serde(default)]
     pub trade_id: i64,
+    /// On-chain transaction hash, once the swap was submitted. Auto-buy failures never have one.
     #[serde(rename = "transactionHash")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub transaction_hash: Option<String>,
@@ -49,14 +58,14 @@ impl TransactionErrorResponse {
 #[non_exhaustive]
 pub struct TransactionErrorResponseBuilder {
     caller_name: Option<String>,
-    chain: Option<SupportedChainName>,
+    chain: Option<Chain>,
     copy_wallet_name: Option<String>,
     created_at: Option<DateTime<FixedOffset>>,
     error: Option<String>,
     side: Option<SwapType>,
     source_type: Option<String>,
     swap_id: Option<i64>,
-    token_address: Option<String>,
+    token_address: Option<Address>,
     token_name: Option<String>,
     token_symbol: Option<String>,
     trade_id: Option<i64>,
@@ -69,7 +78,7 @@ impl TransactionErrorResponseBuilder {
         self
     }
 
-    pub fn chain(mut self, value: SupportedChainName) -> Self {
+    pub fn chain(mut self, value: Chain) -> Self {
         self.chain = Some(value);
         self
     }
@@ -104,8 +113,8 @@ impl TransactionErrorResponseBuilder {
         self
     }
 
-    pub fn token_address(mut self, value: impl Into<String>) -> Self {
-        self.token_address = Some(value.into());
+    pub fn token_address(mut self, value: Address) -> Self {
+        self.token_address = Some(value);
         self
     }
 

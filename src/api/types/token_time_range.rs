@@ -1,5 +1,6 @@
 pub use crate::prelude::*;
 
+/// Reporting window for token-level trader analytics. Accepted values are `ONE_HOUR`, `ONE_DAY`, and `NINETY_DAY`.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum TokenTimeRange {

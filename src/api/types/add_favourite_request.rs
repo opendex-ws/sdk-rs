@@ -2,9 +2,10 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct AddFavouriteRequest {
-    pub chain: SupportedChainName,
+    /// Chain the token is on.
+    pub chain: Chain,
+    /// Address of the token to favourite.
     #[serde(rename = "tokenAddress")]
-    #[serde(default)]
     pub token_address: Address,
 }
 
@@ -17,12 +18,12 @@ impl AddFavouriteRequest {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct AddFavouriteRequestBuilder {
-    chain: Option<SupportedChainName>,
+    chain: Option<Chain>,
     token_address: Option<Address>,
 }
 
 impl AddFavouriteRequestBuilder {
-    pub fn chain(mut self, value: SupportedChainName) -> Self {
+    pub fn chain(mut self, value: Chain) -> Self {
         self.chain = Some(value);
         self
     }

@@ -3,7 +3,8 @@ pub use crate::prelude::*;
 /// Query parameters for referral_get_fee_rate
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct ReferralGetFeeRateQueryRequest {
-    pub chain: SupportedChainName,
+    /// Chain whose fee rates and cashback to return.
+    pub chain: Chain,
 }
 
 impl ReferralGetFeeRateQueryRequest {
@@ -15,11 +16,11 @@ impl ReferralGetFeeRateQueryRequest {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct ReferralGetFeeRateQueryRequestBuilder {
-    chain: Option<SupportedChainName>,
+    chain: Option<Chain>,
 }
 
 impl ReferralGetFeeRateQueryRequestBuilder {
-    pub fn chain(mut self, value: SupportedChainName) -> Self {
+    pub fn chain(mut self, value: Chain) -> Self {
         self.chain = Some(value);
         self
     }

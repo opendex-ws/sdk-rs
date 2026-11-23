@@ -8,26 +8,25 @@ pub enum WsTgQrLoginCommand {
     #[non_exhaustive]
     Start {
         #[serde(rename = "sessionId")]
-        #[serde(default)]
         session_id: String,
+        r#type: WsTgQrLoginStartCommandType,
     },
 
     #[serde(rename = "complete")]
     #[non_exhaustive]
     Complete {
-        #[serde(default)]
         password: String,
         #[serde(rename = "sessionId")]
-        #[serde(default)]
         session_id: String,
+        r#type: WsTgQrLoginCompleteCommandType,
     },
 
     #[serde(rename = "cancel")]
     #[non_exhaustive]
     Cancel {
         #[serde(rename = "sessionId")]
-        #[serde(default)]
         session_id: String,
+        r#type: WsTgQrLoginCancelCommandType,
     },
 
     /// Catch-all variant for unrecognized discriminant values.
@@ -38,19 +37,24 @@ pub enum WsTgQrLoginCommand {
 }
 
 impl WsTgQrLoginCommand {
-    pub fn start(session_id: String) -> Self {
-        Self::Start { session_id }
+    pub fn start(session_id: String, r#type: WsTgQrLoginStartCommandType) -> Self {
+        Self::Start { session_id, r#type }
     }
 
-    pub fn complete(password: String, session_id: String) -> Self {
+    pub fn complete(
+        password: String,
+        session_id: String,
+        r#type: WsTgQrLoginCompleteCommandType,
+    ) -> Self {
         Self::Complete {
             password,
             session_id,
+            r#type,
         }
     }
 
-    pub fn cancel(session_id: String) -> Self {
-        Self::Cancel { session_id }
+    pub fn cancel(session_id: String, r#type: WsTgQrLoginCancelCommandType) -> Self {
+        Self::Cancel { session_id, r#type }
     }
 
     pub fn unknown(value: serde_json::Value) -> Self {

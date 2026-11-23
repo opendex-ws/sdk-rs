@@ -8,10 +8,8 @@ pub enum QrLoginEventSerde {
     #[non_exhaustive]
     NewQr {
         #[serde(rename = "qrCodeUrl")]
-        #[serde(default)]
         qr_code_url: String,
         #[serde(rename = "sessionId")]
-        #[serde(default)]
         session_id: String,
     },
 
@@ -19,10 +17,8 @@ pub enum QrLoginEventSerde {
     #[non_exhaustive]
     Success {
         #[serde(rename = "phoneNumber")]
-        #[serde(default)]
         phone_number: String,
         #[serde(rename = "sessionId")]
-        #[serde(default)]
         session_id: String,
     },
 
@@ -30,7 +26,6 @@ pub enum QrLoginEventSerde {
     #[non_exhaustive]
     PasswordRequired {
         #[serde(rename = "sessionId")]
-        #[serde(default)]
         session_id: String,
     },
 
@@ -38,7 +33,6 @@ pub enum QrLoginEventSerde {
     #[non_exhaustive]
     InvalidPassword {
         #[serde(rename = "sessionId")]
-        #[serde(default)]
         session_id: String,
     },
 
@@ -46,10 +40,8 @@ pub enum QrLoginEventSerde {
     #[non_exhaustive]
     Error {
         #[serde(rename = "errorMessage")]
-        #[serde(default)]
         error_message: String,
         #[serde(rename = "sessionId")]
-        #[serde(default)]
         session_id: String,
     },
 

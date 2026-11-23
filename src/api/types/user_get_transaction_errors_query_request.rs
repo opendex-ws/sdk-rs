@@ -3,16 +3,16 @@ pub use crate::prelude::*;
 /// Query parameters for user_get_transaction_errors
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct UserGetTransactionErrorsQueryRequest {
+    /// Zero-based page index. Defaults to 0.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub page: Option<i64>,
+    /// Maximum errors in the page. Defaults to 20 and is capped at 100.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
+    /// Accepted but ignored. It does not narrow the results.
     #[serde(rename = "botId")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub bot_id: Option<String>,
-    #[serde(rename = "botType")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub bot_type: Option<BotType>,
 }
 
 impl UserGetTransactionErrorsQueryRequest {
@@ -27,7 +27,6 @@ pub struct UserGetTransactionErrorsQueryRequestBuilder {
     page: Option<i64>,
     limit: Option<i64>,
     bot_id: Option<String>,
-    bot_type: Option<BotType>,
 }
 
 impl UserGetTransactionErrorsQueryRequestBuilder {
@@ -46,18 +45,12 @@ impl UserGetTransactionErrorsQueryRequestBuilder {
         self
     }
 
-    pub fn bot_type(mut self, value: BotType) -> Self {
-        self.bot_type = Some(value);
-        self
-    }
-
     /// Consumes the builder and constructs a [`UserGetTransactionErrorsQueryRequest`].
     pub fn build(self) -> Result<UserGetTransactionErrorsQueryRequest, BuildError> {
         Ok(UserGetTransactionErrorsQueryRequest {
             page: self.page,
             limit: self.limit,
             bot_id: self.bot_id,
-            bot_type: self.bot_type,
         })
     }
 }

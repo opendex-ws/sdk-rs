@@ -1,10 +1,12 @@
 pub use crate::prelude::*;
 
+/// Request to withdraw affiliate commissions or cashback to an authorized wallet on a supported chain.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct WithdrawRequest {
-    #[serde(default)]
+    /// Wallet address that receives the withdrawal. It must belong to the authenticated user.
     pub address: Address,
-    pub chain: SupportedChainName,
+    /// Chain to withdraw on.
+    pub chain: Chain,
 }
 
 impl WithdrawRequest {
@@ -17,7 +19,7 @@ impl WithdrawRequest {
 #[non_exhaustive]
 pub struct WithdrawRequestBuilder {
     address: Option<Address>,
-    chain: Option<SupportedChainName>,
+    chain: Option<Chain>,
 }
 
 impl WithdrawRequestBuilder {
@@ -26,7 +28,7 @@ impl WithdrawRequestBuilder {
         self
     }
 
-    pub fn chain(mut self, value: SupportedChainName) -> Self {
+    pub fn chain(mut self, value: Chain) -> Self {
         self.chain = Some(value);
         self
     }

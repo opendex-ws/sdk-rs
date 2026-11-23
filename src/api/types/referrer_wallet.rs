@@ -1,10 +1,12 @@
 pub use crate::prelude::*;
 
+/// A referrer's wallet address paired with the chain on which it is used.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct ReferrerWallet {
-    #[serde(default)]
+    /// Address of the referrer's wallet.
     pub address: Address,
-    pub chain: SupportedChainName,
+    /// Chain the wallet is on.
+    pub chain: Chain,
 }
 
 impl ReferrerWallet {
@@ -17,7 +19,7 @@ impl ReferrerWallet {
 #[non_exhaustive]
 pub struct ReferrerWalletBuilder {
     address: Option<Address>,
-    chain: Option<SupportedChainName>,
+    chain: Option<Chain>,
 }
 
 impl ReferrerWalletBuilder {
@@ -26,7 +28,7 @@ impl ReferrerWalletBuilder {
         self
     }
 
-    pub fn chain(mut self, value: SupportedChainName) -> Self {
+    pub fn chain(mut self, value: Chain) -> Self {
         self.chain = Some(value);
         self
     }

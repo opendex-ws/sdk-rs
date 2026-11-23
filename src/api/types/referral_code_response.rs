@@ -1,11 +1,12 @@
 pub use crate::prelude::*;
 
+/// The authenticated user's referral identifier and whether it is their username or a separate referral code.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct ReferralCodeResponse {
-    #[serde(default)]
+    /// The user's referral code, which is their username when they have one.
     pub code: String,
+    /// Whether `code` is the user's username rather than a generated code.
     #[serde(rename = "isUsername")]
-    #[serde(default)]
     pub is_username: bool,
 }
 

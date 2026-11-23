@@ -1,21 +1,22 @@
 pub use crate::prelude::*;
 
+/// Metadata for a Telegram dialog returned by the chat-discovery flow, including its identity, display name, username, and chat classification.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct DialogChatSerde {
+    /// Telegram chat-type code: 0 for unspecified, 1 for user, 2 for bot, 3 for group, and 4 for channel. Handle other integer values for forward compatibility.
     #[serde(rename = "chatType")]
-    #[serde(default)]
     pub chat_type: i64,
-    #[serde(default)]
+    /// Telegram chat identifier.
     pub id: i64,
+    /// Whether the Telegram chat is a forum. `true` indicates forum status; `false` indicates that it is not a forum.
     #[serde(rename = "isForum")]
-    #[serde(default)]
     pub is_forum: bool,
+    /// Whether the Telegram chat is a supergroup.
     #[serde(rename = "isSuperGroup")]
-    #[serde(default)]
     pub is_super_group: bool,
-    #[serde(default)]
+    /// Displayed name of the Telegram chat.
     pub name: String,
-    #[serde(default)]
+    /// Telegram chat username, or an empty string when no username is provided.
     pub username: String,
 }
 

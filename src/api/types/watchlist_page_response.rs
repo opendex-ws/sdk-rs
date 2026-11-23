@@ -1,42 +1,32 @@
 pub use crate::prelude::*;
 
-/// Full watchlist page payload.
-///
-/// Contains the feed data for each watchlist tab (caller signals, copy-trade activity,
-/// Telegram-sourced calls, user-list calls) **plus** the source catalogs needed to
-/// populate picker UIs (builtin callers, user's Telegram chats, user lists, tracked wallets)
-/// and the user's Telegram login status.
-///
-/// When unauthenticated, only `callers` and `builtinCallers` are populated — all
-/// user-specific fields (`copyTrade`, `telegram`, `userList`, source catalogs,
-/// `telegramStatus`) are `null`.
+/// Initial watchlist snapshot containing feed, source catalogs, rankings, and optional Telegram session, managed-chat, sender, and topic data for the requested caller views.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct WatchlistPageResponse {
-    #[serde(rename = "builtinCallers")]
+    /// Feeds for `all`, `callers`, `tg`, `lists`, and `wallets`. The last three are `null` without authentication; any family is `null` when it fails.
+    pub feed: WatchlistFeedPageFamily,
+    /// Sections that failed to load, and whether retrying may help. A failed section is `null` while the rest still works.
+    pub meta: PageMeta,
+    /// Rankings for `all`, `callers`, `tg`, `lists`, and `wallets`. The last three are `null` without authentication; any family is `null` when it fails.
+    pub ranking: WatchlistRankingPageFamily,
+    /// Source catalogs for `all`, `callers`, `tg`, `lists`, and `wallets`. The last three are `null` without authentication; any catalog is `null` when it fails.
+    pub sources: WatchlistSourcesPageFamily,
+    /// Every sender in the selected Telegram chat. `null` when no chat was requested or the list cannot be read.
+    #[serde(rename = "tgChatSenders")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub builtin_callers: Option<PaginatedBuiltinCallerResponse>,
-    #[serde(rename = "callerWallets")]
+    pub tg_chat_senders: Option<TgSendersResponse>,
+    /// Every forum topic in the selected Telegram chat. `null` when no chat was requested or the list cannot be read.
+    #[serde(rename = "tgChatTopics")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub caller_wallets: Option<PaginatedWalletCallerResponse>,
+    pub tg_chat_topics: Option<TgTopicsResponse>,
+    /// Managed Telegram chats available to the authenticated caller. `null` means the chat inventory was not returned, including for unauthenticated requests or an unavailable Telegram service.
+    #[serde(rename = "tgChats")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub callers: Option<WatchlistCallResponse>,
-    #[serde(rename = "copyTrade")]
+    pub tg_chats: Option<Vec<TgManagedChat>>,
+    /// Whether the caller has a working Telegram session. `null` for unauthenticated callers or when the status cannot be read.
+    #[serde(rename = "tgLoginStatus")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub copy_trade: Option<WatchlistCallResponse>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub telegram: Option<WatchlistCallResponse>,
-    #[serde(rename = "telegramChats")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub telegram_chats: Option<PaginatedTelegramChatCallerResponse>,
-    #[serde(rename = "telegramStatus")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub telegram_status: Option<LoginStatusResponse>,
-    #[serde(rename = "userList")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub user_list: Option<WatchlistCallResponse>,
-    #[serde(rename = "userLists")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub user_lists: Option<PaginatedUserListCallerResponse>,
+    pub tg_login_status: Option<TgLoginStatusResponse>,
 }
 
 impl WatchlistPageResponse {
@@ -48,75 +38,77 @@ impl WatchlistPageResponse {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct WatchlistPageResponseBuilder {
-    builtin_callers: Option<PaginatedBuiltinCallerResponse>,
-    caller_wallets: Option<PaginatedWalletCallerResponse>,
-    callers: Option<WatchlistCallResponse>,
-    copy_trade: Option<WatchlistCallResponse>,
-    telegram: Option<WatchlistCallResponse>,
-    telegram_chats: Option<PaginatedTelegramChatCallerResponse>,
-    telegram_status: Option<LoginStatusResponse>,
-    user_list: Option<WatchlistCallResponse>,
-    user_lists: Option<PaginatedUserListCallerResponse>,
+    feed: Option<WatchlistFeedPageFamily>,
+    meta: Option<PageMeta>,
+    ranking: Option<WatchlistRankingPageFamily>,
+    sources: Option<WatchlistSourcesPageFamily>,
+    tg_chat_senders: Option<TgSendersResponse>,
+    tg_chat_topics: Option<TgTopicsResponse>,
+    tg_chats: Option<Vec<TgManagedChat>>,
+    tg_login_status: Option<TgLoginStatusResponse>,
 }
 
 impl WatchlistPageResponseBuilder {
-    pub fn builtin_callers(mut self, value: PaginatedBuiltinCallerResponse) -> Self {
-        self.builtin_callers = Some(value);
+    pub fn feed(mut self, value: WatchlistFeedPageFamily) -> Self {
+        self.feed = Some(value);
         self
     }
 
-    pub fn caller_wallets(mut self, value: PaginatedWalletCallerResponse) -> Self {
-        self.caller_wallets = Some(value);
+    pub fn meta(mut self, value: PageMeta) -> Self {
+        self.meta = Some(value);
         self
     }
 
-    pub fn callers(mut self, value: WatchlistCallResponse) -> Self {
-        self.callers = Some(value);
+    pub fn ranking(mut self, value: WatchlistRankingPageFamily) -> Self {
+        self.ranking = Some(value);
         self
     }
 
-    pub fn copy_trade(mut self, value: WatchlistCallResponse) -> Self {
-        self.copy_trade = Some(value);
+    pub fn sources(mut self, value: WatchlistSourcesPageFamily) -> Self {
+        self.sources = Some(value);
         self
     }
 
-    pub fn telegram(mut self, value: WatchlistCallResponse) -> Self {
-        self.telegram = Some(value);
+    pub fn tg_chat_senders(mut self, value: TgSendersResponse) -> Self {
+        self.tg_chat_senders = Some(value);
         self
     }
 
-    pub fn telegram_chats(mut self, value: PaginatedTelegramChatCallerResponse) -> Self {
-        self.telegram_chats = Some(value);
+    pub fn tg_chat_topics(mut self, value: TgTopicsResponse) -> Self {
+        self.tg_chat_topics = Some(value);
         self
     }
 
-    pub fn telegram_status(mut self, value: LoginStatusResponse) -> Self {
-        self.telegram_status = Some(value);
+    pub fn tg_chats(mut self, value: Vec<TgManagedChat>) -> Self {
+        self.tg_chats = Some(value);
         self
     }
 
-    pub fn user_list(mut self, value: WatchlistCallResponse) -> Self {
-        self.user_list = Some(value);
-        self
-    }
-
-    pub fn user_lists(mut self, value: PaginatedUserListCallerResponse) -> Self {
-        self.user_lists = Some(value);
+    pub fn tg_login_status(mut self, value: TgLoginStatusResponse) -> Self {
+        self.tg_login_status = Some(value);
         self
     }
 
     /// Consumes the builder and constructs a [`WatchlistPageResponse`].
+    /// This method will fail if any of the following fields are not set:
+    /// - [`feed`](WatchlistPageResponseBuilder::feed)
+    /// - [`meta`](WatchlistPageResponseBuilder::meta)
+    /// - [`ranking`](WatchlistPageResponseBuilder::ranking)
+    /// - [`sources`](WatchlistPageResponseBuilder::sources)
     pub fn build(self) -> Result<WatchlistPageResponse, BuildError> {
         Ok(WatchlistPageResponse {
-            builtin_callers: self.builtin_callers,
-            caller_wallets: self.caller_wallets,
-            callers: self.callers,
-            copy_trade: self.copy_trade,
-            telegram: self.telegram,
-            telegram_chats: self.telegram_chats,
-            telegram_status: self.telegram_status,
-            user_list: self.user_list,
-            user_lists: self.user_lists,
+            feed: self.feed.ok_or_else(|| BuildError::missing_field("feed"))?,
+            meta: self.meta.ok_or_else(|| BuildError::missing_field("meta"))?,
+            ranking: self
+                .ranking
+                .ok_or_else(|| BuildError::missing_field("ranking"))?,
+            sources: self
+                .sources
+                .ok_or_else(|| BuildError::missing_field("sources"))?,
+            tg_chat_senders: self.tg_chat_senders,
+            tg_chat_topics: self.tg_chat_topics,
+            tg_chats: self.tg_chats,
+            tg_login_status: self.tg_login_status,
         })
     }
 }

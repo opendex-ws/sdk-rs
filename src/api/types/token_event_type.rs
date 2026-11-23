@@ -1,5 +1,6 @@
 pub use crate::prelude::*;
 
+/// Category of token update emitted by WebSocket token-event topics: `Price`, `Stats`, `Swaps`, `Holders`, `TopTraders`, or `Migration`.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum TokenEventType {
@@ -9,6 +10,7 @@ pub enum TokenEventType {
     Holders,
     TopTraders,
     Migration,
+    ChartMarkers,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -23,6 +25,7 @@ impl Serialize for TokenEventType {
             Self::Holders => serializer.serialize_str("Holders"),
             Self::TopTraders => serializer.serialize_str("TopTraders"),
             Self::Migration => serializer.serialize_str("Migration"),
+            Self::ChartMarkers => serializer.serialize_str("ChartMarkers"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -38,6 +41,7 @@ impl<'de> Deserialize<'de> for TokenEventType {
             "Holders" => Ok(Self::Holders),
             "TopTraders" => Ok(Self::TopTraders),
             "Migration" => Ok(Self::Migration),
+            "ChartMarkers" => Ok(Self::ChartMarkers),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -52,6 +56,7 @@ impl fmt::Display for TokenEventType {
             Self::Holders => write!(f, "Holders"),
             Self::TopTraders => write!(f, "TopTraders"),
             Self::Migration => write!(f, "Migration"),
+            Self::ChartMarkers => write!(f, "ChartMarkers"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

@@ -1,3 +1,4 @@
+#![allow(non_camel_case_types, unused_variables, dead_code)]
 //! # OpenDEX Backend API v2 SDK
 //!
 //! The official Rust SDK for the OpenDEX Backend API v2.
@@ -5,7 +6,7 @@
 //! ## Getting Started
 //!
 //! ```rust
-//! use opendex_api::prelude::*;
+//! use opendex::prelude::*;
 //!
 //! #[tokio::main]
 //! async fn main() {
@@ -14,7 +15,22 @@
 //!         ..Default::default()
 //!     };
 //!     let client = ApiClient::new(config).expect("Failed to build client");
-//!     client.account_v2.account_get_wallets(None).await;
+//!     client
+//!         .auth_v2
+//!         .auth_challenge(
+//!             &AuthChallengeWeb3OnlyRequest {
+//!                 method: AuthChallengeMethod::Web3,
+//!                 web3: AuthChallengeWeb3Request {
+//!                     address: "address".to_string(),
+//!                     chain: Chain::Sol,
+//!                     chain_id: None,
+//!                     domain: None,
+//!                     signature_protocol: SignatureProtocol::EvmPersonalSign,
+//!                 },
+//!             },
+//!             None,
+//!         )
+//!         .await;
 //! }
 //! ```
 //!
@@ -39,3 +55,13 @@ pub use client::*;
 pub use config::*;
 pub use core::*;
 pub use error::{ApiError, BuildError};
+
+pub mod realtime;
+pub mod rest_snapshot;
+
+pub use realtime::{
+    canonical, clock, errors, protocol, rules, session, standard_rules, topics_generated,
+    transport, types_generated,
+};
+pub mod rest_pagination;
+pub mod sdk;

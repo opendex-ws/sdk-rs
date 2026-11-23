@@ -1,22 +1,24 @@
 pub use crate::prelude::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
+/// Current fee rates and cashback information for the authenticated user on the requested chain.
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct FeeRateResponse {
-    /// Affiliate commission rate as a percentage: `1.0` = 1%.
+    /// Affiliate fee rate for the chain, including any boosts the user has.
     #[serde(rename = "affiliateRate")]
-    #[serde(default)]
-    pub affiliate_rate: StringEncodedDecimal,
+    #[serde(with = "crate::core::number_serializers")]
+    pub affiliate_rate: f64,
+    /// Cashback ready to withdraw, in the chain's peg token. Reports 0 while a withdrawal is pending.
     #[serde(rename = "cashbackAvailable")]
-    #[serde(default)]
-    pub cashback_available: StringEncodedDecimal,
-    /// Cashback rate as a percentage: `1.0` = 1%. Scales with trading volume.
+    #[serde(with = "crate::core::number_serializers")]
+    pub cashback_available: f64,
+    /// Cashback rate for the user on this chain. Rises with trading volume and caps at 25%.
     #[serde(rename = "cashbackRate")]
-    #[serde(default)]
-    pub cashback_rate: StringEncodedDecimal,
-    /// System fee rate as a percentage: `1.0` = 1%.
+    #[serde(with = "crate::core::number_serializers")]
+    pub cashback_rate: f64,
+    /// System fee rate for the chain, after any discounts the user has. Never below 0.
     #[serde(rename = "systemFeeRate")]
-    #[serde(default)]
-    pub system_fee_rate: StringEncodedDecimal,
+    #[serde(with = "crate::core::number_serializers")]
+    pub system_fee_rate: f64,
 }
 
 impl FeeRateResponse {
@@ -28,29 +30,29 @@ impl FeeRateResponse {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct FeeRateResponseBuilder {
-    affiliate_rate: Option<StringEncodedDecimal>,
-    cashback_available: Option<StringEncodedDecimal>,
-    cashback_rate: Option<StringEncodedDecimal>,
-    system_fee_rate: Option<StringEncodedDecimal>,
+    affiliate_rate: Option<f64>,
+    cashback_available: Option<f64>,
+    cashback_rate: Option<f64>,
+    system_fee_rate: Option<f64>,
 }
 
 impl FeeRateResponseBuilder {
-    pub fn affiliate_rate(mut self, value: StringEncodedDecimal) -> Self {
+    pub fn affiliate_rate(mut self, value: f64) -> Self {
         self.affiliate_rate = Some(value);
         self
     }
 
-    pub fn cashback_available(mut self, value: StringEncodedDecimal) -> Self {
+    pub fn cashback_available(mut self, value: f64) -> Self {
         self.cashback_available = Some(value);
         self
     }
 
-    pub fn cashback_rate(mut self, value: StringEncodedDecimal) -> Self {
+    pub fn cashback_rate(mut self, value: f64) -> Self {
         self.cashback_rate = Some(value);
         self
     }
 
-    pub fn system_fee_rate(mut self, value: StringEncodedDecimal) -> Self {
+    pub fn system_fee_rate(mut self, value: f64) -> Self {
         self.system_fee_rate = Some(value);
         self
     }

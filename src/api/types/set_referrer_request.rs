@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct SetReferrerRequest {
-    #[serde(default)]
+    /// Referral code of the user to become your referrer, either a short UUID or a username. They must be in your organization and cannot be you.
     pub code: String,
 }
 

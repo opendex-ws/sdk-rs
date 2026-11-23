@@ -12,8 +12,9 @@ pub mod resources;
 pub mod types;
 
 pub use resources::{
-    AccountV2Client, ApiClient, AutobuyV2Client, CallersV2Client, CopytradeV2Client, PagesV2Client,
-    ReferralV2Client, ScannerV2Client, TelegramV2Client, TokenV2Client, TradeV2Client,
-    UserListV2Client, UserV2Client, WalletV2Client, WatchlistV2Client,
+    ApiClient, AuthV2Client, AvatarV2Client, BotsV2Client, CustomSignalsV2Client, HistoryV2Client,
+    MarketplaceV2Client, PagesV2Client, PolymarketV2Client, ProfilesV2Client, ReferralV2Client,
+    RingsV2Client, ScannerV2Client, TokenV2Client, TradeV2Client, TraderAnalyticsV2Client,
+    TwitterV2Client, UserV2Client, VenueFundingV2Client, WalletsV2Client, WatchlistV2Client,
 };
 pub use types::*;

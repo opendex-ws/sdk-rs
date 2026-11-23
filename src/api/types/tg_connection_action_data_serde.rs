@@ -1,13 +1,17 @@
 pub use crate::prelude::*;
 
+/// Details of a supported Telegram connection event. For a supported event, exactly one event field is populated and the others are `null`.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct TgConnectionActionDataSerde {
+    /// Details of a Telegram chat-title edit, including the account phone number, chat ID, and new title. `null` when this object does not represent a chat-title edit.
     #[serde(rename = "chatTitleWasEdited")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub chat_title_was_edited: Option<ChatTitleWasEditedSerde>,
+    /// Details of a Telegram account joining a chat, including the account phone number and chat details. `null` when this object does not represent a user-joined-chat event.
     #[serde(rename = "userJoinedChat")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub user_joined_chat: Option<UserJoinedChatSerde>,
+    /// Details of a Telegram account leaving a chat, including the account phone number and chat ID. `null` when this object does not represent a user-left-chat event.
     #[serde(rename = "userLeftChat")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub user_left_chat: Option<UserLeftChatSerde>,

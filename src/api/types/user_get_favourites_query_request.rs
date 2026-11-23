@@ -3,10 +3,9 @@ pub use crate::prelude::*;
 /// Query parameters for user_get_favourites
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct UserGetFavouritesQueryRequest {
+    /// Cursor from a previous page. Omit it for the first page. Each page holds 50 favourites.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub page: Option<i64>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub limit: Option<i64>,
+    pub cursor: Option<String>,
 }
 
 impl UserGetFavouritesQueryRequest {
@@ -18,26 +17,19 @@ impl UserGetFavouritesQueryRequest {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct UserGetFavouritesQueryRequestBuilder {
-    page: Option<i64>,
-    limit: Option<i64>,
+    cursor: Option<String>,
 }
 
 impl UserGetFavouritesQueryRequestBuilder {
-    pub fn page(mut self, value: i64) -> Self {
-        self.page = Some(value);
-        self
-    }
-
-    pub fn limit(mut self, value: i64) -> Self {
-        self.limit = Some(value);
+    pub fn cursor(mut self, value: impl Into<String>) -> Self {
+        self.cursor = Some(value.into());
         self
     }
 
     /// Consumes the builder and constructs a [`UserGetFavouritesQueryRequest`].
     pub fn build(self) -> Result<UserGetFavouritesQueryRequest, BuildError> {
         Ok(UserGetFavouritesQueryRequest {
-            page: self.page,
-            limit: self.limit,
+            cursor: self.cursor,
         })
     }
 }

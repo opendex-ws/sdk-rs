@@ -2,10 +2,30 @@ use thiserror::Error;
 
 #[derive(Error, Debug)]
 pub enum ApiError {
+    #[error("BadRequestError: Bad request - {{message}}")]
+    BadRequestError {
+        message: String,
+        field: Option<String>,
+        details: Option<String>,
+    },
     #[error("UnauthorizedError: Authentication failed - {{message}}")]
     UnauthorizedError {
         message: String,
         auth_type: Option<String>,
+    },
+    #[error("UnsupportedMediaTypeError: {{message}}")]
+    UnsupportedMediaTypeError { message: String },
+    #[error("UnprocessableEntityError: Unprocessable entity - {{message}}")]
+    UnprocessableEntityError {
+        message: String,
+        field: Option<String>,
+        validation_error: Option<String>,
+    },
+    #[error("TooManyRequestsError: Rate limit exceeded - {{message}}")]
+    TooManyRequestsError {
+        message: String,
+        retry_after_seconds: Option<u64>,
+        limit_type: Option<String>,
     },
     #[error("ForbiddenError: Access forbidden - {{message}}")]
     ForbiddenError {
@@ -19,23 +39,28 @@ pub enum ApiError {
         resource_id: Option<String>,
         resource_type: Option<String>,
     },
-    #[error("BadRequestError: Bad request - {{message}}")]
-    BadRequestError {
-        message: String,
-        field: Option<String>,
-        details: Option<String>,
-    },
+    #[error("BadGatewayError: {{message}}")]
+    BadGatewayError { message: String },
+    #[error("ServiceUnavailableError: {{message}}")]
+    ServiceUnavailableError { message: String },
     #[error("ConflictError: Conflict - {{message}}")]
     ConflictError {
         message: String,
         conflict_type: Option<String>,
     },
-    #[error("UnprocessableEntityError: Unprocessable entity - {{message}}")]
-    UnprocessableEntityError {
+    #[error("ContentTooLargeError: {{message}}")]
+    ContentTooLargeError { message: String },
+    #[error("InternalServerError: Internal server error - {{message}}")]
+    InternalServerError {
         message: String,
-        field: Option<String>,
-        validation_error: Option<String>,
+        error_id: Option<String>,
     },
+    #[error("NotImplementedError: {{message}}")]
+    NotImplementedError { message: String },
+    #[error("GatewayTimeoutError: {{message}}")]
+    GatewayTimeoutError { message: String },
+    #[error("PreconditionFailedError: {{message}}")]
+    PreconditionFailedError { message: String },
     #[error("HTTP error {status}: {message}")]
     Http { status: u16, message: String },
     #[error("Network error: {0}")]
@@ -59,6 +84,31 @@ pub enum ApiError {
 impl ApiError {
     pub fn from_response(status_code: u16, body: Option<&str>) -> Self {
         match status_code {
+            400 => {
+                // Parse error body for BadRequestError;
+                if let Some(body_str) = body {
+                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                        return Self::BadRequestError {
+                            message: parsed
+                                .get("message")
+                                .and_then(|v| v.as_str())
+                                .unwrap_or("Unknown error")
+                                .to_string(),
+                            field: parsed
+                                .get("field")
+                                .and_then(|v| v.as_str().map(|s| s.to_string())),
+                            details: parsed
+                                .get("details")
+                                .and_then(|v| v.as_str().map(|s| s.to_string())),
+                        };
+                    }
+                }
+                return Self::BadRequestError {
+                    message: body.unwrap_or("Unknown error").to_string(),
+                    field: None,
+                    details: None,
+                };
+            }
             401 => {
                 // Parse error body for UnauthorizedError;
                 if let Some(body_str) = body {
@@ -78,6 +128,73 @@ impl ApiError {
                 return Self::UnauthorizedError {
                     message: body.unwrap_or("Unknown error").to_string(),
                     auth_type: None,
+                };
+            }
+            415 => {
+                // Parse error body for UnsupportedMediaTypeError;
+                if let Some(body_str) = body {
+                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                        return Self::UnsupportedMediaTypeError {
+                            message: parsed
+                                .get("message")
+                                .and_then(|v| v.as_str())
+                                .unwrap_or("Unknown error")
+                                .to_string(),
+                        };
+                    }
+                }
+                return Self::UnsupportedMediaTypeError {
+                    message: body.unwrap_or("Unknown error").to_string(),
+                };
+            }
+            422 => {
+                // Parse error body for UnprocessableEntityError;
+                if let Some(body_str) = body {
+                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                        return Self::UnprocessableEntityError {
+                            message: parsed
+                                .get("message")
+                                .and_then(|v| v.as_str())
+                                .unwrap_or("Unknown error")
+                                .to_string(),
+                            field: parsed
+                                .get("field")
+                                .and_then(|v| v.as_str().map(|s| s.to_string())),
+                            validation_error: parsed
+                                .get("validation_error")
+                                .and_then(|v| v.as_str().map(|s| s.to_string())),
+                        };
+                    }
+                }
+                return Self::UnprocessableEntityError {
+                    message: body.unwrap_or("Unknown error").to_string(),
+                    field: None,
+                    validation_error: None,
+                };
+            }
+            429 => {
+                // Parse error body for TooManyRequestsError;
+                if let Some(body_str) = body {
+                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                        return Self::TooManyRequestsError {
+                            message: parsed
+                                .get("message")
+                                .and_then(|v| v.as_str())
+                                .unwrap_or("Unknown error")
+                                .to_string(),
+                            retry_after_seconds: parsed
+                                .get("retry_after_seconds")
+                                .and_then(|v| v.as_u64()),
+                            limit_type: parsed
+                                .get("limit_type")
+                                .and_then(|v| v.as_str().map(|s| s.to_string())),
+                        };
+                    }
+                }
+                return Self::TooManyRequestsError {
+                    message: body.unwrap_or("Unknown error").to_string(),
+                    retry_after_seconds: None,
+                    limit_type: None,
                 };
             }
             403 => {
@@ -130,29 +247,38 @@ impl ApiError {
                     resource_type: None,
                 };
             }
-            400 => {
-                // Parse error body for BadRequestError;
+            502 => {
+                // Parse error body for BadGatewayError;
                 if let Some(body_str) = body {
                     if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
-                        return Self::BadRequestError {
+                        return Self::BadGatewayError {
                             message: parsed
                                 .get("message")
                                 .and_then(|v| v.as_str())
                                 .unwrap_or("Unknown error")
                                 .to_string(),
-                            field: parsed
-                                .get("field")
-                                .and_then(|v| v.as_str().map(|s| s.to_string())),
-                            details: parsed
-                                .get("details")
-                                .and_then(|v| v.as_str().map(|s| s.to_string())),
                         };
                     }
                 }
-                return Self::BadRequestError {
+                return Self::BadGatewayError {
                     message: body.unwrap_or("Unknown error").to_string(),
-                    field: None,
-                    details: None,
+                };
+            }
+            503 => {
+                // Parse error body for ServiceUnavailableError;
+                if let Some(body_str) = body {
+                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                        return Self::ServiceUnavailableError {
+                            message: parsed
+                                .get("message")
+                                .and_then(|v| v.as_str())
+                                .unwrap_or("Unknown error")
+                                .to_string(),
+                        };
+                    }
+                }
+                return Self::ServiceUnavailableError {
+                    message: body.unwrap_or("Unknown error").to_string(),
                 };
             }
             409 => {
@@ -176,29 +302,93 @@ impl ApiError {
                     conflict_type: None,
                 };
             }
-            422 => {
-                // Parse error body for UnprocessableEntityError;
+            413 => {
+                // Parse error body for ContentTooLargeError;
                 if let Some(body_str) = body {
                     if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
-                        return Self::UnprocessableEntityError {
+                        return Self::ContentTooLargeError {
                             message: parsed
                                 .get("message")
                                 .and_then(|v| v.as_str())
                                 .unwrap_or("Unknown error")
                                 .to_string(),
-                            field: parsed
-                                .get("field")
-                                .and_then(|v| v.as_str().map(|s| s.to_string())),
-                            validation_error: parsed
-                                .get("validation_error")
+                        };
+                    }
+                }
+                return Self::ContentTooLargeError {
+                    message: body.unwrap_or("Unknown error").to_string(),
+                };
+            }
+            500 => {
+                // Parse error body for InternalServerError;
+                if let Some(body_str) = body {
+                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                        return Self::InternalServerError {
+                            message: parsed
+                                .get("message")
+                                .and_then(|v| v.as_str())
+                                .unwrap_or("Unknown error")
+                                .to_string(),
+                            error_id: parsed
+                                .get("error_id")
                                 .and_then(|v| v.as_str().map(|s| s.to_string())),
                         };
                     }
                 }
-                return Self::UnprocessableEntityError {
+                return Self::InternalServerError {
                     message: body.unwrap_or("Unknown error").to_string(),
-                    field: None,
-                    validation_error: None,
+                    error_id: None,
+                };
+            }
+            501 => {
+                // Parse error body for NotImplementedError;
+                if let Some(body_str) = body {
+                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                        return Self::NotImplementedError {
+                            message: parsed
+                                .get("message")
+                                .and_then(|v| v.as_str())
+                                .unwrap_or("Unknown error")
+                                .to_string(),
+                        };
+                    }
+                }
+                return Self::NotImplementedError {
+                    message: body.unwrap_or("Unknown error").to_string(),
+                };
+            }
+            504 => {
+                // Parse error body for GatewayTimeoutError;
+                if let Some(body_str) = body {
+                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                        return Self::GatewayTimeoutError {
+                            message: parsed
+                                .get("message")
+                                .and_then(|v| v.as_str())
+                                .unwrap_or("Unknown error")
+                                .to_string(),
+                        };
+                    }
+                }
+                return Self::GatewayTimeoutError {
+                    message: body.unwrap_or("Unknown error").to_string(),
+                };
+            }
+            412 => {
+                // Parse error body for PreconditionFailedError;
+                if let Some(body_str) = body {
+                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                        return Self::PreconditionFailedError {
+                            message: parsed
+                                .get("message")
+                                .and_then(|v| v.as_str())
+                                .unwrap_or("Unknown error")
+                                .to_string(),
+                        };
+                    }
+                }
+                return Self::PreconditionFailedError {
+                    message: body.unwrap_or("Unknown error").to_string(),
                 };
             }
             _ => Self::Http {

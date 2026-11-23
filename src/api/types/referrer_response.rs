@@ -1,13 +1,15 @@
 pub use crate::prelude::*;
 
+/// Information about the user who referred the authenticated user, including their identifier, optional username, and available wallet addresses.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct ReferrerResponse {
+    /// UUID of the referrer.
     #[serde(rename = "userId")]
-    #[serde(default)]
     pub user_id: String,
+    /// Username of the referrer, when they have one.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub username: Option<String>,
-    #[serde(default)]
+    /// The referrer's wallet addresses that your organization can see.
     pub wallets: Vec<ReferrerWallet>,
 }
 

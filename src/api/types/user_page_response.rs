@@ -1,40 +1,30 @@
 pub use crate::prelude::*;
 
-/// Full user/account page payload.
-///
-/// Aggregates the user's profile, wallets, favourited tokens, trade config presets,
-/// settings, referral code, commission summary, fee rates for all supported chains,
-/// Telegram login status, and Telegram chat list. All sub-queries run concurrently.
+/// Aggregated page data for the authenticated user. Each section is loaded independently and may be `null` if its source fails; use meta.sourceFailures to identify unavailable sections.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct UserPageResponse {
+    /// Referral commission totals per chain and overall, or `null` when the source fails. Chains with nothing earned report zero.
     #[serde(rename = "commissionsSummary")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub commissions_summary: Option<CommissionSummaryResponse>,
+    /// The user's first page of favourite tokens, or `null` when the source fails.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub favourites: Option<PaginatedFavouriteResponse>,
-    /// Fee rates for all supported chains (ETH, SOL, BASE, BSC). Each entry includes
-    /// system fee rate, affiliate rate, cashback rate, and available cashback balance.
-    #[serde(rename = "feeRates")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub fee_rates: Option<Vec<ChainFeeRateResponse>>,
+    pub favourites: Option<UserFavouritesResponse>,
+    /// Metadata for the page response, including failures reported separately for individual data sources.
+    pub meta: PageMeta,
+    /// The user's profile, or `null` when the source fails.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub profile: Option<ProfileResponse>,
+    /// The user's referral code, which is their username when they have one. `null` when the source fails.
     #[serde(rename = "referralCode")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub referral_code: Option<ReferralCodeResponse>,
+    /// The user's settings, or `null` when the source fails. Users with nothing saved get the defaults.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub settings: Option<SettingsResponse>,
-    #[serde(rename = "telegramChats")]
+    /// The user's wallets and their assets, or `null` when the source fails.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub telegram_chats: Option<TelegramChatsResponse>,
-    #[serde(rename = "telegramStatus")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub telegram_status: Option<LoginStatusResponse>,
-    #[serde(rename = "tradeConfigs")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub trade_configs: Option<TradeConfigsResponse>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub wallets: Option<WalletsResponse>,
+    pub wallets: Option<UserWalletsResponse>,
 }
 
 impl UserPageResponse {
@@ -47,15 +37,12 @@ impl UserPageResponse {
 #[non_exhaustive]
 pub struct UserPageResponseBuilder {
     commissions_summary: Option<CommissionSummaryResponse>,
-    favourites: Option<PaginatedFavouriteResponse>,
-    fee_rates: Option<Vec<ChainFeeRateResponse>>,
+    favourites: Option<UserFavouritesResponse>,
+    meta: Option<PageMeta>,
     profile: Option<ProfileResponse>,
     referral_code: Option<ReferralCodeResponse>,
     settings: Option<SettingsResponse>,
-    telegram_chats: Option<TelegramChatsResponse>,
-    telegram_status: Option<LoginStatusResponse>,
-    trade_configs: Option<TradeConfigsResponse>,
-    wallets: Option<WalletsResponse>,
+    wallets: Option<UserWalletsResponse>,
 }
 
 impl UserPageResponseBuilder {
@@ -64,13 +51,13 @@ impl UserPageResponseBuilder {
         self
     }
 
-    pub fn favourites(mut self, value: PaginatedFavouriteResponse) -> Self {
+    pub fn favourites(mut self, value: UserFavouritesResponse) -> Self {
         self.favourites = Some(value);
         self
     }
 
-    pub fn fee_rates(mut self, value: Vec<ChainFeeRateResponse>) -> Self {
-        self.fee_rates = Some(value);
+    pub fn meta(mut self, value: PageMeta) -> Self {
+        self.meta = Some(value);
         self
     }
 
@@ -89,38 +76,22 @@ impl UserPageResponseBuilder {
         self
     }
 
-    pub fn telegram_chats(mut self, value: TelegramChatsResponse) -> Self {
-        self.telegram_chats = Some(value);
-        self
-    }
-
-    pub fn telegram_status(mut self, value: LoginStatusResponse) -> Self {
-        self.telegram_status = Some(value);
-        self
-    }
-
-    pub fn trade_configs(mut self, value: TradeConfigsResponse) -> Self {
-        self.trade_configs = Some(value);
-        self
-    }
-
-    pub fn wallets(mut self, value: WalletsResponse) -> Self {
+    pub fn wallets(mut self, value: UserWalletsResponse) -> Self {
         self.wallets = Some(value);
         self
     }
 
     /// Consumes the builder and constructs a [`UserPageResponse`].
+    /// This method will fail if any of the following fields are not set:
+    /// - [`meta`](UserPageResponseBuilder::meta)
     pub fn build(self) -> Result<UserPageResponse, BuildError> {
         Ok(UserPageResponse {
             commissions_summary: self.commissions_summary,
             favourites: self.favourites,
-            fee_rates: self.fee_rates,
+            meta: self.meta.ok_or_else(|| BuildError::missing_field("meta"))?,
             profile: self.profile,
             referral_code: self.referral_code,
             settings: self.settings,
-            telegram_chats: self.telegram_chats,
-            telegram_status: self.telegram_status,
-            trade_configs: self.trade_configs,
             wallets: self.wallets,
         })
     }

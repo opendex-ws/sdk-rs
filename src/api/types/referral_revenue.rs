@@ -1,16 +1,20 @@
 pub use crate::prelude::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
+/// Cumulative referral revenue and commission-generating trading volume for a referred user on a supported chain, in US dollars.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct ReferralRevenue {
-    pub chain: SupportedChainName,
+    /// Chain this revenue was earned on.
+    pub chain: ReferralRevenueChain,
+    /// Commission earned from this referred user across all time, in USD.
     #[serde(rename = "revenueUsd")]
-    #[serde(default)]
-    pub revenue_usd: StringEncodedDecimal,
-    #[serde(default)]
+    #[serde(with = "crate::core::number_serializers")]
+    pub revenue_usd: f64,
+    /// Username of the referred user, or their user ID when unset.
     pub username: String,
+    /// Trading volume this referred user generated across all time, in USD.
     #[serde(rename = "volumeUsd")]
-    #[serde(default)]
-    pub volume_usd: StringEncodedDecimal,
+    #[serde(with = "crate::core::number_serializers")]
+    pub volume_usd: f64,
 }
 
 impl ReferralRevenue {
@@ -22,19 +26,19 @@ impl ReferralRevenue {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct ReferralRevenueBuilder {
-    chain: Option<SupportedChainName>,
-    revenue_usd: Option<StringEncodedDecimal>,
+    chain: Option<ReferralRevenueChain>,
+    revenue_usd: Option<f64>,
     username: Option<String>,
-    volume_usd: Option<StringEncodedDecimal>,
+    volume_usd: Option<f64>,
 }
 
 impl ReferralRevenueBuilder {
-    pub fn chain(mut self, value: SupportedChainName) -> Self {
+    pub fn chain(mut self, value: ReferralRevenueChain) -> Self {
         self.chain = Some(value);
         self
     }
 
-    pub fn revenue_usd(mut self, value: StringEncodedDecimal) -> Self {
+    pub fn revenue_usd(mut self, value: f64) -> Self {
         self.revenue_usd = Some(value);
         self
     }
@@ -44,7 +48,7 @@ impl ReferralRevenueBuilder {
         self
     }
 
-    pub fn volume_usd(mut self, value: StringEncodedDecimal) -> Self {
+    pub fn volume_usd(mut self, value: f64) -> Self {
         self.volume_usd = Some(value);
         self
     }

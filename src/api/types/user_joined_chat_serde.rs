@@ -1,11 +1,12 @@
 pub use crate::prelude::*;
 
+/// Payload describing a user joining a chat, including the user's phone number and the details of the joined chat.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct UserJoinedChatSerde {
-    #[serde(default)]
+    /// Details of the chat that the user joined, including its identifier, name, type, username, and group or forum flags.
     pub chat: DialogChatSerde,
+    /// Phone number of the Telegram account that joined the chat. Returned unchanged as `phoneNumber` in the WebSocket payload.
     #[serde(rename = "phoneNumber")]
-    #[serde(default)]
     pub phone_number: String,
 }
 

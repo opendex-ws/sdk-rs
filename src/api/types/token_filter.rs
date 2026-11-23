@@ -1,39 +1,45 @@
 pub use crate::prelude::*;
 
-/// All filters applied to tokens in a user list. All specified filters are AND'd together — a token must match every filter to be included.
-/// Omit any field to skip that filter entirely.
+/// Composite token filter. Each non-`null` group independently constrains the token; omitted or `null` groups impose no constraint.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct TokenFilter {
+    /// Trading activity criteria, per time window.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub activity: Option<ActivityFilter>,
-    #[serde(rename = "ageHours")]
+    pub activity: Option<TokenActivityFilter>,
+    /// Inclusive range for the request-scoped call count. With source filters, this uses the deduplicated union of calls that match selected built-in and custom integration, caller, and metadata clauses.
+    #[serde(rename = "callCount")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub age_hours: Option<RangeFilterF32>,
+    pub call_count: Option<TokenFilterCallCount>,
+    /// Holder count and holder-category share criteria.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub chain: Option<SupportedChainName>,
-    /// Only include tokens that have paid for DEX promotion/listing.
-    #[serde(rename = "dexPaid")]
+    pub holders: Option<TokenHolderFilter>,
+    /// Market cap, liquidity, and token age criteria.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub dex_paid: Option<bool>,
+    pub market: Option<TokenMarketFilter>,
+    /// Chain, platform, and graduation criteria.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub holders: Option<HolderFilter>,
+    pub scope: Option<TokenFilterScope>,
+    /// Contract-safety criteria. Each field constrains results in one direction only and the opposite value is ignored, except `honeypot: true` and `proxy: true`, which are rejected.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub liquidity: Option<RangeFilterF32>,
-    #[serde(rename = "marketCap")]
+    pub security: Option<TokenSecurityFilter>,
+    /// Social-link criteria. Only `true` constrains results; `false` is ignored.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub market_cap: Option<RangeFilterF32>,
-    /// Filter by launch platform. Accepts both DEX routers (e.g. RAYDIUM, PUMPFUN) and
-    /// sub-platforms (e.g. BELIEVE, LETS_BONK, BAGS). When both are present they are OR'd.
+    pub socials: Option<TokenSocialFilter>,
+    /// Caller, Telegram connection, Telegram sender, and wallet criteria. A token matches when any listed source called it.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub platforms: Option<Vec<DexFilter>>,
+    pub sources: Option<TokenSourceFilter>,
+    /// Buy, sell, and transfer tax ranges. A token with no tax data never matches a supplied bound.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub security: Option<SecurityFilter>,
+    pub tax: Option<TokenTaxFilter>,
+    /// Theses posted about the token in the last 30 days. See `GET /v2/wallets/thesis`.
+    #[serde(rename = "thesisCount")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub socials: Option<SocialsFilter>,
+    pub thesis_count: Option<TokenFilterThesisCount>,
+    /// Tweets that named the token. Counted over the 7 days before the scanner
+    /// started plus every one since, so it is not an all-time total.
+    #[serde(rename = "tweetCount")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub sources: Option<SourcesFilter>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub tax: Option<TaxFilter>,
+    pub tweet_count: Option<TokenFilterTweetCount>,
 }
 
 impl TokenFilter {
@@ -45,78 +51,72 @@ impl TokenFilter {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct TokenFilterBuilder {
-    activity: Option<ActivityFilter>,
-    age_hours: Option<RangeFilterF32>,
-    chain: Option<SupportedChainName>,
-    dex_paid: Option<bool>,
-    holders: Option<HolderFilter>,
-    liquidity: Option<RangeFilterF32>,
-    market_cap: Option<RangeFilterF32>,
-    platforms: Option<Vec<DexFilter>>,
-    security: Option<SecurityFilter>,
-    socials: Option<SocialsFilter>,
-    sources: Option<SourcesFilter>,
-    tax: Option<TaxFilter>,
+    activity: Option<TokenActivityFilter>,
+    call_count: Option<TokenFilterCallCount>,
+    holders: Option<TokenHolderFilter>,
+    market: Option<TokenMarketFilter>,
+    scope: Option<TokenFilterScope>,
+    security: Option<TokenSecurityFilter>,
+    socials: Option<TokenSocialFilter>,
+    sources: Option<TokenSourceFilter>,
+    tax: Option<TokenTaxFilter>,
+    thesis_count: Option<TokenFilterThesisCount>,
+    tweet_count: Option<TokenFilterTweetCount>,
 }
 
 impl TokenFilterBuilder {
-    pub fn activity(mut self, value: ActivityFilter) -> Self {
+    pub fn activity(mut self, value: TokenActivityFilter) -> Self {
         self.activity = Some(value);
         self
     }
 
-    pub fn age_hours(mut self, value: RangeFilterF32) -> Self {
-        self.age_hours = Some(value);
+    pub fn call_count(mut self, value: TokenFilterCallCount) -> Self {
+        self.call_count = Some(value);
         self
     }
 
-    pub fn chain(mut self, value: SupportedChainName) -> Self {
-        self.chain = Some(value);
-        self
-    }
-
-    pub fn dex_paid(mut self, value: bool) -> Self {
-        self.dex_paid = Some(value);
-        self
-    }
-
-    pub fn holders(mut self, value: HolderFilter) -> Self {
+    pub fn holders(mut self, value: TokenHolderFilter) -> Self {
         self.holders = Some(value);
         self
     }
 
-    pub fn liquidity(mut self, value: RangeFilterF32) -> Self {
-        self.liquidity = Some(value);
+    pub fn market(mut self, value: TokenMarketFilter) -> Self {
+        self.market = Some(value);
         self
     }
 
-    pub fn market_cap(mut self, value: RangeFilterF32) -> Self {
-        self.market_cap = Some(value);
+    pub fn scope(mut self, value: TokenFilterScope) -> Self {
+        self.scope = Some(value);
         self
     }
 
-    pub fn platforms(mut self, value: Vec<DexFilter>) -> Self {
-        self.platforms = Some(value);
-        self
-    }
-
-    pub fn security(mut self, value: SecurityFilter) -> Self {
+    pub fn security(mut self, value: TokenSecurityFilter) -> Self {
         self.security = Some(value);
         self
     }
 
-    pub fn socials(mut self, value: SocialsFilter) -> Self {
+    pub fn socials(mut self, value: TokenSocialFilter) -> Self {
         self.socials = Some(value);
         self
     }
 
-    pub fn sources(mut self, value: SourcesFilter) -> Self {
+    pub fn sources(mut self, value: TokenSourceFilter) -> Self {
         self.sources = Some(value);
         self
     }
 
-    pub fn tax(mut self, value: TaxFilter) -> Self {
+    pub fn tax(mut self, value: TokenTaxFilter) -> Self {
         self.tax = Some(value);
+        self
+    }
+
+    pub fn thesis_count(mut self, value: TokenFilterThesisCount) -> Self {
+        self.thesis_count = Some(value);
+        self
+    }
+
+    pub fn tweet_count(mut self, value: TokenFilterTweetCount) -> Self {
+        self.tweet_count = Some(value);
         self
     }
 
@@ -124,17 +124,16 @@ impl TokenFilterBuilder {
     pub fn build(self) -> Result<TokenFilter, BuildError> {
         Ok(TokenFilter {
             activity: self.activity,
-            age_hours: self.age_hours,
-            chain: self.chain,
-            dex_paid: self.dex_paid,
+            call_count: self.call_count,
             holders: self.holders,
-            liquidity: self.liquidity,
-            market_cap: self.market_cap,
-            platforms: self.platforms,
+            market: self.market,
+            scope: self.scope,
             security: self.security,
             socials: self.socials,
             sources: self.sources,
             tax: self.tax,
+            thesis_count: self.thesis_count,
+            tweet_count: self.tweet_count,
         })
     }
 }

@@ -1,5 +1,6 @@
 pub use crate::prelude::*;
 
+/// Sort direction: `asc` orders results from lowest to highest, and `desc` orders results from highest to lowest.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum OrderBy {

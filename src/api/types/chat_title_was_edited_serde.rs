@@ -1,15 +1,16 @@
 pub use crate::prelude::*;
 
+/// WebSocket notification payload indicating that the title of a Telegram-connected chat has changed.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct ChatTitleWasEditedSerde {
+    /// Telegram chat identifier for the chat whose title changed.
     #[serde(rename = "chatId")]
-    #[serde(default)]
     pub chat_id: i64,
+    /// New title of the Telegram chat reported by this event.
     #[serde(rename = "newTitle")]
-    #[serde(default)]
     pub new_title: String,
+    /// Phone number identifying the Telegram account associated with the chat-title edit event.
     #[serde(rename = "phoneNumber")]
-    #[serde(default)]
     pub phone_number: String,
 }
 

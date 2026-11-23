@@ -1,16 +1,21 @@
 pub use crate::prelude::*;
 
+/// A page of failed transaction error records, including its zero-based page number, effective page-size limit, and whether more records are available.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct PaginatedTransactionErrorResponse {
-    #[serde(default)]
+    /// Error records for this page, newest first.
     pub data: Vec<TransactionErrorResponse>,
+    /// Whether more records exist after this page.
     #[serde(rename = "hasMore")]
-    #[serde(default)]
     pub has_more: bool,
-    #[serde(default)]
+    /// Maximum records in the page. Defaults to 20 and is capped at 100.
     pub limit: i64,
-    #[serde(default)]
+    /// Zero-based index of this page. Defaults to 0.
     pub page: i64,
+    /// Total number of items across every page for the same filters.
+    #[serde(rename = "totalCount")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub total_count: Option<i64>,
 }
 
 impl PaginatedTransactionErrorResponse {
@@ -26,6 +31,7 @@ pub struct PaginatedTransactionErrorResponseBuilder {
     has_more: Option<bool>,
     limit: Option<i64>,
     page: Option<i64>,
+    total_count: Option<i64>,
 }
 
 impl PaginatedTransactionErrorResponseBuilder {
@@ -49,6 +55,11 @@ impl PaginatedTransactionErrorResponseBuilder {
         self
     }
 
+    pub fn total_count(mut self, value: i64) -> Self {
+        self.total_count = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`PaginatedTransactionErrorResponse`].
     /// This method will fail if any of the following fields are not set:
     /// - [`data`](PaginatedTransactionErrorResponseBuilder::data)
@@ -65,6 +76,7 @@ impl PaginatedTransactionErrorResponseBuilder {
                 .limit
                 .ok_or_else(|| BuildError::missing_field("limit"))?,
             page: self.page.ok_or_else(|| BuildError::missing_field("page"))?,
+            total_count: self.total_count,
         })
     }
 }

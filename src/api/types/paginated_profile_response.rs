@@ -1,16 +1,21 @@
 pub use crate::prelude::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
+/// A paginated response containing profile records and pagination metadata.
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct PaginatedProfileResponse {
-    #[serde(default)]
+    /// Profile records included in this page of results.
     pub data: Vec<ProfileResponse>,
+    /// Whether more profiles exist after this page.
     #[serde(rename = "hasMore")]
-    #[serde(default)]
     pub has_more: bool,
-    #[serde(default)]
+    /// Maximum profiles in the page. Defaults to 20 and is capped at 100.
     pub limit: i64,
-    #[serde(default)]
+    /// Zero-based index of this page. Defaults to 0.
     pub page: i64,
+    /// Total number of items across every page for the same filters.
+    #[serde(rename = "totalCount")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub total_count: Option<i64>,
 }
 
 impl PaginatedProfileResponse {
@@ -26,6 +31,7 @@ pub struct PaginatedProfileResponseBuilder {
     has_more: Option<bool>,
     limit: Option<i64>,
     page: Option<i64>,
+    total_count: Option<i64>,
 }
 
 impl PaginatedProfileResponseBuilder {
@@ -49,6 +55,11 @@ impl PaginatedProfileResponseBuilder {
         self
     }
 
+    pub fn total_count(mut self, value: i64) -> Self {
+        self.total_count = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`PaginatedProfileResponse`].
     /// This method will fail if any of the following fields are not set:
     /// - [`data`](PaginatedProfileResponseBuilder::data)
@@ -65,6 +76,7 @@ impl PaginatedProfileResponseBuilder {
                 .limit
                 .ok_or_else(|| BuildError::missing_field("limit"))?,
             page: self.page.ok_or_else(|| BuildError::missing_field("page"))?,
+            total_count: self.total_count,
         })
     }
 }

@@ -3,10 +3,9 @@ pub use crate::prelude::*;
 /// Query parameters for token_holders
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct TokenHoldersQueryRequest {
+    /// Cursor from a previous page. Omit it for the first page. Each page holds 50 holders.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub page: Option<i64>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub limit: Option<i64>,
+    pub cursor: Option<String>,
 }
 
 impl TokenHoldersQueryRequest {
@@ -18,26 +17,19 @@ impl TokenHoldersQueryRequest {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct TokenHoldersQueryRequestBuilder {
-    page: Option<i64>,
-    limit: Option<i64>,
+    cursor: Option<String>,
 }
 
 impl TokenHoldersQueryRequestBuilder {
-    pub fn page(mut self, value: i64) -> Self {
-        self.page = Some(value);
-        self
-    }
-
-    pub fn limit(mut self, value: i64) -> Self {
-        self.limit = Some(value);
+    pub fn cursor(mut self, value: impl Into<String>) -> Self {
+        self.cursor = Some(value.into());
         self
     }
 
     /// Consumes the builder and constructs a [`TokenHoldersQueryRequest`].
     pub fn build(self) -> Result<TokenHoldersQueryRequest, BuildError> {
         Ok(TokenHoldersQueryRequest {
-            page: self.page,
-            limit: self.limit,
+            cursor: self.cursor,
         })
     }
 }

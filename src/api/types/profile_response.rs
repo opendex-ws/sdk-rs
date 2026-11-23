@@ -1,57 +1,69 @@
 pub use crate::prelude::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
+/// Public profile summary with identity, follow relationships, trading totals, performance statistics, and recent profit history.
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct ProfileResponse {
+    /// Number of active users this profile has referred.
     #[serde(rename = "affiliateCount")]
-    #[serde(default)]
     pub affiliate_count: i64,
+    /// Best multiplier the user reached on each of the last 365 days.
     #[serde(rename = "dailyMaxMultipliers")]
-    #[serde(default)]
     pub daily_max_multipliers: Vec<DailyMaxMultiplier>,
+    /// Number of users who follow this profile.
     #[serde(rename = "followerCount")]
-    #[serde(default)]
     pub follower_count: i64,
+    /// Number of profiles this user follows.
     #[serde(rename = "followingCount")]
-    #[serde(default)]
     pub following_count: i64,
+    /// Whether the user has a username set.
     #[serde(rename = "hasUsername")]
-    #[serde(default)]
     pub has_username: bool,
-    #[serde(default)]
+    /// UUID of the user.
     pub id: String,
+    /// Whether this profile follows the authenticated user. Always `false` on your own profile.
     #[serde(rename = "isFollowedBy")]
-    #[serde(default)]
     pub is_followed_by: bool,
+    /// Whether the authenticated user follows this profile. Always `false` on your own profile.
     #[serde(rename = "isFollowing")]
-    #[serde(default)]
     pub is_following: bool,
-    #[serde(default)]
-    pub level: StringEncodedDecimal,
-    #[serde(default)]
+    /// User level, derived from `totalWageredUsd`. The lowest level is 1.
+    #[serde(with = "crate::core::number_serializers")]
+    pub level: f64,
+    /// Number of the user's closed trades that did not make a profit.
     pub losses: i64,
-    #[serde(rename = "mostProfitableList")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub most_profitable_list: Option<MostProfitableList>,
+    /// Identifier of the user's profile photo. Fetch the image from `/v2/avatar/{photoId}`.
     #[serde(rename = "photoId")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub photo_id: Option<String>,
-    #[serde(default)]
+    /// Cumulative realized profit in USD, one point per day for the last 30 days.
+    #[serde(rename = "profitChart")]
+    pub profit_chart: Vec<ProfitChartPoint>,
+    /// Rank within the user's organization, best realized PnL first. `0` means the user has no closed trades and is unranked.
     pub rank: i64,
+    /// Total profit or loss for the profile, in USD. Negative means a loss.
     #[serde(rename = "totalPnlUsd")]
-    #[serde(default)]
-    pub total_pnl_usd: StringEncodedDecimal,
+    #[serde(with = "crate::core::number_serializers")]
+    pub total_pnl_usd: f64,
+    /// Exact decimal string for `totalPnlUsd`.
+    #[serde(rename = "totalPnlUsdStr")]
+    pub total_pnl_usd_str: String,
+    /// Number of closed trades for the user's wallets in this organization.
     #[serde(rename = "totalTrades")]
-    #[serde(default)]
     pub total_trades: i64,
-    #[serde(rename = "totalWagered")]
-    #[serde(default)]
-    pub total_wagered: StringEncodedDecimal,
-    #[serde(default)]
+    /// Total amount wagered across the user's closed trades, in USD.
+    #[serde(rename = "totalWageredUsd")]
+    #[serde(with = "crate::core::number_serializers")]
+    pub total_wagered_usd: f64,
+    /// Exact decimal string for `totalWageredUsd`.
+    #[serde(rename = "totalWageredUsdStr")]
+    pub total_wagered_usd_str: String,
+    /// Public username of the user, or `UNKNOWN` when none is set.
     pub username: String,
-    #[serde(rename = "winRate")]
-    #[serde(default)]
-    pub win_rate: StringEncodedDecimal,
-    #[serde(default)]
+    /// Share of the user's closed trades that were wins.
+    #[serde(rename = "winRatePct")]
+    #[serde(with = "crate::core::number_serializers")]
+    pub win_rate_pct: f64,
+    /// Number of the user's closed trades that made a profit.
     pub wins: i64,
 }
 
@@ -72,16 +84,18 @@ pub struct ProfileResponseBuilder {
     id: Option<String>,
     is_followed_by: Option<bool>,
     is_following: Option<bool>,
-    level: Option<StringEncodedDecimal>,
+    level: Option<f64>,
     losses: Option<i64>,
-    most_profitable_list: Option<MostProfitableList>,
     photo_id: Option<String>,
+    profit_chart: Option<Vec<ProfitChartPoint>>,
     rank: Option<i64>,
-    total_pnl_usd: Option<StringEncodedDecimal>,
+    total_pnl_usd: Option<f64>,
+    total_pnl_usd_str: Option<String>,
     total_trades: Option<i64>,
-    total_wagered: Option<StringEncodedDecimal>,
+    total_wagered_usd: Option<f64>,
+    total_wagered_usd_str: Option<String>,
     username: Option<String>,
-    win_rate: Option<StringEncodedDecimal>,
+    win_rate_pct: Option<f64>,
     wins: Option<i64>,
 }
 
@@ -126,7 +140,7 @@ impl ProfileResponseBuilder {
         self
     }
 
-    pub fn level(mut self, value: StringEncodedDecimal) -> Self {
+    pub fn level(mut self, value: f64) -> Self {
         self.level = Some(value);
         self
     }
@@ -136,13 +150,13 @@ impl ProfileResponseBuilder {
         self
     }
 
-    pub fn most_profitable_list(mut self, value: MostProfitableList) -> Self {
-        self.most_profitable_list = Some(value);
+    pub fn photo_id(mut self, value: impl Into<String>) -> Self {
+        self.photo_id = Some(value.into());
         self
     }
 
-    pub fn photo_id(mut self, value: impl Into<String>) -> Self {
-        self.photo_id = Some(value.into());
+    pub fn profit_chart(mut self, value: Vec<ProfitChartPoint>) -> Self {
+        self.profit_chart = Some(value);
         self
     }
 
@@ -151,8 +165,13 @@ impl ProfileResponseBuilder {
         self
     }
 
-    pub fn total_pnl_usd(mut self, value: StringEncodedDecimal) -> Self {
+    pub fn total_pnl_usd(mut self, value: f64) -> Self {
         self.total_pnl_usd = Some(value);
+        self
+    }
+
+    pub fn total_pnl_usd_str(mut self, value: impl Into<String>) -> Self {
+        self.total_pnl_usd_str = Some(value.into());
         self
     }
 
@@ -161,8 +180,13 @@ impl ProfileResponseBuilder {
         self
     }
 
-    pub fn total_wagered(mut self, value: StringEncodedDecimal) -> Self {
-        self.total_wagered = Some(value);
+    pub fn total_wagered_usd(mut self, value: f64) -> Self {
+        self.total_wagered_usd = Some(value);
+        self
+    }
+
+    pub fn total_wagered_usd_str(mut self, value: impl Into<String>) -> Self {
+        self.total_wagered_usd_str = Some(value.into());
         self
     }
 
@@ -171,8 +195,8 @@ impl ProfileResponseBuilder {
         self
     }
 
-    pub fn win_rate(mut self, value: StringEncodedDecimal) -> Self {
-        self.win_rate = Some(value);
+    pub fn win_rate_pct(mut self, value: f64) -> Self {
+        self.win_rate_pct = Some(value);
         self
     }
 
@@ -193,12 +217,15 @@ impl ProfileResponseBuilder {
     /// - [`is_following`](ProfileResponseBuilder::is_following)
     /// - [`level`](ProfileResponseBuilder::level)
     /// - [`losses`](ProfileResponseBuilder::losses)
+    /// - [`profit_chart`](ProfileResponseBuilder::profit_chart)
     /// - [`rank`](ProfileResponseBuilder::rank)
     /// - [`total_pnl_usd`](ProfileResponseBuilder::total_pnl_usd)
+    /// - [`total_pnl_usd_str`](ProfileResponseBuilder::total_pnl_usd_str)
     /// - [`total_trades`](ProfileResponseBuilder::total_trades)
-    /// - [`total_wagered`](ProfileResponseBuilder::total_wagered)
+    /// - [`total_wagered_usd`](ProfileResponseBuilder::total_wagered_usd)
+    /// - [`total_wagered_usd_str`](ProfileResponseBuilder::total_wagered_usd_str)
     /// - [`username`](ProfileResponseBuilder::username)
-    /// - [`win_rate`](ProfileResponseBuilder::win_rate)
+    /// - [`win_rate_pct`](ProfileResponseBuilder::win_rate_pct)
     /// - [`wins`](ProfileResponseBuilder::wins)
     pub fn build(self) -> Result<ProfileResponse, BuildError> {
         Ok(ProfileResponse {
@@ -230,24 +257,32 @@ impl ProfileResponseBuilder {
             losses: self
                 .losses
                 .ok_or_else(|| BuildError::missing_field("losses"))?,
-            most_profitable_list: self.most_profitable_list,
             photo_id: self.photo_id,
+            profit_chart: self
+                .profit_chart
+                .ok_or_else(|| BuildError::missing_field("profit_chart"))?,
             rank: self.rank.ok_or_else(|| BuildError::missing_field("rank"))?,
             total_pnl_usd: self
                 .total_pnl_usd
                 .ok_or_else(|| BuildError::missing_field("total_pnl_usd"))?,
+            total_pnl_usd_str: self
+                .total_pnl_usd_str
+                .ok_or_else(|| BuildError::missing_field("total_pnl_usd_str"))?,
             total_trades: self
                 .total_trades
                 .ok_or_else(|| BuildError::missing_field("total_trades"))?,
-            total_wagered: self
-                .total_wagered
-                .ok_or_else(|| BuildError::missing_field("total_wagered"))?,
+            total_wagered_usd: self
+                .total_wagered_usd
+                .ok_or_else(|| BuildError::missing_field("total_wagered_usd"))?,
+            total_wagered_usd_str: self
+                .total_wagered_usd_str
+                .ok_or_else(|| BuildError::missing_field("total_wagered_usd_str"))?,
             username: self
                 .username
                 .ok_or_else(|| BuildError::missing_field("username"))?,
-            win_rate: self
-                .win_rate
-                .ok_or_else(|| BuildError::missing_field("win_rate"))?,
+            win_rate_pct: self
+                .win_rate_pct
+                .ok_or_else(|| BuildError::missing_field("win_rate_pct"))?,
             wins: self.wins.ok_or_else(|| BuildError::missing_field("wins"))?,
         })
     }

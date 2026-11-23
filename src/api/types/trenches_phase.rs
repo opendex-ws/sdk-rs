@@ -1,5 +1,6 @@
 pub use crate::prelude::*;
 
+/// Stage of a token in the Trenches lifecycle: `new`, `graduating`, or `graduated`.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum TrenchesPhase {

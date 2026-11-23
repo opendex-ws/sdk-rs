@@ -3,6 +3,7 @@ pub use crate::prelude::*;
 /// Query parameters for user_search
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct UserSearchQueryRequest {
+    /// Username substring to search for, where `%` and `_` act as wildcards. Omit it to list the top profiles by amount wagered instead.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub query: Option<String>,
 }

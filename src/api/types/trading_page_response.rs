@@ -1,28 +1,28 @@
 pub use crate::prelude::*;
 
-/// Full trading page payload.
-///
-/// Contains active and completed positions, all saved trade config presets, the user's
-/// default trade config (if one is set), user settings, and connected wallets. All
-/// sub-queries run concurrently.
+/// Composite authenticated trading-page response containing active and completed trades, trade presets, user settings, wallets, and metadata for unavailable sources.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct TradingPageResponse {
+    /// The user's active trades, or `null` when the source fails.
     #[serde(rename = "activeTrades")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub active_trades: Option<PaginatedTradeResponse>,
+    pub active_trades: Option<ActiveTradesResponse>,
+    /// The user's completed trades, or `null` when the source fails.
     #[serde(rename = "completedTrades")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub completed_trades: Option<PaginatedTradeResponse>,
-    #[serde(rename = "defaultTradeConfig")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub default_trade_config: Option<V2TradeConfigResponse>,
+    pub completed_trades: Option<CompletedTradesResponse>,
+    /// Sections that failed to load, each with a reason and whether retrying may help.
+    pub meta: PageMeta,
+    /// The user's settings, or `null` when the source fails. Users with nothing saved get the defaults.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub settings: Option<SettingsResponse>,
-    #[serde(rename = "tradeConfigs")]
+    /// The user's `S1`, `S2`, and `S3` trade presets, or `null` when the source fails. A `null` slot is unconfigured.
+    #[serde(rename = "tradePresets")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub trade_configs: Option<TradeConfigsResponse>,
+    pub trade_presets: Option<TradePresetsResponse>,
+    /// The user's wallets and their assets, or `null` when the source fails.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub wallets: Option<WalletsResponse>,
+    pub wallets: Option<UserWalletsResponse>,
 }
 
 impl TradingPageResponse {
@@ -34,27 +34,27 @@ impl TradingPageResponse {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct TradingPageResponseBuilder {
-    active_trades: Option<PaginatedTradeResponse>,
-    completed_trades: Option<PaginatedTradeResponse>,
-    default_trade_config: Option<V2TradeConfigResponse>,
+    active_trades: Option<ActiveTradesResponse>,
+    completed_trades: Option<CompletedTradesResponse>,
+    meta: Option<PageMeta>,
     settings: Option<SettingsResponse>,
-    trade_configs: Option<TradeConfigsResponse>,
-    wallets: Option<WalletsResponse>,
+    trade_presets: Option<TradePresetsResponse>,
+    wallets: Option<UserWalletsResponse>,
 }
 
 impl TradingPageResponseBuilder {
-    pub fn active_trades(mut self, value: PaginatedTradeResponse) -> Self {
+    pub fn active_trades(mut self, value: ActiveTradesResponse) -> Self {
         self.active_trades = Some(value);
         self
     }
 
-    pub fn completed_trades(mut self, value: PaginatedTradeResponse) -> Self {
+    pub fn completed_trades(mut self, value: CompletedTradesResponse) -> Self {
         self.completed_trades = Some(value);
         self
     }
 
-    pub fn default_trade_config(mut self, value: V2TradeConfigResponse) -> Self {
-        self.default_trade_config = Some(value);
+    pub fn meta(mut self, value: PageMeta) -> Self {
+        self.meta = Some(value);
         self
     }
 
@@ -63,24 +63,26 @@ impl TradingPageResponseBuilder {
         self
     }
 
-    pub fn trade_configs(mut self, value: TradeConfigsResponse) -> Self {
-        self.trade_configs = Some(value);
+    pub fn trade_presets(mut self, value: TradePresetsResponse) -> Self {
+        self.trade_presets = Some(value);
         self
     }
 
-    pub fn wallets(mut self, value: WalletsResponse) -> Self {
+    pub fn wallets(mut self, value: UserWalletsResponse) -> Self {
         self.wallets = Some(value);
         self
     }
 
     /// Consumes the builder and constructs a [`TradingPageResponse`].
+    /// This method will fail if any of the following fields are not set:
+    /// - [`meta`](TradingPageResponseBuilder::meta)
     pub fn build(self) -> Result<TradingPageResponse, BuildError> {
         Ok(TradingPageResponse {
             active_trades: self.active_trades,
             completed_trades: self.completed_trades,
-            default_trade_config: self.default_trade_config,
+            meta: self.meta.ok_or_else(|| BuildError::missing_field("meta"))?,
             settings: self.settings,
-            trade_configs: self.trade_configs,
+            trade_presets: self.trade_presets,
             wallets: self.wallets,
         })
     }

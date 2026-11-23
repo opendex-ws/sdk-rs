@@ -1,16 +1,12 @@
 pub use crate::prelude::*;
 
+/// A page of token-call records in `calls`, with opaque cursor metadata for navigating to adjacent pages.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct TokenCallsResponse {
-    #[serde(default)]
-    pub data: Vec<TokenCallEntry>,
-    #[serde(rename = "hasMore")]
-    #[serde(default)]
-    pub has_more: bool,
-    #[serde(default)]
-    pub limit: i64,
-    #[serde(default)]
-    pub page: i64,
+    #[serde(flatten)]
+    pub cursor_pagination_fields: CursorPagination,
+    /// Calls in this page, newest first. A page holds up to 20.
+    pub calls: Vec<WatchlistCallItem>,
 }
 
 impl TokenCallsResponse {
@@ -22,49 +18,33 @@ impl TokenCallsResponse {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct TokenCallsResponseBuilder {
-    data: Option<Vec<TokenCallEntry>>,
-    has_more: Option<bool>,
-    limit: Option<i64>,
-    page: Option<i64>,
+    cursor_pagination_fields: Option<CursorPagination>,
+    calls: Option<Vec<WatchlistCallItem>>,
 }
 
 impl TokenCallsResponseBuilder {
-    pub fn data(mut self, value: Vec<TokenCallEntry>) -> Self {
-        self.data = Some(value);
+    pub fn cursor_pagination_fields(mut self, value: CursorPagination) -> Self {
+        self.cursor_pagination_fields = Some(value);
         self
     }
 
-    pub fn has_more(mut self, value: bool) -> Self {
-        self.has_more = Some(value);
-        self
-    }
-
-    pub fn limit(mut self, value: i64) -> Self {
-        self.limit = Some(value);
-        self
-    }
-
-    pub fn page(mut self, value: i64) -> Self {
-        self.page = Some(value);
+    pub fn calls(mut self, value: Vec<WatchlistCallItem>) -> Self {
+        self.calls = Some(value);
         self
     }
 
     /// Consumes the builder and constructs a [`TokenCallsResponse`].
     /// This method will fail if any of the following fields are not set:
-    /// - [`data`](TokenCallsResponseBuilder::data)
-    /// - [`has_more`](TokenCallsResponseBuilder::has_more)
-    /// - [`limit`](TokenCallsResponseBuilder::limit)
-    /// - [`page`](TokenCallsResponseBuilder::page)
+    /// - [`cursor_pagination_fields`](TokenCallsResponseBuilder::cursor_pagination_fields)
+    /// - [`calls`](TokenCallsResponseBuilder::calls)
     pub fn build(self) -> Result<TokenCallsResponse, BuildError> {
         Ok(TokenCallsResponse {
-            data: self.data.ok_or_else(|| BuildError::missing_field("data"))?,
-            has_more: self
-                .has_more
-                .ok_or_else(|| BuildError::missing_field("has_more"))?,
-            limit: self
-                .limit
-                .ok_or_else(|| BuildError::missing_field("limit"))?,
-            page: self.page.ok_or_else(|| BuildError::missing_field("page"))?,
+            cursor_pagination_fields: self
+                .cursor_pagination_fields
+                .ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
+            calls: self
+                .calls
+                .ok_or_else(|| BuildError::missing_field("calls"))?,
         })
     }
 }

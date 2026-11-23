@@ -1,9 +1,10 @@
 pub use crate::prelude::*;
 
+/// Identifies the profile picture successfully uploaded for the authenticated user.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct ProfilePictureResponse {
+    /// Identifier of the uploaded picture. Fetch it from `/v2/avatar/{photoId}`.
     #[serde(rename = "photoId")]
-    #[serde(default)]
     pub photo_id: String,
 }
 

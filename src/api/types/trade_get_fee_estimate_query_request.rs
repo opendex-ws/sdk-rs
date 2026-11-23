@@ -3,7 +3,8 @@ pub use crate::prelude::*;
 /// Query parameters for trade_get_fee_estimate
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct TradeGetFeeEstimateQueryRequest {
-    pub r#type: GasPriceType,
+    /// Fee tier to price the estimate at.
+    pub r#type: GasPreset,
 }
 
 impl TradeGetFeeEstimateQueryRequest {
@@ -15,11 +16,11 @@ impl TradeGetFeeEstimateQueryRequest {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct TradeGetFeeEstimateQueryRequestBuilder {
-    r#type: Option<GasPriceType>,
+    r#type: Option<GasPreset>,
 }
 
 impl TradeGetFeeEstimateQueryRequestBuilder {
-    pub fn r#type(mut self, value: GasPriceType) -> Self {
+    pub fn r#type(mut self, value: GasPreset) -> Self {
         self.r#type = Some(value);
         self
     }
