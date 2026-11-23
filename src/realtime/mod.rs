@@ -63,4 +63,4 @@ pub use self::transport::{FakeTransport, Transport, TransportError};
 pub use self::types_generated::*;
 
 #[cfg(feature = "websocket")]
-pub use self::websocket::{InboundMessage, WebSocketTransport};
+pub use self::websocket::{InboundMessage, InboundReceiver, WebSocketTransport};

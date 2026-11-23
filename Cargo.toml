@@ -29,3 +29,7 @@ tokio-test = "0.4"
 [features]
 default = []
 websocket = ["dep:tungstenite"]
+
+[[example]]
+name = "realtime_agent"
+required-features = ["websocket"]
