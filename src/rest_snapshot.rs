@@ -19,7 +19,7 @@ pub struct RestSnapshotSource {
     token: Option<String>,
     api_key: Option<String>,
     headers: Vec<(String, String)>,
-    client: Client,
+    client: Option<Client>,
 }
 
 impl RestSnapshotSource {
@@ -35,8 +35,32 @@ impl RestSnapshotSource {
             token,
             api_key,
             headers,
-            client,
+            client: Some(client),
         }
+    }
+
+    /// Build a snapshot source without a blocking client.
+    ///
+    /// The blocking client is created only when a snapshot is fetched. This
+    /// keeps constructing [`crate::sdk::OpenDexSdk`] safe inside an async
+    /// runtime.
+    pub fn without_client(
+        base_url: impl Into<String>,
+        token: Option<String>,
+        api_key: Option<String>,
+        headers: Vec<(String, String)>,
+    ) -> Self {
+        Self {
+            base_url: base_url.into().trim_end_matches('/').to_string(),
+            token,
+            api_key,
+            headers,
+            client: None,
+        }
+    }
+
+    fn http_client(&self) -> Client {
+        self.client.clone().unwrap_or_else(Client::new)
     }
 
     pub fn fetch(
@@ -97,8 +121,8 @@ impl RestSnapshotSource {
             }
         }
 
-        let mut request = self
-            .client
+        let client = self.http_client();
+        let mut request = client
             .request(
                 operation.method.parse().unwrap_or(reqwest::Method::GET),
                 format!("{}{}", self.base_url, path),

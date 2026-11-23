@@ -33,6 +33,38 @@ helpers. For POST-body cursor endpoints the combined crate adds
 snapshot source together. `session_options(transport)` returns standard realtime options
 with REST snapshots already wired.
 
+## Withdrawals
+
+All referral, wallet, Hyperliquid, and Polymarket withdrawal methods are generated.
+Use the exact-decimal helper for the legacy two-step wallet flow:
+
+```rust
+use opendex::api::types::Chain;
+use opendex::withdrawals::ExactWalletWithdrawRequest;
+
+let prepared = sdk
+    .prepare_wallet_withdrawal_exact(&ExactWalletWithdrawRequest::native(
+        "0.123456789012345678",
+        Chain::Rh,
+        address,
+    ))
+    .await?;
+let confirmed = sdk
+    .rest
+    .user_v2
+    .confirm_wallet_withdrawal(
+        &opendex::api::types::WalletWithdrawConfirmRequest {
+            transaction_to_sign: prepared.transaction_to_sign,
+            ..Default::default()
+        },
+        None,
+    )
+    .await?;
+```
+
+`managed_transfer` takes atomic units as a string. `referral_create_withdrawal` takes the
+required idempotency key as its first argument.
+
 ## Realtime + REST snapshots
 
 ```rust

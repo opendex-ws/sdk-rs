@@ -65,3 +65,4 @@ pub use realtime::{
 };
 pub mod rest_pagination;
 pub mod sdk;
+pub mod withdrawals;

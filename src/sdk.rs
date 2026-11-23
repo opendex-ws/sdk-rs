@@ -1,14 +1,17 @@
 //! Combined REST + realtime facade.
 
 use crate::api::resources::ApiClient;
+use crate::api::types::WalletWithdrawResponse;
 use crate::realtime::{SessionOptions, Transport};
 use crate::rest_snapshot::RestSnapshotSource;
+use crate::withdrawals::{prepare_wallet_withdrawal_exact, ExactWalletWithdrawRequest};
 use crate::{ApiClientBuilder, ApiError};
 
 /// One SDK surface with generated REST and REST-backed realtime snapshots.
 pub struct OpenDexSdk {
     pub rest: ApiClient,
     pub snapshots: RestSnapshotSource,
+    http: reqwest::Client,
 }
 
 impl OpenDexSdk {
@@ -25,14 +28,13 @@ impl OpenDexSdk {
             .token(token.clone())
             .api_key(api_key.clone())
             .build()?;
-        let snapshots = RestSnapshotSource::new(
-            base_url,
-            Some(token),
-            Some(api_key),
-            vec![],
-            reqwest::blocking::Client::new(),
-        );
-        Ok(Self { rest, snapshots })
+        let snapshots =
+            RestSnapshotSource::without_client(base_url, Some(token), Some(api_key), vec![]);
+        Ok(Self {
+            rest,
+            snapshots,
+            http: reqwest::Client::new(),
+        })
     }
 
     /// Standard realtime options with the REST snapshot source wired in.
@@ -40,5 +42,17 @@ impl OpenDexSdk {
         SessionOptions::new(transport)
             .with_standard_rules()
             .with_snapshot_provider(self.snapshots.clone().snapshot_fetch())
+    }
+
+    /// Prepare a native or token withdrawal with an exact decimal amount.
+    ///
+    /// Use this instead of the generated `prepare_wallet_withdrawal` when the
+    /// amount came from user input, especially on RH where 18 decimals are
+    /// allowed.
+    pub async fn prepare_wallet_withdrawal_exact(
+        &self,
+        request: &ExactWalletWithdrawRequest,
+    ) -> Result<WalletWithdrawResponse, ApiError> {
+        prepare_wallet_withdrawal_exact(&self.rest.config, &self.http, request).await
     }
 }

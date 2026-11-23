@@ -329,16 +329,21 @@ impl ReferralV2Client {
 
     pub async fn referral_create_withdrawal(
         &self,
+        idempotency_key: &str,
         request: &Option<AffiliateWithdrawalRequest>,
         options: Option<RequestOptions>,
     ) -> Result<AffiliateWithdrawalResponse, ApiError> {
+        let mut options = options.unwrap_or_default();
+        options
+            .additional_headers
+            .insert("Idempotency-Key".to_string(), idempotency_key.to_string());
         self.http_client
             .execute_request(
                 Method::POST,
                 "v2/referral/withdrawals",
                 Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
                 None,
-                options,
+                Some(options),
             )
             .await
     }
