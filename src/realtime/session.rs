@@ -199,7 +199,7 @@ struct SubscriptionInner {
     close_reason: Option<String>,
     request_id: Option<String>,
     sub_id: Option<String>,
-    rule: Option<LiveRule>,
+    rule: Option<Rc<LiveRule>>,
     state: Rc<RefCell<Value>>,
     events: VecDeque<RealtimeEvent>,
     batches: VecDeque<RealtimeBatch>,
@@ -230,7 +230,7 @@ impl Subscription {
         key_params: Value,
         params: Value,
         entry_key: String,
-        rule: Option<LiveRule>,
+        rule: Option<Rc<LiveRule>>,
     ) -> Self {
         Self {
             inner: Rc::new(RefCell::new(SubscriptionInner {
@@ -313,7 +313,7 @@ impl Subscription {
     pub fn canonical_snapshot(&self) -> Value {
         let inner = self.inner.borrow();
         let state = inner.state.borrow();
-        canonical_rule_state(&state, inner.rule.as_ref())
+        canonical_rule_state(&state, inner.rule.as_deref())
     }
 
     pub fn entry_key(&self) -> String {
@@ -344,7 +344,7 @@ impl Subscription {
         self.inner.borrow_mut().sub_id = sub_id;
     }
 
-    fn set_state(&self, state: Rc<RefCell<Value>>, rule: Option<LiveRule>) {
+    fn set_state(&self, state: Rc<RefCell<Value>>, rule: Option<Rc<LiveRule>>) {
         let mut inner = self.inner.borrow_mut();
         inner.state = state;
         inner.rule = rule;
@@ -806,7 +806,7 @@ struct Entry {
     topic: String,
     key_params: Value,
     params: Value,
-    rule: Option<LiveRule>,
+    rule: Option<Rc<LiveRule>>,
     state: Rc<RefCell<Value>>,
     request_id: Option<String>,
     pending_request_id: Option<String>,
@@ -837,11 +837,11 @@ impl Entry {
         topic: String,
         key_params: Value,
         params: Value,
-        rule: Option<LiveRule>,
+        rule: Option<Rc<LiveRule>>,
         generation: u64,
     ) -> Self {
         let state = Rc::new(RefCell::new(empty_state(
-            rule.as_ref().map(|rule| rule.state.kind.as_str()),
+            rule.as_deref().map(|rule| rule.state.kind.as_str()),
         )));
         let mut routing_topics = BTreeSet::new();
         routing_topics.insert(topic.clone());
@@ -1323,7 +1323,7 @@ impl RealtimeSession {
                 request.topic.clone(),
                 key_params.clone(),
                 params.clone(),
-                rule.clone(),
+                rule.clone().map(Rc::new),
                 self.generation,
             );
             entry.bootstrap = bootstrap;
@@ -1338,7 +1338,7 @@ impl RealtimeSession {
             key_params,
             entry.params.clone(),
             logical_key.clone(),
-            rule,
+            rule.map(Rc::new),
         );
         handle.set_request_id(entry.request_id.clone());
         handle.set_sub_id(entry.sub_id.clone());
@@ -1373,7 +1373,7 @@ impl RealtimeSession {
             key_params,
             params,
             String::new(),
-            self.resolve_rule(&request.topic),
+            self.resolve_rule(&request.topic).map(Rc::new),
         );
         handle.mark_error(error);
         self.handles.insert(handle_id, handle.clone());
@@ -2125,7 +2125,7 @@ impl RealtimeSession {
         let entry_keys: Vec<String> = self
             .entries
             .iter()
-            .filter(|(_, entry)| self.auth_required(&entry.topic, entry.rule.as_ref()))
+            .filter(|(_, entry)| self.auth_required(&entry.topic, entry.rule.as_deref()))
             .map(|(key, _)| key.clone())
             .collect();
         for entry_key in entry_keys {
@@ -2406,7 +2406,7 @@ impl RealtimeSession {
             let event = frame.get("event").and_then(Value::as_str);
             let rule = entry.rule.as_ref();
             (
-                delivery_kind(rule, event),
+                delivery_kind(rule.map(|rule| rule.as_ref()), event),
                 rule.and_then(|rule| rule.delivery.batch_window_ms)
                     .unwrap_or(self.config.batch_window_ms),
                 rule.and_then(|rule| rule.delivery.max_queued_events)
@@ -2590,7 +2590,7 @@ impl RealtimeSession {
             Some(entry) => {
                 let mut slot = entry.state.borrow_mut();
                 let state = std::mem::take(&mut *slot);
-                let application = apply_rule_event_owned(state, entry.rule.as_ref(), frame);
+                let application = apply_rule_event_owned(state, entry.rule.as_deref(), frame);
                 *slot = application.state;
                 application.rejected
             }

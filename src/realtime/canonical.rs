@@ -58,6 +58,27 @@ pub fn get_path(root: &Value, path: &str) -> Option<Value> {
     get_path_ref(root, path).cloned()
 }
 
+/// Look up a path directly in a frame map without cloning the frame into a
+/// temporary `Value::Object`.
+pub fn get_path_in_frame<'a>(frame: &'a Map<String, Value>, path: &str) -> Option<&'a Value> {
+    let mut rest = path;
+    if let Some(stripped) = rest.strip_prefix('$') {
+        rest = stripped;
+    }
+    rest = rest.strip_prefix('.').unwrap_or(rest);
+    if rest.is_empty() {
+        return None;
+    }
+    let first_end = rest.find(['.', '[']).unwrap_or(rest.len());
+    let key = &rest[..first_end];
+    let current = frame.get(key)?;
+    if first_end == rest.len() {
+        Some(current)
+    } else {
+        get_path_ref(current, &rest[first_end..])
+    }
+}
+
 /// Borrowing path lookup used by the reducer hot path. It avoids cloning every
 /// intermediate value and allocating a normalized path string.
 pub fn get_path_ref<'a>(root: &'a Value, path: &str) -> Option<&'a Value> {

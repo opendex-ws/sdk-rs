@@ -5,8 +5,8 @@
 //! broadcast frame, and returns the next state plus a rejected-row count.
 
 use crate::realtime::canonical::{
-    canonical_json, compare_code_points, empty_state, get_path, is_plain_object, render_key,
-    sort_value,
+    canonical_json, compare_code_points, empty_state, get_path, get_path_in_frame, is_plain_object,
+    render_key, sort_value,
 };
 use crate::realtime::protocol::{topic_matches, Frame};
 use serde::{Deserialize, Serialize};
@@ -488,11 +488,10 @@ pub fn apply_rule_event_owned(
         return RuleApplication { state, rejected: 0 };
     }
 
-    let frame_value = Value::Object(frame.clone());
     let mut current = state;
     let mut rejected = 0;
     for operation in matching {
-        let application = apply_operation_owned(current, rule, &frame_value, operation);
+        let application = apply_operation_owned(current, rule, frame, operation);
         current = application.state;
         rejected += application.rejected;
     }
@@ -604,20 +603,22 @@ fn upsert_rows(
 fn apply_operation_owned(
     state: Value,
     rule: &LiveRule,
-    frame: &Value,
+    frame: &Frame,
     operation: &RuleOperation,
 ) -> RuleApplication {
     if operation.op != ReducerOperation::Upsert {
-        return apply_operation(&state, rule, frame, operation);
+        return apply_operation(&state, rule, &Value::Object(frame.clone()), operation);
     }
     let rows_path = operation.rows.as_deref().or(rule.state.rows.as_deref());
-    let rows_value = rows_path.and_then(|path| get_path(frame, path));
-    let rows = rows_value.as_ref().and_then(Value::as_array);
+    let rows_value = rows_path.and_then(|path| get_path_in_frame(frame, path));
+    let rows = rows_value.and_then(Value::as_array);
     let single_row;
     let incoming: &[Value] = if let Some(rows) = rows {
         rows
     } else if let Some(path) = operation.row.as_deref() {
-        single_row = [get_path(frame, path).unwrap_or(Value::Null)];
+        single_row = [get_path_in_frame(frame, path)
+            .cloned()
+            .unwrap_or(Value::Null)];
         &single_row
     } else {
         return RuleApplication { state, rejected: 1 };
