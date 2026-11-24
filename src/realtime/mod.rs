@@ -35,6 +35,8 @@ pub mod session;
 pub mod standard_rules;
 pub mod topics_generated;
 pub mod transport;
+pub mod typed_rows;
+pub mod typed_rows_generated;
 pub mod types_generated;
 
 #[cfg(feature = "websocket")]
@@ -60,6 +62,7 @@ pub use self::session::{
 pub use self::standard_rules::standard_rules;
 pub use self::topics_generated::*;
 pub use self::transport::{FakeTransport, Transport, TransportError};
+pub use self::typed_rows::{ManagedState, TypedRowsState};
 pub use self::types_generated::*;
 
 #[cfg(feature = "websocket")]

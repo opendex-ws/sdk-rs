@@ -55,6 +55,7 @@ pub use client::*;
 pub use config::*;
 pub use core::*;
 pub use error::{ApiError, BuildError};
+pub use sdk_error::{ErrorLayer, SdkError};
 
 pub mod realtime;
 pub mod rest_snapshot;
@@ -65,4 +66,5 @@ pub use realtime::{
 };
 pub mod rest_pagination;
 pub mod sdk;
+pub mod sdk_error;
 pub mod withdrawals;

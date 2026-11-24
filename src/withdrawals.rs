@@ -7,7 +7,7 @@
 
 use crate::api::types::{Chain, WalletWithdrawResponse};
 use crate::core::HttpClient;
-use crate::ApiError;
+use crate::sdk_error::SdkError;
 use reqwest::Method;
 use serde_json::{json, Map};
 
@@ -86,9 +86,10 @@ impl ExactWalletWithdrawRequest {
         }
     }
 
-    fn body_json(&self) -> Result<String, ApiError> {
+    fn body_json(&self) -> Result<String, SdkError> {
         let amount = self.amount();
-        validate_amount(amount).map_err(ApiError::Configuration)?;
+        validate_amount(amount)
+            .map_err(|message| SdkError::validation("INVALID_AMOUNT", message))?;
 
         let mut payload = Map::new();
         payload.insert("amount".into(), json!(EXACT_AMOUNT_SENTINEL));
@@ -121,7 +122,9 @@ impl ExactWalletWithdrawRequest {
             payload.insert("fundingOperationId".into(), json!(funding_operation_id));
         }
 
-        let encoded = serde_json::to_string(&payload).map_err(ApiError::Serialization)?;
+        let encoded = serde_json::to_string(&payload).map_err(|error| {
+            SdkError::rest("SERIALIZATION_ERROR", error.to_string()).with_source(error)
+        })?;
         Ok(encoded.replace(&format!("\"{EXACT_AMOUNT_SENTINEL}\""), amount))
     }
 }
@@ -133,10 +136,11 @@ impl ExactWalletWithdrawRequest {
 pub async fn prepare_wallet_withdrawal_exact(
     http: &HttpClient,
     request: &ExactWalletWithdrawRequest,
-) -> Result<WalletWithdrawResponse, ApiError> {
+) -> Result<WalletWithdrawResponse, SdkError> {
     let body = request.body_json()?;
     http.execute_request_json_body(Method::POST, "v2/user/wallets/withdraw", body, None)
         .await
+        .map_err(SdkError::from)
 }
 
 fn validate_amount(amount: &str) -> Result<(), String> {

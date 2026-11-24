@@ -5,6 +5,7 @@ use crate::api::types::WalletWithdrawResponse;
 use crate::core::HttpClient;
 use crate::realtime::{SessionOptions, Transport};
 use crate::rest_snapshot::RestSnapshotSource;
+use crate::sdk_error::SdkError;
 use crate::withdrawals::{prepare_wallet_withdrawal_exact, ExactWalletWithdrawRequest};
 use crate::{ApiClientBuilder, ApiError};
 
@@ -68,7 +69,7 @@ impl OpenDexSdk {
     pub async fn prepare_wallet_withdrawal_exact(
         &self,
         request: &ExactWalletWithdrawRequest,
-    ) -> Result<WalletWithdrawResponse, ApiError> {
+    ) -> Result<WalletWithdrawResponse, SdkError> {
         prepare_wallet_withdrawal_exact(&self.http, request).await
     }
 }
