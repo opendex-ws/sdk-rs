@@ -1,6 +1,6 @@
 //! Cursor pagination helpers for REST endpoints that the generator emits as raw pages.
 
-use crate::api::resources::scanner_v2::ScannerV2Client;
+use crate::api::resources::scanner_v_2::ScannerV2Client;
 use crate::api::types::{ScannerItem, ScannerTokensRequest};
 use crate::core::RequestOptions;
 use crate::ApiError;
@@ -66,7 +66,7 @@ impl ScannerV2Client {
     }
 }
 
-use crate::api::resources::token_v2::TokenV2Client;
+use crate::api::resources::token_v_2::TokenV2Client;
 use crate::api::types::{
     Chain, TokenCallsQueryRequest, TokenHolder, TokenHoldersQueryRequest, TokenSwap,
     TokenSwapsQueryRequest, WatchlistCallItem,
