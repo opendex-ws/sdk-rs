@@ -474,7 +474,8 @@ pub struct BuyStrategyVariant3 {
 #[serde(tag = "type")]
 pub enum BuyStrategy {
     #[serde(rename = "MARKET")]
-    Market {},
+    Market {
+    },
     #[serde(rename = "DIP")]
     Dip {
         #[serde(rename = "dipPct")]
@@ -491,7 +492,8 @@ pub enum BuyStrategy {
 
 impl Default for BuyStrategy {
     fn default() -> Self {
-        Self::Market {}
+        Self::Market {
+        }
     }
 }
 
@@ -748,7 +750,8 @@ pub enum PendingTradeSwapTrigger {
         value: PendingTradeSwapTriggerValue,
     },
     #[serde(rename = "UNAVAILABLE")]
-    Unavailable {},
+    Unavailable {
+    },
 }
 
 impl Default for PendingTradeSwapTrigger {
@@ -785,7 +788,8 @@ pub struct PendingBuyStrategyVariant3 {
 #[serde(tag = "type")]
 pub enum PendingBuyStrategy {
     #[serde(rename = "MARKET")]
-    Market {},
+    Market {
+    },
     #[serde(rename = "DIP")]
     Dip {
         #[serde(rename = "dipPct")]
@@ -806,7 +810,8 @@ pub enum PendingBuyStrategy {
 
 impl Default for PendingBuyStrategy {
     fn default() -> Self {
-        Self::Market {}
+        Self::Market {
+        }
     }
 }
 
@@ -865,7 +870,8 @@ pub struct PendingSellOriginVariant2 {
 #[serde(tag = "type")]
 pub enum PendingSellOrigin {
     #[serde(rename = "UNLINKED")]
-    Unlinked {},
+    Unlinked {
+    },
     #[serde(rename = "TARGET")]
     Target {
         #[serde(default)]
@@ -885,7 +891,8 @@ pub enum PendingSellOrigin {
 
 impl Default for PendingSellOrigin {
     fn default() -> Self {
-        Self::Unlinked {}
+        Self::Unlinked {
+        }
     }
 }
 
@@ -1954,7 +1961,8 @@ pub struct BotsStatsPageSource {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct FixedPageSource {}
+pub struct FixedPageSource {
+}
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -4186,7 +4194,8 @@ pub struct FeeEstimatePathParams {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct FeeEstimateSubscriptionParams {}
+pub struct FeeEstimateSubscriptionParams {
+}
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -5425,7 +5434,8 @@ pub struct TokenSwapsQuery {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct TokenTopTradersQuery {}
+pub struct TokenTopTradersQuery {
+}
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -5461,7 +5471,8 @@ pub struct PageTerminalTopicParams {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct PegPricesSubscriptionParams {}
+pub struct PegPricesSubscriptionParams {
+}
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -5605,7 +5616,8 @@ pub type PoolReviewReason = String;
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct PriceUpdatedDetail {}
+pub struct PriceUpdatedDetail {
+}
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -5793,11 +5805,13 @@ pub struct ReferralCodeResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct ReferralCodeSubscriptionParams {}
+pub struct ReferralCodeSubscriptionParams {
+}
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct ReferralCommissionsSummarySubscriptionParams {}
+pub struct ReferralCommissionsSummarySubscriptionParams {
+}
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -6777,7 +6791,8 @@ pub struct ScannerPageRequest {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct ScannerStatsSubscriptionParams {}
+pub struct ScannerStatsSubscriptionParams {
+}
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -7421,7 +7436,8 @@ pub struct TokenAllPathParams {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct TokenAllSubscriptionParams {}
+pub struct TokenAllSubscriptionParams {
+}
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -7480,7 +7496,8 @@ pub struct TokenCandleDefaultPathParams {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct TokenCandleDefaultSubscriptionParams {}
+pub struct TokenCandleDefaultSubscriptionParams {
+}
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -7508,7 +7525,8 @@ pub struct TokenCandlePathParams {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct TokenCandleSubscriptionParams {}
+pub struct TokenCandleSubscriptionParams {
+}
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -7925,7 +7943,8 @@ pub struct TokenMigrationPathParams {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct TokenMigrationSubscriptionParams {}
+pub struct TokenMigrationSubscriptionParams {
+}
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -8102,7 +8121,8 @@ pub struct TokenPricePathParams {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct TokenPriceSubscriptionParams {}
+pub struct TokenPriceSubscriptionParams {
+}
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -8133,7 +8153,8 @@ pub struct TokenSafetyResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct TokenSafetySubscriptionParams {}
+pub struct TokenSafetySubscriptionParams {
+}
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -8187,7 +8208,8 @@ pub struct TokenStatsPathParams {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct TokenStatsSubscriptionParams {}
+pub struct TokenStatsSubscriptionParams {
+}
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -8477,7 +8499,8 @@ pub struct TokenTopTradersSnapshot {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct TokenTopTradersSubscriptionParams {}
+pub struct TokenTopTradersSubscriptionParams {
+}
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -8568,7 +8591,8 @@ pub struct TradePresetsResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct TradePresetsSubscriptionParams {}
+pub struct TradePresetsSubscriptionParams {
+}
 
 pub type TradeQuoteAmountType = String;
 
@@ -9807,15 +9831,18 @@ pub struct UserPnlResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct UserProfileSubscriptionParams {}
+pub struct UserProfileSubscriptionParams {
+}
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct UserSettingsSubscriptionParams {}
+pub struct UserSettingsSubscriptionParams {
+}
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct UserSubscriptionParams {}
+pub struct UserSubscriptionParams {
+}
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -10105,7 +10132,8 @@ pub struct UserWalletsResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct UserWalletsSubscriptionParams {}
+pub struct UserWalletsSubscriptionParams {
+}
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -11228,7 +11256,8 @@ pub struct WatchlistTgChatSendersPathParams {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct WatchlistTgChatSendersSubscriptionParams {}
+pub struct WatchlistTgChatSendersSubscriptionParams {
+}
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -11248,7 +11277,8 @@ pub struct WatchlistTgChatTopicsPathParams {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct WatchlistTgChatTopicsSubscriptionParams {}
+pub struct WatchlistTgChatTopicsSubscriptionParams {
+}
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -11261,7 +11291,8 @@ pub struct WatchlistTgChatTopicsTopicParams {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct WatchlistTgChatsSubscriptionParams {}
+pub struct WatchlistTgChatsSubscriptionParams {
+}
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -11308,7 +11339,8 @@ pub struct WatchlistTgFilterTopicParams {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct WatchlistTgLoginStatusSubscriptionParams {}
+pub struct WatchlistTgLoginStatusSubscriptionParams {
+}
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -12390,95 +12422,4 @@ pub enum WatchlistFeedEvent {
     WatchlistUpdate(WatchlistCallItem),
 }
 
-pub const KNOWN_REALTIME_TOPICS: &[&str] = &[
-    "bots:{botId}:balance-changes",
-    "bots:{botId}:logs",
-    "bots:{botId}:trades:active",
-    "bots:{botId}:trades:completed",
-    "bots:balance-changes",
-    "bots:list",
-    "bots:logs",
-    "bots:stats",
-    "bots:trades:active",
-    "bots:trades:completed",
-    "fee-estimate:{chain}",
-    "page:bots",
-    "page:memepool",
-    "page:scanner",
-    "page:search",
-    "page:terminal:{chain}:{address}",
-    "page:trading",
-    "page:user",
-    "page:wallet",
-    "page:watchlist",
-    "peg-prices",
-    "referral:code",
-    "referral:commissions_summary",
-    "rings:feed",
-    "scanner:lookup",
-    "scanner:stats",
-    "scanner:tokens",
-    "scanner:trenches",
-    "token:{chain}:{address}",
-    "token:{chain}:{address}:candle:{timeframe}:{mode}",
-    "token:{chain}:{address}:candle:{timeframe}",
-    "token:{chain}:{address}:chart_markers",
-    "token:{chain}:{address}:dev_tokens",
-    "token:{chain}:{address}:feed",
-    "token:{chain}:{address}:holders",
-    "token:{chain}:{address}:migration",
-    "token:{chain}:{address}:price",
-    "token:{chain}:{address}:safety",
-    "token:{chain}:{address}:stats",
-    "token:{chain}:{address}:swaps",
-    "token:{chain}:{address}:top_traders",
-    "trade:presets",
-    "quote:{chain}:{token}",
-    "traders:{chain}:{wallet}:overview",
-    "traders:ranking",
-    "traders:{chain}:{wallet}:swaps",
-    "traders:{chain}:{wallet}:tokens",
-    "traders:{chain}:{wallet}:tokens:{token}:pnl",
-    "traders:{chain}:{wallet}:tokens:{token}:swaps",
-    "trades:active",
-    "trades:completed",
-    "twitter:feed",
-    "twitter:personal",
-    "user:{userId}",
-    "user:favourites",
-    "USER_PNL",
-    "user:profile",
-    "user:settings",
-    "user:wallets",
-    "wallets:feed",
-    "wallets:personal",
-    "wallets:thesis",
-    "wallets:thesis:personal",
-    "watchlist:all",
-    "watchlist:callers",
-    "watchlist:callers:{id}",
-    "watchlist:integrations",
-    "watchlist:integrations:{integrationId}",
-    "watchlist:integrations:{integrationId}:{callerId}",
-    "watchlist:lists",
-    "watchlist:lists:{id}",
-    "watchlist:ranking:all",
-    "watchlist:ranking:callers",
-    "watchlist:ranking:integrations:{integrationId}",
-    "watchlist:ranking:lists",
-    "watchlist:ranking:tg",
-    "watchlist:ranking:wallets",
-    "watchlist:sources:all",
-    "watchlist:sources:callers",
-    "watchlist:sources:lists",
-    "watchlist:sources:tg",
-    "watchlist:sources:wallets",
-    "watchlist:tg",
-    "watchlist:tg_chats:{chatId}:senders",
-    "watchlist:tg_chats:{chatId}:topics",
-    "watchlist:tg_chats",
-    "watchlist:tg:{filterId}",
-    "watchlist:tg_login_status",
-    "watchlist:wallets",
-    "watchlist:wallets:{id}",
-];
+pub const KNOWN_REALTIME_TOPICS: &[&str] = &["bots:{botId}:balance-changes", "bots:{botId}:logs", "bots:{botId}:trades:active", "bots:{botId}:trades:completed", "bots:balance-changes", "bots:list", "bots:logs", "bots:stats", "bots:trades:active", "bots:trades:completed", "fee-estimate:{chain}", "page:bots", "page:memepool", "page:scanner", "page:search", "page:terminal:{chain}:{address}", "page:trading", "page:user", "page:wallet", "page:watchlist", "peg-prices", "referral:code", "referral:commissions_summary", "rings:feed", "scanner:lookup", "scanner:stats", "scanner:tokens", "scanner:trenches", "token:{chain}:{address}", "token:{chain}:{address}:candle:{timeframe}:{mode}", "token:{chain}:{address}:candle:{timeframe}", "token:{chain}:{address}:chart_markers", "token:{chain}:{address}:dev_tokens", "token:{chain}:{address}:feed", "token:{chain}:{address}:holders", "token:{chain}:{address}:migration", "token:{chain}:{address}:price", "token:{chain}:{address}:safety", "token:{chain}:{address}:stats", "token:{chain}:{address}:swaps", "token:{chain}:{address}:top_traders", "trade:presets", "quote:{chain}:{token}", "traders:{chain}:{wallet}:overview", "traders:ranking", "traders:{chain}:{wallet}:swaps", "traders:{chain}:{wallet}:tokens", "traders:{chain}:{wallet}:tokens:{token}:pnl", "traders:{chain}:{wallet}:tokens:{token}:swaps", "trades:active", "trades:completed", "twitter:feed", "twitter:personal", "user:{userId}", "user:favourites", "USER_PNL", "user:profile", "user:settings", "user:wallets", "wallets:feed", "wallets:personal", "wallets:thesis", "wallets:thesis:personal", "watchlist:all", "watchlist:callers", "watchlist:callers:{id}", "watchlist:integrations", "watchlist:integrations:{integrationId}", "watchlist:integrations:{integrationId}:{callerId}", "watchlist:lists", "watchlist:lists:{id}", "watchlist:ranking:all", "watchlist:ranking:callers", "watchlist:ranking:integrations:{integrationId}", "watchlist:ranking:lists", "watchlist:ranking:tg", "watchlist:ranking:wallets", "watchlist:sources:all", "watchlist:sources:callers", "watchlist:sources:lists", "watchlist:sources:tg", "watchlist:sources:wallets", "watchlist:tg", "watchlist:tg_chats:{chatId}:senders", "watchlist:tg_chats:{chatId}:topics", "watchlist:tg_chats", "watchlist:tg:{filterId}", "watchlist:tg_login_status", "watchlist:wallets", "watchlist:wallets:{id}"];
