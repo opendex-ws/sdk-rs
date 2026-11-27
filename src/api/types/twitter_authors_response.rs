@@ -49,12 +49,8 @@ impl TwitterAuthorsResponseBuilder {
     /// - [`authors`](TwitterAuthorsResponseBuilder::authors)
     pub fn build(self) -> Result<TwitterAuthorsResponse, BuildError> {
         Ok(TwitterAuthorsResponse {
-            cursor_pagination_fields: self
-                .cursor_pagination_fields
-                .ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
-            authors: self
-                .authors
-                .ok_or_else(|| BuildError::missing_field("authors"))?,
+            cursor_pagination_fields: self.cursor_pagination_fields.ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
+            authors: self.authors.ok_or_else(|| BuildError::missing_field("authors"))?,
             total_count: self.total_count,
         })
     }

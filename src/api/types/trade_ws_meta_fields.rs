@@ -51,15 +51,9 @@ impl TradeWsMetaFieldsBuilder {
     /// - [`removed_trade_ids`](TradeWsMetaFieldsBuilder::removed_trade_ids)
     pub fn build(self) -> Result<TradeWsMetaFields, BuildError> {
         Ok(TradeWsMetaFields {
-            affected_trade_ids: self
-                .affected_trade_ids
-                .ok_or_else(|| BuildError::missing_field("affected_trade_ids"))?,
-            emitted_at: self
-                .emitted_at
-                .ok_or_else(|| BuildError::missing_field("emitted_at"))?,
-            removed_trade_ids: self
-                .removed_trade_ids
-                .ok_or_else(|| BuildError::missing_field("removed_trade_ids"))?,
+            affected_trade_ids: self.affected_trade_ids.ok_or_else(|| BuildError::missing_field("affected_trade_ids"))?,
+            emitted_at: self.emitted_at.ok_or_else(|| BuildError::missing_field("emitted_at"))?,
+            removed_trade_ids: self.removed_trade_ids.ok_or_else(|| BuildError::missing_field("removed_trade_ids"))?,
         })
     }
 }

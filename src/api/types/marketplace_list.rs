@@ -135,35 +135,19 @@ impl MarketplaceListBuilder {
     /// - [`viewer`](MarketplaceListBuilder::viewer)
     pub fn build(self) -> Result<MarketplaceList, BuildError> {
         Ok(MarketplaceList {
-            created_at_timestamp: self
-                .created_at_timestamp
-                .ok_or_else(|| BuildError::missing_field("created_at_timestamp"))?,
-            created_at_timestamp_str: self
-                .created_at_timestamp_str
-                .ok_or_else(|| BuildError::missing_field("created_at_timestamp_str"))?,
+            created_at_timestamp: self.created_at_timestamp.ok_or_else(|| BuildError::missing_field("created_at_timestamp"))?,
+            created_at_timestamp_str: self.created_at_timestamp_str.ok_or_else(|| BuildError::missing_field("created_at_timestamp_str"))?,
             description: self.description,
-            list_id: self
-                .list_id
-                .ok_or_else(|| BuildError::missing_field("list_id"))?,
+            list_id: self.list_id.ok_or_else(|| BuildError::missing_field("list_id"))?,
             listing_id: self.listing_id,
             photo_id: self.photo_id,
-            published: self
-                .published
-                .ok_or_else(|| BuildError::missing_field("published"))?,
+            published: self.published.ok_or_else(|| BuildError::missing_field("published"))?,
             published_at_timestamp: self.published_at_timestamp,
             published_at_timestamp_str: self.published_at_timestamp_str,
-            publisher: self
-                .publisher
-                .ok_or_else(|| BuildError::missing_field("publisher"))?,
-            stats: self
-                .stats
-                .ok_or_else(|| BuildError::missing_field("stats"))?,
-            title: self
-                .title
-                .ok_or_else(|| BuildError::missing_field("title"))?,
-            viewer: self
-                .viewer
-                .ok_or_else(|| BuildError::missing_field("viewer"))?,
+            publisher: self.publisher.ok_or_else(|| BuildError::missing_field("publisher"))?,
+            stats: self.stats.ok_or_else(|| BuildError::missing_field("stats"))?,
+            title: self.title.ok_or_else(|| BuildError::missing_field("title"))?,
+            viewer: self.viewer.ok_or_else(|| BuildError::missing_field("viewer"))?,
         })
     }
 }

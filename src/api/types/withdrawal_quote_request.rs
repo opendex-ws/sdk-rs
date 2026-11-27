@@ -54,18 +54,11 @@ impl WithdrawalQuoteRequestBuilder {
     /// - [`recipient`](WithdrawalQuoteRequestBuilder::recipient)
     pub fn build(self) -> Result<WithdrawalQuoteRequest, BuildError> {
         Ok(WithdrawalQuoteRequest {
-            amount: self
-                .amount
-                .ok_or_else(|| BuildError::missing_field("amount"))?,
-            destination_chain_id: self
-                .destination_chain_id
-                .ok_or_else(|| BuildError::missing_field("destination_chain_id"))?,
-            destination_currency: self
-                .destination_currency
-                .ok_or_else(|| BuildError::missing_field("destination_currency"))?,
-            recipient: self
-                .recipient
-                .ok_or_else(|| BuildError::missing_field("recipient"))?,
+            amount: self.amount.ok_or_else(|| BuildError::missing_field("amount"))?,
+            destination_chain_id: self.destination_chain_id.ok_or_else(|| BuildError::missing_field("destination_chain_id"))?,
+            destination_currency: self.destination_currency.ok_or_else(|| BuildError::missing_field("destination_currency"))?,
+            recipient: self.recipient.ok_or_else(|| BuildError::missing_field("recipient"))?,
         })
     }
 }
+

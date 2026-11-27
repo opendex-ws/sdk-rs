@@ -31,9 +31,7 @@ impl TgLoginStatusResponseBuilder {
     /// - [`logged_in`](TgLoginStatusResponseBuilder::logged_in)
     pub fn build(self) -> Result<TgLoginStatusResponse, BuildError> {
         Ok(TgLoginStatusResponse {
-            logged_in: self
-                .logged_in
-                .ok_or_else(|| BuildError::missing_field("logged_in"))?,
+            logged_in: self.logged_in.ok_or_else(|| BuildError::missing_field("logged_in"))?,
         })
     }
 }

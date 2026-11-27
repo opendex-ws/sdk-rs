@@ -164,29 +164,17 @@ impl TwitterEventBuilder {
     /// - [`timestamp_str`](TwitterEventBuilder::timestamp_str)
     pub fn build(self) -> Result<TwitterEvent, BuildError> {
         Ok(TwitterEvent {
-            action: self
-                .action
-                .ok_or_else(|| BuildError::missing_field("action"))?,
-            age_seconds: self
-                .age_seconds
-                .ok_or_else(|| BuildError::missing_field("age_seconds"))?,
-            author: self
-                .author
-                .ok_or_else(|| BuildError::missing_field("author"))?,
+            action: self.action.ok_or_else(|| BuildError::missing_field("action"))?,
+            age_seconds: self.age_seconds.ok_or_else(|| BuildError::missing_field("age_seconds"))?,
+            author: self.author.ok_or_else(|| BuildError::missing_field("author"))?,
             avatar_change: self.avatar_change,
             bio_change: self.bio_change,
-            content: self
-                .content
-                .ok_or_else(|| BuildError::missing_field("content"))?,
+            content: self.content.ok_or_else(|| BuildError::missing_field("content"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             original_action: self.original_action,
             reference: self.reference,
-            timestamp: self
-                .timestamp
-                .ok_or_else(|| BuildError::missing_field("timestamp"))?,
-            timestamp_str: self
-                .timestamp_str
-                .ok_or_else(|| BuildError::missing_field("timestamp_str"))?,
+            timestamp: self.timestamp.ok_or_else(|| BuildError::missing_field("timestamp"))?,
+            timestamp_str: self.timestamp_str.ok_or_else(|| BuildError::missing_field("timestamp_str"))?,
             token: self.token,
             token_type: self.token_type,
             tweet_id: self.tweet_id,

@@ -69,18 +69,10 @@ impl TokenMarketStatsTotalBuilder {
     pub fn build(self) -> Result<TokenMarketStatsTotal, BuildError> {
         Ok(TokenMarketStatsTotal {
             buys: self.buys.ok_or_else(|| BuildError::missing_field("buys"))?,
-            sells: self
-                .sells
-                .ok_or_else(|| BuildError::missing_field("sells"))?,
-            transactions: self
-                .transactions
-                .ok_or_else(|| BuildError::missing_field("transactions"))?,
-            volume: self
-                .volume
-                .ok_or_else(|| BuildError::missing_field("volume"))?,
-            volume_str: self
-                .volume_str
-                .ok_or_else(|| BuildError::missing_field("volume_str"))?,
+            sells: self.sells.ok_or_else(|| BuildError::missing_field("sells"))?,
+            transactions: self.transactions.ok_or_else(|| BuildError::missing_field("transactions"))?,
+            volume: self.volume.ok_or_else(|| BuildError::missing_field("volume"))?,
+            volume_str: self.volume_str.ok_or_else(|| BuildError::missing_field("volume_str"))?,
         })
     }
 }

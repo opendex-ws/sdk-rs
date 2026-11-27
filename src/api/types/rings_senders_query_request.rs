@@ -9,6 +9,9 @@ pub struct RingsSendersQueryRequest {
     pub to: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
+    #[serde(rename = "hideBots")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hide_bots: Option<bool>,
 }
 
 impl RingsSendersQueryRequest {
@@ -23,6 +26,7 @@ pub struct RingsSendersQueryRequestBuilder {
     from: Option<String>,
     to: Option<String>,
     limit: Option<i64>,
+    hide_bots: Option<bool>,
 }
 
 impl RingsSendersQueryRequestBuilder {
@@ -41,12 +45,19 @@ impl RingsSendersQueryRequestBuilder {
         self
     }
 
+    pub fn hide_bots(mut self, value: bool) -> Self {
+        self.hide_bots = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`RingsSendersQueryRequest`].
     pub fn build(self) -> Result<RingsSendersQueryRequest, BuildError> {
         Ok(RingsSendersQueryRequest {
             from: self.from,
             to: self.to,
             limit: self.limit,
+            hide_bots: self.hide_bots,
         })
     }
 }
+

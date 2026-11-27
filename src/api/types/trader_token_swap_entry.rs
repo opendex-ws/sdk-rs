@@ -156,33 +156,15 @@ impl TraderTokenSwapEntryBuilder {
     /// - [`current_price_usd_str`](TraderTokenSwapEntryBuilder::current_price_usd_str)
     pub fn build(self) -> Result<TraderTokenSwapEntry, BuildError> {
         Ok(TraderTokenSwapEntry {
-            token_swap_record_fields: self
-                .token_swap_record_fields
-                .ok_or_else(|| BuildError::missing_field("token_swap_record_fields"))?,
-            current_market_cap_native: self
-                .current_market_cap_native
-                .ok_or_else(|| BuildError::missing_field("current_market_cap_native"))?,
-            current_market_cap_native_str: self
-                .current_market_cap_native_str
-                .ok_or_else(|| BuildError::missing_field("current_market_cap_native_str"))?,
-            current_market_cap_usd: self
-                .current_market_cap_usd
-                .ok_or_else(|| BuildError::missing_field("current_market_cap_usd"))?,
-            current_market_cap_usd_str: self
-                .current_market_cap_usd_str
-                .ok_or_else(|| BuildError::missing_field("current_market_cap_usd_str"))?,
-            current_price_native: self
-                .current_price_native
-                .ok_or_else(|| BuildError::missing_field("current_price_native"))?,
-            current_price_native_str: self
-                .current_price_native_str
-                .ok_or_else(|| BuildError::missing_field("current_price_native_str"))?,
-            current_price_usd: self
-                .current_price_usd
-                .ok_or_else(|| BuildError::missing_field("current_price_usd"))?,
-            current_price_usd_str: self
-                .current_price_usd_str
-                .ok_or_else(|| BuildError::missing_field("current_price_usd_str"))?,
+            token_swap_record_fields: self.token_swap_record_fields.ok_or_else(|| BuildError::missing_field("token_swap_record_fields"))?,
+            current_market_cap_native: self.current_market_cap_native.ok_or_else(|| BuildError::missing_field("current_market_cap_native"))?,
+            current_market_cap_native_str: self.current_market_cap_native_str.ok_or_else(|| BuildError::missing_field("current_market_cap_native_str"))?,
+            current_market_cap_usd: self.current_market_cap_usd.ok_or_else(|| BuildError::missing_field("current_market_cap_usd"))?,
+            current_market_cap_usd_str: self.current_market_cap_usd_str.ok_or_else(|| BuildError::missing_field("current_market_cap_usd_str"))?,
+            current_price_native: self.current_price_native.ok_or_else(|| BuildError::missing_field("current_price_native"))?,
+            current_price_native_str: self.current_price_native_str.ok_or_else(|| BuildError::missing_field("current_price_native_str"))?,
+            current_price_usd: self.current_price_usd.ok_or_else(|| BuildError::missing_field("current_price_usd"))?,
+            current_price_usd_str: self.current_price_usd_str.ok_or_else(|| BuildError::missing_field("current_price_usd_str"))?,
             profit_native: self.profit_native,
             profit_native_str: self.profit_native_str,
             profit_usd: self.profit_usd,

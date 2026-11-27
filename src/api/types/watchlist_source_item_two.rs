@@ -56,18 +56,10 @@ impl WatchlistSourceItemTwoBuilder {
     /// - [`source_details`](WatchlistSourceItemTwoBuilder::source_details)
     pub fn build(self) -> Result<WatchlistSourceItemTwo, BuildError> {
         Ok(WatchlistSourceItemTwo {
-            tg_source_identity_fields: self
-                .tg_source_identity_fields
-                .ok_or_else(|| BuildError::missing_field("tg_source_identity_fields"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
-            automation: self
-                .automation
-                .ok_or_else(|| BuildError::missing_field("automation"))?,
-            source_details: self
-                .source_details
-                .ok_or_else(|| BuildError::missing_field("source_details"))?,
+            tg_source_identity_fields: self.tg_source_identity_fields.ok_or_else(|| BuildError::missing_field("tg_source_identity_fields"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
+            automation: self.automation.ok_or_else(|| BuildError::missing_field("automation"))?,
+            source_details: self.source_details.ok_or_else(|| BuildError::missing_field("source_details"))?,
         })
     }
 }

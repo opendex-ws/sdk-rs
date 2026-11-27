@@ -10,6 +10,9 @@ pub struct RingsFeedFilterParams {
     pub hide_bots: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub kind: Option<RingFeedKind>,
+    #[serde(rename = "maxAmount")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub max_amount: Option<String>,
     #[serde(rename = "minAmount")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub min_amount: Option<String>,
@@ -29,6 +32,7 @@ pub struct RingsFeedFilterParamsBuilder {
     asset: Option<RingAssetFilter>,
     hide_bots: Option<bool>,
     kind: Option<RingFeedKind>,
+    max_amount: Option<String>,
     min_amount: Option<String>,
     wallet: Option<String>,
 }
@@ -49,6 +53,11 @@ impl RingsFeedFilterParamsBuilder {
         self
     }
 
+    pub fn max_amount(mut self, value: impl Into<String>) -> Self {
+        self.max_amount = Some(value.into());
+        self
+    }
+
     pub fn min_amount(mut self, value: impl Into<String>) -> Self {
         self.min_amount = Some(value.into());
         self
@@ -65,6 +74,7 @@ impl RingsFeedFilterParamsBuilder {
             asset: self.asset,
             hide_bots: self.hide_bots,
             kind: self.kind,
+            max_amount: self.max_amount,
             min_amount: self.min_amount,
             wallet: self.wallet,
         })

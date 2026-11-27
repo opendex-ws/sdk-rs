@@ -29,9 +29,8 @@ impl MarketplaceSavedRequestBuilder {
     /// - [`saved`](MarketplaceSavedRequestBuilder::saved)
     pub fn build(self) -> Result<MarketplaceSavedRequest, BuildError> {
         Ok(MarketplaceSavedRequest {
-            saved: self
-                .saved
-                .ok_or_else(|| BuildError::missing_field("saved"))?,
+            saved: self.saved.ok_or_else(|| BuildError::missing_field("saved"))?,
         })
     }
 }
+

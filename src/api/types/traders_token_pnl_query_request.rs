@@ -31,9 +31,8 @@ impl TradersTokenPnlQueryRequestBuilder {
     /// - [`time_range`](TradersTokenPnlQueryRequestBuilder::time_range)
     pub fn build(self) -> Result<TradersTokenPnlQueryRequest, BuildError> {
         Ok(TradersTokenPnlQueryRequest {
-            time_range: self
-                .time_range
-                .ok_or_else(|| BuildError::missing_field("time_range"))?,
+            time_range: self.time_range.ok_or_else(|| BuildError::missing_field("time_range"))?,
         })
     }
 }
+

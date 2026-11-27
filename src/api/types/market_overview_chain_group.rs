@@ -45,15 +45,9 @@ impl MarketOverviewChainGroupBuilder {
     /// - [`token_stats`](MarketOverviewChainGroupBuilder::token_stats)
     pub fn build(self) -> Result<MarketOverviewChainGroup, BuildError> {
         Ok(MarketOverviewChainGroup {
-            activity: self
-                .activity
-                .ok_or_else(|| BuildError::missing_field("activity"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            token_stats: self
-                .token_stats
-                .ok_or_else(|| BuildError::missing_field("token_stats"))?,
+            activity: self.activity.ok_or_else(|| BuildError::missing_field("activity"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            token_stats: self.token_stats.ok_or_else(|| BuildError::missing_field("token_stats"))?,
         })
     }
 }

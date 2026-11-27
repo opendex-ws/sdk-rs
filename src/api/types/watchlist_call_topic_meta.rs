@@ -50,13 +50,9 @@ impl WatchlistCallTopicMetaBuilder {
     /// - [`source_type`](WatchlistCallTopicMetaBuilder::source_type)
     pub fn build(self) -> Result<WatchlistCallTopicMeta, BuildError> {
         Ok(WatchlistCallTopicMeta {
-            scope: self
-                .scope
-                .ok_or_else(|| BuildError::missing_field("scope"))?,
+            scope: self.scope.ok_or_else(|| BuildError::missing_field("scope"))?,
             source_id: self.source_id,
-            source_type: self
-                .source_type
-                .ok_or_else(|| BuildError::missing_field("source_type"))?,
+            source_type: self.source_type.ok_or_else(|| BuildError::missing_field("source_type"))?,
         })
     }
 }

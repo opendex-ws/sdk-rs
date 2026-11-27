@@ -55,16 +55,10 @@ impl CustomSignalNumberListFilterFieldBuilder {
     /// - [`r#type`](CustomSignalNumberListFilterFieldBuilder::r#type)
     pub fn build(self) -> Result<CustomSignalNumberListFilterField, BuildError> {
         Ok(CustomSignalNumberListFilterField {
-            ever_optional: self
-                .ever_optional
-                .ok_or_else(|| BuildError::missing_field("ever_optional"))?,
-            item_type: self
-                .item_type
-                .ok_or_else(|| BuildError::missing_field("item_type"))?,
+            ever_optional: self.ever_optional.ok_or_else(|| BuildError::missing_field("ever_optional"))?,
+            item_type: self.item_type.ok_or_else(|| BuildError::missing_field("item_type"))?,
             key: self.key.ok_or_else(|| BuildError::missing_field("key"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

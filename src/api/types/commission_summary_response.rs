@@ -82,24 +82,12 @@ impl CommissionSummaryResponseBuilder {
     /// - [`withdrawable_balances`](CommissionSummaryResponseBuilder::withdrawable_balances)
     pub fn build(self) -> Result<CommissionSummaryResponse, BuildError> {
         Ok(CommissionSummaryResponse {
-            by_chain: self
-                .by_chain
-                .ok_or_else(|| BuildError::missing_field("by_chain"))?,
-            fee_rates: self
-                .fee_rates
-                .ok_or_else(|| BuildError::missing_field("fee_rates"))?,
-            top_referrals: self
-                .top_referrals
-                .ok_or_else(|| BuildError::missing_field("top_referrals"))?,
-            total_revenue_usd: self
-                .total_revenue_usd
-                .ok_or_else(|| BuildError::missing_field("total_revenue_usd"))?,
-            total_revenue_usd_str: self
-                .total_revenue_usd_str
-                .ok_or_else(|| BuildError::missing_field("total_revenue_usd_str"))?,
-            withdrawable_balances: self
-                .withdrawable_balances
-                .ok_or_else(|| BuildError::missing_field("withdrawable_balances"))?,
+            by_chain: self.by_chain.ok_or_else(|| BuildError::missing_field("by_chain"))?,
+            fee_rates: self.fee_rates.ok_or_else(|| BuildError::missing_field("fee_rates"))?,
+            top_referrals: self.top_referrals.ok_or_else(|| BuildError::missing_field("top_referrals"))?,
+            total_revenue_usd: self.total_revenue_usd.ok_or_else(|| BuildError::missing_field("total_revenue_usd"))?,
+            total_revenue_usd_str: self.total_revenue_usd_str.ok_or_else(|| BuildError::missing_field("total_revenue_usd_str"))?,
+            withdrawable_balances: self.withdrawable_balances.ok_or_else(|| BuildError::missing_field("withdrawable_balances"))?,
         })
     }
 }

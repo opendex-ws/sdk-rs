@@ -60,18 +60,10 @@ impl TradeSwapValueBuilder {
     /// - [`price`](TradeSwapValueBuilder::price)
     pub fn build(self) -> Result<TradeSwapValue, BuildError> {
         Ok(TradeSwapValue {
-            amount: self
-                .amount
-                .ok_or_else(|| BuildError::missing_field("amount"))?,
-            amount_token: self
-                .amount_token
-                .ok_or_else(|| BuildError::missing_field("amount_token"))?,
-            market_cap: self
-                .market_cap
-                .ok_or_else(|| BuildError::missing_field("market_cap"))?,
-            price: self
-                .price
-                .ok_or_else(|| BuildError::missing_field("price"))?,
+            amount: self.amount.ok_or_else(|| BuildError::missing_field("amount"))?,
+            amount_token: self.amount_token.ok_or_else(|| BuildError::missing_field("amount_token"))?,
+            market_cap: self.market_cap.ok_or_else(|| BuildError::missing_field("market_cap"))?,
+            price: self.price.ok_or_else(|| BuildError::missing_field("price"))?,
         })
     }
 }

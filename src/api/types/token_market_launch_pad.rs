@@ -40,9 +40,7 @@ impl TokenMarketLaunchPadBuilder {
     /// - [`bonding_curve`](TokenMarketLaunchPadBuilder::bonding_curve)
     pub fn build(self) -> Result<TokenMarketLaunchPad, BuildError> {
         Ok(TokenMarketLaunchPad {
-            bonding_curve: self
-                .bonding_curve
-                .ok_or_else(|| BuildError::missing_field("bonding_curve"))?,
+            bonding_curve: self.bonding_curve.ok_or_else(|| BuildError::missing_field("bonding_curve"))?,
             pumpfun: self.pumpfun,
         })
     }

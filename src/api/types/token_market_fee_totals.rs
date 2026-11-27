@@ -315,90 +315,34 @@ impl TokenMarketFeeTotalsBuilder {
     /// - [`total_fee_usd_str`](TokenMarketFeeTotalsBuilder::total_fee_usd_str)
     pub fn build(self) -> Result<TokenMarketFeeTotals, BuildError> {
         Ok(TokenMarketFeeTotals {
-            cashback_native: self
-                .cashback_native
-                .ok_or_else(|| BuildError::missing_field("cashback_native"))?,
-            cashback_native_str: self
-                .cashback_native_str
-                .ok_or_else(|| BuildError::missing_field("cashback_native_str"))?,
-            cashback_usd: self
-                .cashback_usd
-                .ok_or_else(|| BuildError::missing_field("cashback_usd"))?,
-            cashback_usd_str: self
-                .cashback_usd_str
-                .ok_or_else(|| BuildError::missing_field("cashback_usd_str"))?,
-            creator_fee_native: self
-                .creator_fee_native
-                .ok_or_else(|| BuildError::missing_field("creator_fee_native"))?,
-            creator_fee_native_str: self
-                .creator_fee_native_str
-                .ok_or_else(|| BuildError::missing_field("creator_fee_native_str"))?,
-            creator_fee_usd: self
-                .creator_fee_usd
-                .ok_or_else(|| BuildError::missing_field("creator_fee_usd"))?,
-            creator_fee_usd_str: self
-                .creator_fee_usd_str
-                .ok_or_else(|| BuildError::missing_field("creator_fee_usd_str"))?,
-            gas_fee_native: self
-                .gas_fee_native
-                .ok_or_else(|| BuildError::missing_field("gas_fee_native"))?,
-            gas_fee_native_str: self
-                .gas_fee_native_str
-                .ok_or_else(|| BuildError::missing_field("gas_fee_native_str"))?,
-            gas_fee_usd: self
-                .gas_fee_usd
-                .ok_or_else(|| BuildError::missing_field("gas_fee_usd"))?,
-            gas_fee_usd_str: self
-                .gas_fee_usd_str
-                .ok_or_else(|| BuildError::missing_field("gas_fee_usd_str"))?,
-            mev_fee_native: self
-                .mev_fee_native
-                .ok_or_else(|| BuildError::missing_field("mev_fee_native"))?,
-            mev_fee_native_str: self
-                .mev_fee_native_str
-                .ok_or_else(|| BuildError::missing_field("mev_fee_native_str"))?,
-            mev_fee_usd: self
-                .mev_fee_usd
-                .ok_or_else(|| BuildError::missing_field("mev_fee_usd"))?,
-            mev_fee_usd_str: self
-                .mev_fee_usd_str
-                .ok_or_else(|| BuildError::missing_field("mev_fee_usd_str"))?,
-            net_fee_native: self
-                .net_fee_native
-                .ok_or_else(|| BuildError::missing_field("net_fee_native"))?,
-            net_fee_native_str: self
-                .net_fee_native_str
-                .ok_or_else(|| BuildError::missing_field("net_fee_native_str"))?,
-            net_fee_usd: self
-                .net_fee_usd
-                .ok_or_else(|| BuildError::missing_field("net_fee_usd"))?,
-            net_fee_usd_str: self
-                .net_fee_usd_str
-                .ok_or_else(|| BuildError::missing_field("net_fee_usd_str"))?,
-            platform_fee_native: self
-                .platform_fee_native
-                .ok_or_else(|| BuildError::missing_field("platform_fee_native"))?,
-            platform_fee_native_str: self
-                .platform_fee_native_str
-                .ok_or_else(|| BuildError::missing_field("platform_fee_native_str"))?,
-            platform_fee_usd: self
-                .platform_fee_usd
-                .ok_or_else(|| BuildError::missing_field("platform_fee_usd"))?,
-            platform_fee_usd_str: self
-                .platform_fee_usd_str
-                .ok_or_else(|| BuildError::missing_field("platform_fee_usd_str"))?,
-            total_fee_native: self
-                .total_fee_native
-                .ok_or_else(|| BuildError::missing_field("total_fee_native"))?,
-            total_fee_native_str: self
-                .total_fee_native_str
-                .ok_or_else(|| BuildError::missing_field("total_fee_native_str"))?,
-            total_fee_usd: self
-                .total_fee_usd
-                .ok_or_else(|| BuildError::missing_field("total_fee_usd"))?,
-            total_fee_usd_str: self
-                .total_fee_usd_str
-                .ok_or_else(|| BuildError::missing_field("total_fee_usd_str"))?,
+            cashback_native: self.cashback_native.ok_or_else(|| BuildError::missing_field("cashback_native"))?,
+            cashback_native_str: self.cashback_native_str.ok_or_else(|| BuildError::missing_field("cashback_native_str"))?,
+            cashback_usd: self.cashback_usd.ok_or_else(|| BuildError::missing_field("cashback_usd"))?,
+            cashback_usd_str: self.cashback_usd_str.ok_or_else(|| BuildError::missing_field("cashback_usd_str"))?,
+            creator_fee_native: self.creator_fee_native.ok_or_else(|| BuildError::missing_field("creator_fee_native"))?,
+            creator_fee_native_str: self.creator_fee_native_str.ok_or_else(|| BuildError::missing_field("creator_fee_native_str"))?,
+            creator_fee_usd: self.creator_fee_usd.ok_or_else(|| BuildError::missing_field("creator_fee_usd"))?,
+            creator_fee_usd_str: self.creator_fee_usd_str.ok_or_else(|| BuildError::missing_field("creator_fee_usd_str"))?,
+            gas_fee_native: self.gas_fee_native.ok_or_else(|| BuildError::missing_field("gas_fee_native"))?,
+            gas_fee_native_str: self.gas_fee_native_str.ok_or_else(|| BuildError::missing_field("gas_fee_native_str"))?,
+            gas_fee_usd: self.gas_fee_usd.ok_or_else(|| BuildError::missing_field("gas_fee_usd"))?,
+            gas_fee_usd_str: self.gas_fee_usd_str.ok_or_else(|| BuildError::missing_field("gas_fee_usd_str"))?,
+            mev_fee_native: self.mev_fee_native.ok_or_else(|| BuildError::missing_field("mev_fee_native"))?,
+            mev_fee_native_str: self.mev_fee_native_str.ok_or_else(|| BuildError::missing_field("mev_fee_native_str"))?,
+            mev_fee_usd: self.mev_fee_usd.ok_or_else(|| BuildError::missing_field("mev_fee_usd"))?,
+            mev_fee_usd_str: self.mev_fee_usd_str.ok_or_else(|| BuildError::missing_field("mev_fee_usd_str"))?,
+            net_fee_native: self.net_fee_native.ok_or_else(|| BuildError::missing_field("net_fee_native"))?,
+            net_fee_native_str: self.net_fee_native_str.ok_or_else(|| BuildError::missing_field("net_fee_native_str"))?,
+            net_fee_usd: self.net_fee_usd.ok_or_else(|| BuildError::missing_field("net_fee_usd"))?,
+            net_fee_usd_str: self.net_fee_usd_str.ok_or_else(|| BuildError::missing_field("net_fee_usd_str"))?,
+            platform_fee_native: self.platform_fee_native.ok_or_else(|| BuildError::missing_field("platform_fee_native"))?,
+            platform_fee_native_str: self.platform_fee_native_str.ok_or_else(|| BuildError::missing_field("platform_fee_native_str"))?,
+            platform_fee_usd: self.platform_fee_usd.ok_or_else(|| BuildError::missing_field("platform_fee_usd"))?,
+            platform_fee_usd_str: self.platform_fee_usd_str.ok_or_else(|| BuildError::missing_field("platform_fee_usd_str"))?,
+            total_fee_native: self.total_fee_native.ok_or_else(|| BuildError::missing_field("total_fee_native"))?,
+            total_fee_native_str: self.total_fee_native_str.ok_or_else(|| BuildError::missing_field("total_fee_native_str"))?,
+            total_fee_usd: self.total_fee_usd.ok_or_else(|| BuildError::missing_field("total_fee_usd"))?,
+            total_fee_usd_str: self.total_fee_usd_str.ok_or_else(|| BuildError::missing_field("total_fee_usd_str"))?,
         })
     }
 }

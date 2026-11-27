@@ -69,12 +69,8 @@ impl PaginatedCommissionResponseBuilder {
     pub fn build(self) -> Result<PaginatedCommissionResponse, BuildError> {
         Ok(PaginatedCommissionResponse {
             data: self.data.ok_or_else(|| BuildError::missing_field("data"))?,
-            has_more: self
-                .has_more
-                .ok_or_else(|| BuildError::missing_field("has_more"))?,
-            limit: self
-                .limit
-                .ok_or_else(|| BuildError::missing_field("limit"))?,
+            has_more: self.has_more.ok_or_else(|| BuildError::missing_field("has_more"))?,
+            limit: self.limit.ok_or_else(|| BuildError::missing_field("limit"))?,
             page: self.page.ok_or_else(|| BuildError::missing_field("page"))?,
             total_count: self.total_count,
         })

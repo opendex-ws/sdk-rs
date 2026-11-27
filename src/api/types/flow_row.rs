@@ -93,30 +93,14 @@ impl FlowRowBuilder {
     /// - [`wallets`](FlowRowBuilder::wallets)
     pub fn build(self) -> Result<FlowRow, BuildError> {
         Ok(FlowRow {
-            buys_usd: self
-                .buys_usd
-                .ok_or_else(|| BuildError::missing_field("buys_usd"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            net_usd: self
-                .net_usd
-                .ok_or_else(|| BuildError::missing_field("net_usd"))?,
-            profitable: self
-                .profitable
-                .ok_or_else(|| BuildError::missing_field("profitable"))?,
-            scored: self
-                .scored
-                .ok_or_else(|| BuildError::missing_field("scored"))?,
-            sells_usd: self
-                .sells_usd
-                .ok_or_else(|| BuildError::missing_field("sells_usd"))?,
-            token: self
-                .token
-                .ok_or_else(|| BuildError::missing_field("token"))?,
-            wallets: self
-                .wallets
-                .ok_or_else(|| BuildError::missing_field("wallets"))?,
+            buys_usd: self.buys_usd.ok_or_else(|| BuildError::missing_field("buys_usd"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            net_usd: self.net_usd.ok_or_else(|| BuildError::missing_field("net_usd"))?,
+            profitable: self.profitable.ok_or_else(|| BuildError::missing_field("profitable"))?,
+            scored: self.scored.ok_or_else(|| BuildError::missing_field("scored"))?,
+            sells_usd: self.sells_usd.ok_or_else(|| BuildError::missing_field("sells_usd"))?,
+            token: self.token.ok_or_else(|| BuildError::missing_field("token"))?,
+            wallets: self.wallets.ok_or_else(|| BuildError::missing_field("wallets"))?,
         })
     }
 }

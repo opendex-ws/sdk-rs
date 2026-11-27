@@ -165,31 +165,17 @@ impl MarketplaceStopOutBuilder {
             calculated_at_timestamp_str: self.calculated_at_timestamp_str,
             cohort_start_timestamp: self.cohort_start_timestamp,
             cohort_start_timestamp_str: self.cohort_start_timestamp_str,
-            coverage: self
-                .coverage
-                .ok_or_else(|| BuildError::missing_field("coverage"))?,
+            coverage: self.coverage.ok_or_else(|| BuildError::missing_field("coverage"))?,
             model_version: self.model_version,
             observation_watermark_timestamp: self.observation_watermark_timestamp,
             observation_watermark_timestamp_str: self.observation_watermark_timestamp_str,
-            pending_calls: self
-                .pending_calls
-                .ok_or_else(|| BuildError::missing_field("pending_calls"))?,
-            resolved_calls: self
-                .resolved_calls
-                .ok_or_else(|| BuildError::missing_field("resolved_calls"))?,
-            state: self
-                .state
-                .ok_or_else(|| BuildError::missing_field("state"))?,
+            pending_calls: self.pending_calls.ok_or_else(|| BuildError::missing_field("pending_calls"))?,
+            resolved_calls: self.resolved_calls.ok_or_else(|| BuildError::missing_field("resolved_calls"))?,
+            state: self.state.ok_or_else(|| BuildError::missing_field("state"))?,
             stop_out_rate_pct: self.stop_out_rate_pct,
-            stop_outs: self
-                .stop_outs
-                .ok_or_else(|| BuildError::missing_field("stop_outs"))?,
-            target_hits: self
-                .target_hits
-                .ok_or_else(|| BuildError::missing_field("target_hits"))?,
-            unavailable_calls: self
-                .unavailable_calls
-                .ok_or_else(|| BuildError::missing_field("unavailable_calls"))?,
+            stop_outs: self.stop_outs.ok_or_else(|| BuildError::missing_field("stop_outs"))?,
+            target_hits: self.target_hits.ok_or_else(|| BuildError::missing_field("target_hits"))?,
+            unavailable_calls: self.unavailable_calls.ok_or_else(|| BuildError::missing_field("unavailable_calls"))?,
         })
     }
 }

@@ -39,9 +39,7 @@ impl TradeAutomationBuilder {
     /// - [`bots`](TradeAutomationBuilder::bots)
     pub fn build(self) -> Result<TradeAutomation, BuildError> {
         Ok(TradeAutomation {
-            trade_automation_base_fields: self
-                .trade_automation_base_fields
-                .ok_or_else(|| BuildError::missing_field("trade_automation_base_fields"))?,
+            trade_automation_base_fields: self.trade_automation_base_fields.ok_or_else(|| BuildError::missing_field("trade_automation_base_fields"))?,
             bots: self.bots.ok_or_else(|| BuildError::missing_field("bots"))?,
         })
     }

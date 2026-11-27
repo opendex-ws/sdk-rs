@@ -69,17 +69,12 @@ impl CustomSignalWebhookRequestBuilder {
     /// - [`caller_name`](CustomSignalWebhookRequestBuilder::caller_name)
     pub fn build(self) -> Result<CustomSignalWebhookRequest, BuildError> {
         Ok(CustomSignalWebhookRequest {
-            token_address: self
-                .token_address
-                .ok_or_else(|| BuildError::missing_field("token_address"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            caller_name: self
-                .caller_name
-                .ok_or_else(|| BuildError::missing_field("caller_name"))?,
+            token_address: self.token_address.ok_or_else(|| BuildError::missing_field("token_address"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            caller_name: self.caller_name.ok_or_else(|| BuildError::missing_field("caller_name"))?,
             pair_address: self.pair_address,
             caller_avatar: self.caller_avatar,
         })
     }
 }
+

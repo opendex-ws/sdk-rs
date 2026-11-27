@@ -31,9 +31,7 @@ impl AbortExecutionDetailRequestBuilder {
     /// - [`swap_id`](AbortExecutionDetailRequestBuilder::swap_id)
     pub fn build(self) -> Result<AbortExecutionDetailRequest, BuildError> {
         Ok(AbortExecutionDetailRequest {
-            swap_id: self
-                .swap_id
-                .ok_or_else(|| BuildError::missing_field("swap_id"))?,
+            swap_id: self.swap_id.ok_or_else(|| BuildError::missing_field("swap_id"))?,
         })
     }
 }

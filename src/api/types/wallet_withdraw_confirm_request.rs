@@ -82,9 +82,8 @@ impl WalletWithdrawConfirmRequestBuilder {
             owner_proof: self.owner_proof,
             preview_id: self.preview_id,
             signature: self.signature,
-            transaction_to_sign: self
-                .transaction_to_sign
-                .ok_or_else(|| BuildError::missing_field("transaction_to_sign"))?,
+            transaction_to_sign: self.transaction_to_sign.ok_or_else(|| BuildError::missing_field("transaction_to_sign"))?,
         })
     }
 }
+

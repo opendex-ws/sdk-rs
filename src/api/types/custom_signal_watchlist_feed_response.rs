@@ -39,12 +39,8 @@ impl CustomSignalWatchlistFeedResponseBuilder {
     /// - [`items`](CustomSignalWatchlistFeedResponseBuilder::items)
     pub fn build(self) -> Result<CustomSignalWatchlistFeedResponse, BuildError> {
         Ok(CustomSignalWatchlistFeedResponse {
-            cursor_pagination_fields: self
-                .cursor_pagination_fields
-                .ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
-            items: self
-                .items
-                .ok_or_else(|| BuildError::missing_field("items"))?,
+            cursor_pagination_fields: self.cursor_pagination_fields.ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
+            items: self.items.ok_or_else(|| BuildError::missing_field("items"))?,
         })
     }
 }

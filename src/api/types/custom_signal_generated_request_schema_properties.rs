@@ -64,21 +64,11 @@ impl CustomSignalGeneratedRequestSchemaPropertiesBuilder {
     /// - [`caller_avatar`](CustomSignalGeneratedRequestSchemaPropertiesBuilder::caller_avatar)
     pub fn build(self) -> Result<CustomSignalGeneratedRequestSchemaProperties, BuildError> {
         Ok(CustomSignalGeneratedRequestSchemaProperties {
-            token_address: self
-                .token_address
-                .ok_or_else(|| BuildError::missing_field("token_address"))?,
-            pair_address: self
-                .pair_address
-                .ok_or_else(|| BuildError::missing_field("pair_address"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            caller_name: self
-                .caller_name
-                .ok_or_else(|| BuildError::missing_field("caller_name"))?,
-            caller_avatar: self
-                .caller_avatar
-                .ok_or_else(|| BuildError::missing_field("caller_avatar"))?,
+            token_address: self.token_address.ok_or_else(|| BuildError::missing_field("token_address"))?,
+            pair_address: self.pair_address.ok_or_else(|| BuildError::missing_field("pair_address"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            caller_name: self.caller_name.ok_or_else(|| BuildError::missing_field("caller_name"))?,
+            caller_avatar: self.caller_avatar.ok_or_else(|| BuildError::missing_field("caller_avatar"))?,
         })
     }
 }

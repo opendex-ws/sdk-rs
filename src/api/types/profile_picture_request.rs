@@ -30,9 +30,8 @@ impl ProfilePictureRequestBuilder {
     /// - [`image_data`](ProfilePictureRequestBuilder::image_data)
     pub fn build(self) -> Result<ProfilePictureRequest, BuildError> {
         Ok(ProfilePictureRequest {
-            image_data: self
-                .image_data
-                .ok_or_else(|| BuildError::missing_field("image_data"))?,
+            image_data: self.image_data.ok_or_else(|| BuildError::missing_field("image_data"))?,
         })
     }
 }
+

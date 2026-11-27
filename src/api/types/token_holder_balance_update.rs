@@ -30,9 +30,7 @@ impl TokenHolderBalanceUpdateBuilder {
     /// - [`holders`](TokenHolderBalanceUpdateBuilder::holders)
     pub fn build(self) -> Result<TokenHolderBalanceUpdate, BuildError> {
         Ok(TokenHolderBalanceUpdate {
-            holders: self
-                .holders
-                .ok_or_else(|| BuildError::missing_field("holders"))?,
+            holders: self.holders.ok_or_else(|| BuildError::missing_field("holders"))?,
         })
     }
 }

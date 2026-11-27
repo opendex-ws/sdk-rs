@@ -50,15 +50,9 @@ impl TgSourceIdentityBuilder {
     /// - [`filter_id`](TgSourceIdentityBuilder::filter_id)
     pub fn build(self) -> Result<TgSourceIdentity, BuildError> {
         Ok(TgSourceIdentity {
-            watchlist_source_base_fields: self
-                .watchlist_source_base_fields
-                .ok_or_else(|| BuildError::missing_field("watchlist_source_base_fields"))?,
-            chat_id: self
-                .chat_id
-                .ok_or_else(|| BuildError::missing_field("chat_id"))?,
-            filter_id: self
-                .filter_id
-                .ok_or_else(|| BuildError::missing_field("filter_id"))?,
+            watchlist_source_base_fields: self.watchlist_source_base_fields.ok_or_else(|| BuildError::missing_field("watchlist_source_base_fields"))?,
+            chat_id: self.chat_id.ok_or_else(|| BuildError::missing_field("chat_id"))?,
+            filter_id: self.filter_id.ok_or_else(|| BuildError::missing_field("filter_id"))?,
         })
     }
 }

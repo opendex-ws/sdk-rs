@@ -45,15 +45,9 @@ impl LaunchpadPnlSeriesBuilder {
     /// - [`series`](LaunchpadPnlSeriesBuilder::series)
     pub fn build(self) -> Result<LaunchpadPnlSeries, BuildError> {
         Ok(LaunchpadPnlSeries {
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            platform_type: self
-                .platform_type
-                .ok_or_else(|| BuildError::missing_field("platform_type"))?,
-            series: self
-                .series
-                .ok_or_else(|| BuildError::missing_field("series"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            platform_type: self.platform_type.ok_or_else(|| BuildError::missing_field("platform_type"))?,
+            series: self.series.ok_or_else(|| BuildError::missing_field("series"))?,
         })
     }
 }

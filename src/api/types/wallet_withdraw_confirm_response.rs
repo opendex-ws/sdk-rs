@@ -39,12 +39,8 @@ impl WalletWithdrawConfirmResponseBuilder {
     /// - [`status`](WalletWithdrawConfirmResponseBuilder::status)
     pub fn build(self) -> Result<WalletWithdrawConfirmResponse, BuildError> {
         Ok(WalletWithdrawConfirmResponse {
-            signature: self
-                .signature
-                .ok_or_else(|| BuildError::missing_field("signature"))?,
-            status: self
-                .status
-                .ok_or_else(|| BuildError::missing_field("status"))?,
+            signature: self.signature.ok_or_else(|| BuildError::missing_field("signature"))?,
+            status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
         })
     }
 }

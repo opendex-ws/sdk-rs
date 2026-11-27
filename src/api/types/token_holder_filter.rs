@@ -35,7 +35,7 @@ pub struct TokenHolderFilter {
     /// Range for the share of supply held by the ten largest holders. Unavailable data counts as below zero, so a `min` rejects the token but a `max` alone does not. A token with zero total supply always passes.
     #[serde(rename = "top10Pct")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub top10pct: Option<TokenHolderFilterTop10Pct>,
+    pub top_10_pct: Option<TokenHolderFilterTop10Pct>,
     /// Range for the share of supply held by trader wallets. Unavailable data counts as below zero, so a `min` rejects the token but a `max` alone does not.
     #[serde(rename = "traderPct")]
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -62,7 +62,7 @@ pub struct TokenHolderFilterBuilder {
     insiders: Option<TokenHolderFilterInsiders>,
     sniper_pct: Option<TokenHolderFilterSniperPct>,
     snipers: Option<TokenHolderFilterSnipers>,
-    top10pct: Option<TokenHolderFilterTop10Pct>,
+    top_10_pct: Option<TokenHolderFilterTop10Pct>,
     trader_pct: Option<TokenHolderFilterTraderPct>,
     traders: Option<TokenHolderFilterTraders>,
 }
@@ -108,8 +108,8 @@ impl TokenHolderFilterBuilder {
         self
     }
 
-    pub fn top10pct(mut self, value: TokenHolderFilterTop10Pct) -> Self {
-        self.top10pct = Some(value);
+    pub fn top_10_pct(mut self, value: TokenHolderFilterTop10Pct) -> Self {
+        self.top_10_pct = Some(value);
         self
     }
 
@@ -134,7 +134,7 @@ impl TokenHolderFilterBuilder {
             insiders: self.insiders,
             sniper_pct: self.sniper_pct,
             snipers: self.snipers,
-            top10pct: self.top10pct,
+            top_10_pct: self.top_10_pct,
             trader_pct: self.trader_pct,
             traders: self.traders,
         })

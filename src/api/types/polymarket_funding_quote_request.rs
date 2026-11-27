@@ -57,16 +57,11 @@ impl PolymarketFundingQuoteRequestBuilder {
     /// - [`source`](PolymarketFundingQuoteRequestBuilder::source)
     pub fn build(self) -> Result<PolymarketFundingQuoteRequest, BuildError> {
         Ok(PolymarketFundingQuoteRequest {
-            amount: self
-                .amount
-                .ok_or_else(|| BuildError::missing_field("amount"))?,
-            asset: self
-                .asset
-                .ok_or_else(|| BuildError::missing_field("asset"))?,
-            source: self
-                .source
-                .ok_or_else(|| BuildError::missing_field("source"))?,
+            amount: self.amount.ok_or_else(|| BuildError::missing_field("amount"))?,
+            asset: self.asset.ok_or_else(|| BuildError::missing_field("asset"))?,
+            source: self.source.ok_or_else(|| BuildError::missing_field("source"))?,
             source_address: self.source_address,
         })
     }
 }
+

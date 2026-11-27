@@ -289,85 +289,33 @@ impl WatchlistCallDetailsBuilder {
     /// - [`quote_token_symbol`](WatchlistCallDetailsBuilder::quote_token_symbol)
     pub fn build(self) -> Result<WatchlistCallDetails, BuildError> {
         Ok(WatchlistCallDetails {
-            token_status_flags_fields: self
-                .token_status_flags_fields
-                .ok_or_else(|| BuildError::missing_field("token_status_flags_fields"))?,
-            token_market_valuation_fields: self
-                .token_market_valuation_fields
-                .ok_or_else(|| BuildError::missing_field("token_market_valuation_fields"))?,
-            watchlist_call_ath_fields: self
-                .watchlist_call_ath_fields
-                .ok_or_else(|| BuildError::missing_field("watchlist_call_ath_fields"))?,
-            base_token_address: self
-                .base_token_address
-                .ok_or_else(|| BuildError::missing_field("base_token_address"))?,
-            base_token_chain: self
-                .base_token_chain
-                .ok_or_else(|| BuildError::missing_field("base_token_chain"))?,
-            base_token_decimals: self
-                .base_token_decimals
-                .ok_or_else(|| BuildError::missing_field("base_token_decimals"))?,
-            base_token_name: self
-                .base_token_name
-                .ok_or_else(|| BuildError::missing_field("base_token_name"))?,
-            base_token_symbol: self
-                .base_token_symbol
-                .ok_or_else(|| BuildError::missing_field("base_token_symbol"))?,
-            called_at_age_seconds: self
-                .called_at_age_seconds
-                .ok_or_else(|| BuildError::missing_field("called_at_age_seconds"))?,
-            called_at_timestamp: self
-                .called_at_timestamp
-                .ok_or_else(|| BuildError::missing_field("called_at_timestamp"))?,
-            called_at_timestamp_str: self
-                .called_at_timestamp_str
-                .ok_or_else(|| BuildError::missing_field("called_at_timestamp_str"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            current_multiplier: self
-                .current_multiplier
-                .ok_or_else(|| BuildError::missing_field("current_multiplier"))?,
+            token_status_flags_fields: self.token_status_flags_fields.ok_or_else(|| BuildError::missing_field("token_status_flags_fields"))?,
+            token_market_valuation_fields: self.token_market_valuation_fields.ok_or_else(|| BuildError::missing_field("token_market_valuation_fields"))?,
+            watchlist_call_ath_fields: self.watchlist_call_ath_fields.ok_or_else(|| BuildError::missing_field("watchlist_call_ath_fields"))?,
+            base_token_address: self.base_token_address.ok_or_else(|| BuildError::missing_field("base_token_address"))?,
+            base_token_chain: self.base_token_chain.ok_or_else(|| BuildError::missing_field("base_token_chain"))?,
+            base_token_decimals: self.base_token_decimals.ok_or_else(|| BuildError::missing_field("base_token_decimals"))?,
+            base_token_name: self.base_token_name.ok_or_else(|| BuildError::missing_field("base_token_name"))?,
+            base_token_symbol: self.base_token_symbol.ok_or_else(|| BuildError::missing_field("base_token_symbol"))?,
+            called_at_age_seconds: self.called_at_age_seconds.ok_or_else(|| BuildError::missing_field("called_at_age_seconds"))?,
+            called_at_timestamp: self.called_at_timestamp.ok_or_else(|| BuildError::missing_field("called_at_timestamp"))?,
+            called_at_timestamp_str: self.called_at_timestamp_str.ok_or_else(|| BuildError::missing_field("called_at_timestamp_str"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            current_multiplier: self.current_multiplier.ok_or_else(|| BuildError::missing_field("current_multiplier"))?,
             dev_address: self.dev_address,
-            market_cap_at_call_native: self
-                .market_cap_at_call_native
-                .ok_or_else(|| BuildError::missing_field("market_cap_at_call_native"))?,
-            market_cap_at_call_native_str: self
-                .market_cap_at_call_native_str
-                .ok_or_else(|| BuildError::missing_field("market_cap_at_call_native_str"))?,
-            market_cap_at_call_usd: self
-                .market_cap_at_call_usd
-                .ok_or_else(|| BuildError::missing_field("market_cap_at_call_usd"))?,
-            market_cap_at_call_usd_str: self
-                .market_cap_at_call_usd_str
-                .ok_or_else(|| BuildError::missing_field("market_cap_at_call_usd_str"))?,
-            pair_address: self
-                .pair_address
-                .ok_or_else(|| BuildError::missing_field("pair_address"))?,
-            price_observed_at_age_seconds: self
-                .price_observed_at_age_seconds
-                .ok_or_else(|| BuildError::missing_field("price_observed_at_age_seconds"))?,
-            price_observed_at_timestamp: self
-                .price_observed_at_timestamp
-                .ok_or_else(|| BuildError::missing_field("price_observed_at_timestamp"))?,
-            price_observed_at_timestamp_str: self
-                .price_observed_at_timestamp_str
-                .ok_or_else(|| BuildError::missing_field("price_observed_at_timestamp_str"))?,
-            quote_token_address: self
-                .quote_token_address
-                .ok_or_else(|| BuildError::missing_field("quote_token_address"))?,
-            quote_token_chain: self
-                .quote_token_chain
-                .ok_or_else(|| BuildError::missing_field("quote_token_chain"))?,
-            quote_token_decimals: self
-                .quote_token_decimals
-                .ok_or_else(|| BuildError::missing_field("quote_token_decimals"))?,
-            quote_token_name: self
-                .quote_token_name
-                .ok_or_else(|| BuildError::missing_field("quote_token_name"))?,
-            quote_token_symbol: self
-                .quote_token_symbol
-                .ok_or_else(|| BuildError::missing_field("quote_token_symbol"))?,
+            market_cap_at_call_native: self.market_cap_at_call_native.ok_or_else(|| BuildError::missing_field("market_cap_at_call_native"))?,
+            market_cap_at_call_native_str: self.market_cap_at_call_native_str.ok_or_else(|| BuildError::missing_field("market_cap_at_call_native_str"))?,
+            market_cap_at_call_usd: self.market_cap_at_call_usd.ok_or_else(|| BuildError::missing_field("market_cap_at_call_usd"))?,
+            market_cap_at_call_usd_str: self.market_cap_at_call_usd_str.ok_or_else(|| BuildError::missing_field("market_cap_at_call_usd_str"))?,
+            pair_address: self.pair_address.ok_or_else(|| BuildError::missing_field("pair_address"))?,
+            price_observed_at_age_seconds: self.price_observed_at_age_seconds.ok_or_else(|| BuildError::missing_field("price_observed_at_age_seconds"))?,
+            price_observed_at_timestamp: self.price_observed_at_timestamp.ok_or_else(|| BuildError::missing_field("price_observed_at_timestamp"))?,
+            price_observed_at_timestamp_str: self.price_observed_at_timestamp_str.ok_or_else(|| BuildError::missing_field("price_observed_at_timestamp_str"))?,
+            quote_token_address: self.quote_token_address.ok_or_else(|| BuildError::missing_field("quote_token_address"))?,
+            quote_token_chain: self.quote_token_chain.ok_or_else(|| BuildError::missing_field("quote_token_chain"))?,
+            quote_token_decimals: self.quote_token_decimals.ok_or_else(|| BuildError::missing_field("quote_token_decimals"))?,
+            quote_token_name: self.quote_token_name.ok_or_else(|| BuildError::missing_field("quote_token_name"))?,
+            quote_token_symbol: self.quote_token_symbol.ok_or_else(|| BuildError::missing_field("quote_token_symbol"))?,
         })
     }
 }

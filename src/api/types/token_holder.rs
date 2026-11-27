@@ -102,24 +102,14 @@ impl TokenHolderBuilder {
     /// - [`wallet_address`](TokenHolderBuilder::wallet_address)
     pub fn build(self) -> Result<TokenHolder, BuildError> {
         Ok(TokenHolder {
-            balance_token: self
-                .balance_token
-                .ok_or_else(|| BuildError::missing_field("balance_token"))?,
-            balance_token_str: self
-                .balance_token_str
-                .ok_or_else(|| BuildError::missing_field("balance_token_str"))?,
-            balance_usd: self
-                .balance_usd
-                .ok_or_else(|| BuildError::missing_field("balance_usd"))?,
-            balance_usd_str: self
-                .balance_usd_str
-                .ok_or_else(|| BuildError::missing_field("balance_usd_str"))?,
+            balance_token: self.balance_token.ok_or_else(|| BuildError::missing_field("balance_token"))?,
+            balance_token_str: self.balance_token_str.ok_or_else(|| BuildError::missing_field("balance_token_str"))?,
+            balance_usd: self.balance_usd.ok_or_else(|| BuildError::missing_field("balance_usd"))?,
+            balance_usd_str: self.balance_usd_str.ok_or_else(|| BuildError::missing_field("balance_usd_str"))?,
             funding_source: self.funding_source,
             labels: self.labels,
             pct: self.pct.ok_or_else(|| BuildError::missing_field("pct"))?,
-            wallet_address: self
-                .wallet_address
-                .ok_or_else(|| BuildError::missing_field("wallet_address"))?,
+            wallet_address: self.wallet_address.ok_or_else(|| BuildError::missing_field("wallet_address"))?,
         })
     }
 }

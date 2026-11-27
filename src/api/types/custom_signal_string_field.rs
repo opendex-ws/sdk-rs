@@ -55,16 +55,10 @@ impl CustomSignalStringFieldBuilder {
     /// - [`r#type`](CustomSignalStringFieldBuilder::r#type)
     pub fn build(self) -> Result<CustomSignalStringField, BuildError> {
         Ok(CustomSignalStringField {
-            filterable: self
-                .filterable
-                .ok_or_else(|| BuildError::missing_field("filterable"))?,
+            filterable: self.filterable.ok_or_else(|| BuildError::missing_field("filterable"))?,
             key: self.key.ok_or_else(|| BuildError::missing_field("key"))?,
-            required: self
-                .required
-                .ok_or_else(|| BuildError::missing_field("required"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            required: self.required.ok_or_else(|| BuildError::missing_field("required"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

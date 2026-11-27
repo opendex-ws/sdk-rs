@@ -30,9 +30,7 @@ impl NativePricesResponseBuilder {
     /// - [`prices`](NativePricesResponseBuilder::prices)
     pub fn build(self) -> Result<NativePricesResponse, BuildError> {
         Ok(NativePricesResponse {
-            prices: self
-                .prices
-                .ok_or_else(|| BuildError::missing_field("prices"))?,
+            prices: self.prices.ok_or_else(|| BuildError::missing_field("prices"))?,
         })
     }
 }

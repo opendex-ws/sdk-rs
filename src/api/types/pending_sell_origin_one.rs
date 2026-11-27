@@ -75,20 +75,12 @@ impl PendingSellOriginOneBuilder {
     /// - [`target_id`](PendingSellOriginOneBuilder::target_id)
     pub fn build(self) -> Result<PendingSellOriginOne, BuildError> {
         Ok(PendingSellOriginOne {
-            trigger: self
-                .trigger
-                .ok_or_else(|| BuildError::missing_field("trigger"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            trigger: self.trigger.ok_or_else(|| BuildError::missing_field("trigger"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
             kind: self.kind.ok_or_else(|| BuildError::missing_field("kind"))?,
             mode: self.mode,
-            sell_pct: self
-                .sell_pct
-                .ok_or_else(|| BuildError::missing_field("sell_pct"))?,
-            target_id: self
-                .target_id
-                .ok_or_else(|| BuildError::missing_field("target_id"))?,
+            sell_pct: self.sell_pct.ok_or_else(|| BuildError::missing_field("sell_pct"))?,
+            target_id: self.target_id.ok_or_else(|| BuildError::missing_field("target_id"))?,
         })
     }
 }

@@ -29,11 +29,11 @@ pub struct TwitterTokenRef {
     #[serde(rename = "priceUsd1h")]
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(with = "crate::core::number_serializers::option")]
-    pub price_usd1h: Option<f64>,
+    pub price_usd_1_h: Option<f64>,
     /// Exact decimal string for `priceUsd1h`.
     #[serde(rename = "priceUsd1hStr")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub price_usd1h_str: Option<String>,
+    pub price_usd_1_h_str: Option<String>,
     /// Exact decimal string for `priceUsd`.
     #[serde(rename = "priceUsdStr")]
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -58,8 +58,8 @@ pub struct TwitterTokenRefBuilder {
     market_cap_usd: Option<f64>,
     market_cap_usd_str: Option<String>,
     price_usd: Option<f64>,
-    price_usd1h: Option<f64>,
-    price_usd1h_str: Option<String>,
+    price_usd_1_h: Option<f64>,
+    price_usd_1_h_str: Option<String>,
     price_usd_str: Option<String>,
     symbol: Option<String>,
 }
@@ -95,13 +95,13 @@ impl TwitterTokenRefBuilder {
         self
     }
 
-    pub fn price_usd1h(mut self, value: f64) -> Self {
-        self.price_usd1h = Some(value);
+    pub fn price_usd_1_h(mut self, value: f64) -> Self {
+        self.price_usd_1_h = Some(value);
         self
     }
 
-    pub fn price_usd1h_str(mut self, value: impl Into<String>) -> Self {
-        self.price_usd1h_str = Some(value.into());
+    pub fn price_usd_1_h_str(mut self, value: impl Into<String>) -> Self {
+        self.price_usd_1_h_str = Some(value.into());
         self
     }
 
@@ -121,15 +121,13 @@ impl TwitterTokenRefBuilder {
     pub fn build(self) -> Result<TwitterTokenRef, BuildError> {
         Ok(TwitterTokenRef {
             address: self.address,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
             image: self.image,
             market_cap_usd: self.market_cap_usd,
             market_cap_usd_str: self.market_cap_usd_str,
             price_usd: self.price_usd,
-            price_usd1h: self.price_usd1h,
-            price_usd1h_str: self.price_usd1h_str,
+            price_usd_1_h: self.price_usd_1_h,
+            price_usd_1_h_str: self.price_usd_1_h_str,
             price_usd_str: self.price_usd_str,
             symbol: self.symbol,
         })

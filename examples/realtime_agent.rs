@@ -88,7 +88,7 @@ fn require_env(name: &str) -> Result<String, Box<dyn std::error::Error>> {
 }
 
 async fn read_portfolio(sdk: &OpenDexSdk) -> Result<(), Box<dyn std::error::Error>> {
-    let profile = sdk.rest.user_v2.user_get_profile(None).await?;
+    let profile = sdk.rest.user_v_2.user_get_profile(None).await?;
     println!(
         "profile {} ({}) level={} trades={} pnl={}",
         profile.username,
@@ -98,7 +98,7 @@ async fn read_portfolio(sdk: &OpenDexSdk) -> Result<(), Box<dyn std::error::Erro
         profile.total_pnl_usd_str
     );
 
-    let wallets = sdk.rest.user_v2.user_get_wallets(None).await?;
+    let wallets = sdk.rest.user_v_2.user_get_wallets(None).await?;
     println!("portfolio total=${}", wallets.total_assets_usd);
     for (chain, wallet) in &wallets.app_wallets {
         println!(
@@ -111,7 +111,7 @@ async fn read_portfolio(sdk: &OpenDexSdk) -> Result<(), Box<dyn std::error::Erro
 
     let affiliate = sdk
         .rest
-        .referral_v2
+        .referral_v_2
         .referral_withdrawal_summary(None)
         .await?;
     println!(
@@ -127,7 +127,7 @@ async fn read_portfolio(sdk: &OpenDexSdk) -> Result<(), Box<dyn std::error::Erro
 async fn read_scanner(sdk: &OpenDexSdk) -> Result<(String, String), Box<dyn std::error::Error>> {
     let tokens = sdk
         .rest
-        .scanner_v2
+        .scanner_v_2
         .scanner_tokens_all(
             &ScannerTokensRequest {
                 view: Some(ApiScannerView::New),
@@ -358,7 +358,7 @@ async fn prepare_withdrawal(sdk: &OpenDexSdk) -> Result<(), Box<dyn std::error::
     }
     let confirmed = sdk
         .rest
-        .user_v2
+        .user_v_2
         .confirm_wallet_withdrawal(&confirmation, None)
         .await?;
     println!(

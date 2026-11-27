@@ -40,12 +40,8 @@ impl MarketOverviewDecimalSeries24HBuilder {
     /// - [`value_str`](MarketOverviewDecimalSeries24HBuilder::value_str)
     pub fn build(self) -> Result<MarketOverviewDecimalSeries24H, BuildError> {
         Ok(MarketOverviewDecimalSeries24H {
-            value: self
-                .value
-                .ok_or_else(|| BuildError::missing_field("value"))?,
-            value_str: self
-                .value_str
-                .ok_or_else(|| BuildError::missing_field("value_str"))?,
+            value: self.value.ok_or_else(|| BuildError::missing_field("value"))?,
+            value_str: self.value_str.ok_or_else(|| BuildError::missing_field("value_str"))?,
         })
     }
 }

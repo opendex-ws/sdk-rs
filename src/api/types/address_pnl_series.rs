@@ -44,15 +44,9 @@ impl AddressPnlSeriesBuilder {
     /// - [`series`](AddressPnlSeriesBuilder::series)
     pub fn build(self) -> Result<AddressPnlSeries, BuildError> {
         Ok(AddressPnlSeries {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            series: self
-                .series
-                .ok_or_else(|| BuildError::missing_field("series"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            series: self.series.ok_or_else(|| BuildError::missing_field("series"))?,
         })
     }
 }

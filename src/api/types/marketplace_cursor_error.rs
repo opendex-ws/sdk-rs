@@ -58,9 +58,7 @@ impl MarketplaceCursorErrorBuilder {
         Ok(MarketplaceCursorError {
             error: self.error,
             code: self.code,
-            message: self
-                .message
-                .ok_or_else(|| BuildError::missing_field("message"))?,
+            message: self.message.ok_or_else(|| BuildError::missing_field("message"))?,
             retryable: self.retryable,
         })
     }

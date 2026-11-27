@@ -39,12 +39,8 @@ impl SocialTwitterCommunitiesBuilder {
     /// - [`tokens`](SocialTwitterCommunitiesBuilder::tokens)
     pub fn build(self) -> Result<SocialTwitterCommunities, BuildError> {
         Ok(SocialTwitterCommunities {
-            count: self
-                .count
-                .ok_or_else(|| BuildError::missing_field("count"))?,
-            tokens: self
-                .tokens
-                .ok_or_else(|| BuildError::missing_field("tokens"))?,
+            count: self.count.ok_or_else(|| BuildError::missing_field("count"))?,
+            tokens: self.tokens.ok_or_else(|| BuildError::missing_field("tokens"))?,
         })
     }
 }

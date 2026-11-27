@@ -40,12 +40,8 @@ impl ThesisCallContextBuilder {
     /// - [`thesis_source`](ThesisCallContextBuilder::thesis_source)
     pub fn build(self) -> Result<ThesisCallContext, BuildError> {
         Ok(ThesisCallContext {
-            thesis_id: self
-                .thesis_id
-                .ok_or_else(|| BuildError::missing_field("thesis_id"))?,
-            thesis_source: self
-                .thesis_source
-                .ok_or_else(|| BuildError::missing_field("thesis_source"))?,
+            thesis_id: self.thesis_id.ok_or_else(|| BuildError::missing_field("thesis_id"))?,
+            thesis_source: self.thesis_source.ok_or_else(|| BuildError::missing_field("thesis_source"))?,
         })
     }
 }

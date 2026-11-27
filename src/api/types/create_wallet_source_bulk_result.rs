@@ -78,18 +78,12 @@ impl CreateWalletSourceBulkResultBuilder {
     /// - [`wallet_address`](CreateWalletSourceBulkResultBuilder::wallet_address)
     pub fn build(self) -> Result<CreateWalletSourceBulkResult, BuildError> {
         Ok(CreateWalletSourceBulkResult {
-            input_index: self
-                .input_index
-                .ok_or_else(|| BuildError::missing_field("input_index"))?,
+            input_index: self.input_index.ok_or_else(|| BuildError::missing_field("input_index"))?,
             normalized_wallet_address: self.normalized_wallet_address,
             reason: self.reason,
-            status: self
-                .status
-                .ok_or_else(|| BuildError::missing_field("status"))?,
+            status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
             wallet: self.wallet,
-            wallet_address: self
-                .wallet_address
-                .ok_or_else(|| BuildError::missing_field("wallet_address"))?,
+            wallet_address: self.wallet_address.ok_or_else(|| BuildError::missing_field("wallet_address"))?,
         })
     }
 }

@@ -48,13 +48,9 @@ impl FundingAssetBuilder {
     /// - [`symbol`](FundingAssetBuilder::symbol)
     pub fn build(self) -> Result<FundingAsset, BuildError> {
         Ok(FundingAsset {
-            decimals: self
-                .decimals
-                .ok_or_else(|| BuildError::missing_field("decimals"))?,
+            decimals: self.decimals.ok_or_else(|| BuildError::missing_field("decimals"))?,
             mint: self.mint,
-            symbol: self
-                .symbol
-                .ok_or_else(|| BuildError::missing_field("symbol"))?,
+            symbol: self.symbol.ok_or_else(|| BuildError::missing_field("symbol"))?,
         })
     }
 }

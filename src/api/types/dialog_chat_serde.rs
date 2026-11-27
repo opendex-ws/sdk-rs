@@ -78,20 +78,12 @@ impl DialogChatSerdeBuilder {
     /// - [`username`](DialogChatSerdeBuilder::username)
     pub fn build(self) -> Result<DialogChatSerde, BuildError> {
         Ok(DialogChatSerde {
-            chat_type: self
-                .chat_type
-                .ok_or_else(|| BuildError::missing_field("chat_type"))?,
+            chat_type: self.chat_type.ok_or_else(|| BuildError::missing_field("chat_type"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
-            is_forum: self
-                .is_forum
-                .ok_or_else(|| BuildError::missing_field("is_forum"))?,
-            is_super_group: self
-                .is_super_group
-                .ok_or_else(|| BuildError::missing_field("is_super_group"))?,
+            is_forum: self.is_forum.ok_or_else(|| BuildError::missing_field("is_forum"))?,
+            is_super_group: self.is_super_group.ok_or_else(|| BuildError::missing_field("is_super_group"))?,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
-            username: self
-                .username
-                .ok_or_else(|| BuildError::missing_field("username"))?,
+            username: self.username.ok_or_else(|| BuildError::missing_field("username"))?,
         })
     }
 }

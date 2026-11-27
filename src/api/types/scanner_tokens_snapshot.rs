@@ -39,12 +39,8 @@ impl ScannerTokensSnapshotBuilder {
     /// - [`tokens`](ScannerTokensSnapshotBuilder::tokens)
     pub fn build(self) -> Result<ScannerTokensSnapshot, BuildError> {
         Ok(ScannerTokensSnapshot {
-            stats: self
-                .stats
-                .ok_or_else(|| BuildError::missing_field("stats"))?,
-            tokens: self
-                .tokens
-                .ok_or_else(|| BuildError::missing_field("tokens"))?,
+            stats: self.stats.ok_or_else(|| BuildError::missing_field("stats"))?,
+            tokens: self.tokens.ok_or_else(|| BuildError::missing_field("tokens"))?,
         })
     }
 }

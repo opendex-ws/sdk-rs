@@ -88,28 +88,14 @@ impl TraderCardBuilder {
     /// - [`wallets`](TraderCardBuilder::wallets)
     pub fn build(self) -> Result<TraderCard, BuildError> {
         Ok(TraderCard {
-            generated_at_ms: self
-                .generated_at_ms
-                .ok_or_else(|| BuildError::missing_field("generated_at_ms"))?,
-            handle: self
-                .handle
-                .ok_or_else(|| BuildError::missing_field("handle"))?,
+            generated_at_ms: self.generated_at_ms.ok_or_else(|| BuildError::missing_field("generated_at_ms"))?,
+            handle: self.handle.ok_or_else(|| BuildError::missing_field("handle"))?,
             launched: self.launched,
-            source: self
-                .source
-                .ok_or_else(|| BuildError::missing_field("source"))?,
-            stale: self
-                .stale
-                .ok_or_else(|| BuildError::missing_field("stale"))?,
-            top_moves: self
-                .top_moves
-                .ok_or_else(|| BuildError::missing_field("top_moves"))?,
-            traded: self
-                .traded
-                .ok_or_else(|| BuildError::missing_field("traded"))?,
-            wallets: self
-                .wallets
-                .ok_or_else(|| BuildError::missing_field("wallets"))?,
+            source: self.source.ok_or_else(|| BuildError::missing_field("source"))?,
+            stale: self.stale.ok_or_else(|| BuildError::missing_field("stale"))?,
+            top_moves: self.top_moves.ok_or_else(|| BuildError::missing_field("top_moves"))?,
+            traded: self.traded.ok_or_else(|| BuildError::missing_field("traded"))?,
+            wallets: self.wallets.ok_or_else(|| BuildError::missing_field("wallets"))?,
         })
     }
 }

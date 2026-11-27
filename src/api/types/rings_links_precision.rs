@@ -37,12 +37,8 @@ impl RingsLinksPrecisionBuilder {
     /// - [`labeled`](RingsLinksPrecisionBuilder::labeled)
     pub fn build(self) -> Result<RingsLinksPrecision, BuildError> {
         Ok(RingsLinksPrecision {
-            confirmed_by_transfer: self
-                .confirmed_by_transfer
-                .ok_or_else(|| BuildError::missing_field("confirmed_by_transfer"))?,
-            labeled: self
-                .labeled
-                .ok_or_else(|| BuildError::missing_field("labeled"))?,
+            confirmed_by_transfer: self.confirmed_by_transfer.ok_or_else(|| BuildError::missing_field("confirmed_by_transfer"))?,
+            labeled: self.labeled.ok_or_else(|| BuildError::missing_field("labeled"))?,
         })
     }
 }

@@ -45,15 +45,9 @@ impl SourceTransactionResponseBuilder {
     /// - [`status`](SourceTransactionResponseBuilder::status)
     pub fn build(self) -> Result<SourceTransactionResponse, BuildError> {
         Ok(SourceTransactionResponse {
-            operation_id: self
-                .operation_id
-                .ok_or_else(|| BuildError::missing_field("operation_id"))?,
-            signature: self
-                .signature
-                .ok_or_else(|| BuildError::missing_field("signature"))?,
-            status: self
-                .status
-                .ok_or_else(|| BuildError::missing_field("status"))?,
+            operation_id: self.operation_id.ok_or_else(|| BuildError::missing_field("operation_id"))?,
+            signature: self.signature.ok_or_else(|| BuildError::missing_field("signature"))?,
+            status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
         })
     }
 }

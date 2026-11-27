@@ -30,9 +30,7 @@ impl ScannerCollectionsResponseBuilder {
     /// - [`assets`](ScannerCollectionsResponseBuilder::assets)
     pub fn build(self) -> Result<ScannerCollectionsResponse, BuildError> {
         Ok(ScannerCollectionsResponse {
-            assets: self
-                .assets
-                .ok_or_else(|| BuildError::missing_field("assets"))?,
+            assets: self.assets.ok_or_else(|| BuildError::missing_field("assets"))?,
         })
     }
 }

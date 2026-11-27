@@ -182,50 +182,22 @@ impl TokenMarketTimeframeStatsBuilder {
     /// - [`volume_str`](TokenMarketTimeframeStatsBuilder::volume_str)
     pub fn build(self) -> Result<TokenMarketTimeframeStats, BuildError> {
         Ok(TokenMarketTimeframeStats {
-            buy_volume: self
-                .buy_volume
-                .ok_or_else(|| BuildError::missing_field("buy_volume"))?,
-            buy_volume_pct: self
-                .buy_volume_pct
-                .ok_or_else(|| BuildError::missing_field("buy_volume_pct"))?,
-            buy_volume_str: self
-                .buy_volume_str
-                .ok_or_else(|| BuildError::missing_field("buy_volume_str"))?,
+            buy_volume: self.buy_volume.ok_or_else(|| BuildError::missing_field("buy_volume"))?,
+            buy_volume_pct: self.buy_volume_pct.ok_or_else(|| BuildError::missing_field("buy_volume_pct"))?,
+            buy_volume_str: self.buy_volume_str.ok_or_else(|| BuildError::missing_field("buy_volume_str"))?,
             buys: self.buys.ok_or_else(|| BuildError::missing_field("buys"))?,
             fees: self.fees.ok_or_else(|| BuildError::missing_field("fees"))?,
-            net_volume: self
-                .net_volume
-                .ok_or_else(|| BuildError::missing_field("net_volume"))?,
-            net_volume_str: self
-                .net_volume_str
-                .ok_or_else(|| BuildError::missing_field("net_volume_str"))?,
-            price_change_pct: self
-                .price_change_pct
-                .ok_or_else(|| BuildError::missing_field("price_change_pct"))?,
-            sell_volume: self
-                .sell_volume
-                .ok_or_else(|| BuildError::missing_field("sell_volume"))?,
-            sell_volume_pct: self
-                .sell_volume_pct
-                .ok_or_else(|| BuildError::missing_field("sell_volume_pct"))?,
-            sell_volume_str: self
-                .sell_volume_str
-                .ok_or_else(|| BuildError::missing_field("sell_volume_str"))?,
-            sells: self
-                .sells
-                .ok_or_else(|| BuildError::missing_field("sells"))?,
-            traders: self
-                .traders
-                .ok_or_else(|| BuildError::missing_field("traders"))?,
-            transactions: self
-                .transactions
-                .ok_or_else(|| BuildError::missing_field("transactions"))?,
-            volume: self
-                .volume
-                .ok_or_else(|| BuildError::missing_field("volume"))?,
-            volume_str: self
-                .volume_str
-                .ok_or_else(|| BuildError::missing_field("volume_str"))?,
+            net_volume: self.net_volume.ok_or_else(|| BuildError::missing_field("net_volume"))?,
+            net_volume_str: self.net_volume_str.ok_or_else(|| BuildError::missing_field("net_volume_str"))?,
+            price_change_pct: self.price_change_pct.ok_or_else(|| BuildError::missing_field("price_change_pct"))?,
+            sell_volume: self.sell_volume.ok_or_else(|| BuildError::missing_field("sell_volume"))?,
+            sell_volume_pct: self.sell_volume_pct.ok_or_else(|| BuildError::missing_field("sell_volume_pct"))?,
+            sell_volume_str: self.sell_volume_str.ok_or_else(|| BuildError::missing_field("sell_volume_str"))?,
+            sells: self.sells.ok_or_else(|| BuildError::missing_field("sells"))?,
+            traders: self.traders.ok_or_else(|| BuildError::missing_field("traders"))?,
+            transactions: self.transactions.ok_or_else(|| BuildError::missing_field("transactions"))?,
+            volume: self.volume.ok_or_else(|| BuildError::missing_field("volume"))?,
+            volume_str: self.volume_str.ok_or_else(|| BuildError::missing_field("volume_str"))?,
         })
     }
 }

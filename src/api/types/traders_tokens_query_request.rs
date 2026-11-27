@@ -49,11 +49,10 @@ impl TradersTokensQueryRequestBuilder {
     /// - [`time_range`](TradersTokensQueryRequestBuilder::time_range)
     pub fn build(self) -> Result<TradersTokensQueryRequest, BuildError> {
         Ok(TradersTokensQueryRequest {
-            time_range: self
-                .time_range
-                .ok_or_else(|| BuildError::missing_field("time_range"))?,
+            time_range: self.time_range.ok_or_else(|| BuildError::missing_field("time_range"))?,
             cursor: self.cursor,
             status: self.status,
         })
     }
 }
+

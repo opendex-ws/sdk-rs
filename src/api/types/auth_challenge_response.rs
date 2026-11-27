@@ -126,29 +126,17 @@ impl AuthChallengeResponseBuilder {
     /// - [`org_id`](AuthChallengeResponseBuilder::org_id)
     pub fn build(self) -> Result<AuthChallengeResponse, BuildError> {
         Ok(AuthChallengeResponse {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
-            chain_id: self
-                .chain_id
-                .ok_or_else(|| BuildError::missing_field("chain_id"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
+            chain_id: self.chain_id.ok_or_else(|| BuildError::missing_field("chain_id"))?,
             challenge_id: self.challenge_id,
-            domain: self
-                .domain
-                .ok_or_else(|| BuildError::missing_field("domain"))?,
+            domain: self.domain.ok_or_else(|| BuildError::missing_field("domain"))?,
             expires_at: self.expires_at,
             issued_at: self.issued_at,
-            message: self
-                .message
-                .ok_or_else(|| BuildError::missing_field("message"))?,
+            message: self.message.ok_or_else(|| BuildError::missing_field("message"))?,
             message_hash: self.message_hash,
-            method: self
-                .method
-                .ok_or_else(|| BuildError::missing_field("method"))?,
+            method: self.method.ok_or_else(|| BuildError::missing_field("method"))?,
             nonce: self.nonce,
-            org_id: self
-                .org_id
-                .ok_or_else(|| BuildError::missing_field("org_id"))?,
+            org_id: self.org_id.ok_or_else(|| BuildError::missing_field("org_id"))?,
         })
     }
 }

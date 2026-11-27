@@ -3,17 +3,17 @@ pub use crate::prelude::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(untagged)]
 pub enum WsBroadcastWatchlistFeedEventTopic {
-    WsBroadcastWatchlistFeedEventTopicZero(WsBroadcastWatchlistFeedEventTopicZero),
+        WsBroadcastWatchlistFeedEventTopicZero(WsBroadcastWatchlistFeedEventTopicZero),
 
-    WsBroadcastWatchlistFeedEventTopicOne(WsBroadcastWatchlistFeedEventTopicOne),
+        WsBroadcastWatchlistFeedEventTopicOne(WsBroadcastWatchlistFeedEventTopicOne),
 
-    WsBroadcastWatchlistFeedEventTopicThree(WsBroadcastWatchlistFeedEventTopicThree),
+        WsBroadcastWatchlistFeedEventTopicThree(WsBroadcastWatchlistFeedEventTopicThree),
 
-    WsBroadcastWatchlistFeedEventTopicFive(WsBroadcastWatchlistFeedEventTopicFive),
+        WsBroadcastWatchlistFeedEventTopicFive(WsBroadcastWatchlistFeedEventTopicFive),
 
-    WsBroadcastWatchlistFeedEventTopicSeven(WsBroadcastWatchlistFeedEventTopicSeven),
+        WsBroadcastWatchlistFeedEventTopicSeven(WsBroadcastWatchlistFeedEventTopicSeven),
 
-    String(String),
+        String(String),
 }
 
 impl WsBroadcastWatchlistFeedEventTopic {
@@ -41,139 +41,100 @@ impl WsBroadcastWatchlistFeedEventTopic {
         matches!(self, Self::String(_))
     }
 
-    pub fn as_ws_broadcast_watchlist_feed_event_topic_zero(
-        &self,
-    ) -> Option<&WsBroadcastWatchlistFeedEventTopicZero> {
+
+    pub fn as_ws_broadcast_watchlist_feed_event_topic_zero(&self) -> Option<&WsBroadcastWatchlistFeedEventTopicZero> {
         match self {
-            Self::WsBroadcastWatchlistFeedEventTopicZero(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsBroadcastWatchlistFeedEventTopicZero(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_broadcast_watchlist_feed_event_topic_zero(
-        self,
-    ) -> Option<WsBroadcastWatchlistFeedEventTopicZero> {
+    pub fn into_ws_broadcast_watchlist_feed_event_topic_zero(self) -> Option<WsBroadcastWatchlistFeedEventTopicZero> {
         match self {
-            Self::WsBroadcastWatchlistFeedEventTopicZero(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsBroadcastWatchlistFeedEventTopicZero(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_broadcast_watchlist_feed_event_topic_one(
-        &self,
-    ) -> Option<&WsBroadcastWatchlistFeedEventTopicOne> {
+    pub fn as_ws_broadcast_watchlist_feed_event_topic_one(&self) -> Option<&WsBroadcastWatchlistFeedEventTopicOne> {
         match self {
-            Self::WsBroadcastWatchlistFeedEventTopicOne(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsBroadcastWatchlistFeedEventTopicOne(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_broadcast_watchlist_feed_event_topic_one(
-        self,
-    ) -> Option<WsBroadcastWatchlistFeedEventTopicOne> {
+    pub fn into_ws_broadcast_watchlist_feed_event_topic_one(self) -> Option<WsBroadcastWatchlistFeedEventTopicOne> {
         match self {
-            Self::WsBroadcastWatchlistFeedEventTopicOne(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsBroadcastWatchlistFeedEventTopicOne(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_broadcast_watchlist_feed_event_topic_three(
-        &self,
-    ) -> Option<&WsBroadcastWatchlistFeedEventTopicThree> {
+    pub fn as_ws_broadcast_watchlist_feed_event_topic_three(&self) -> Option<&WsBroadcastWatchlistFeedEventTopicThree> {
         match self {
-            Self::WsBroadcastWatchlistFeedEventTopicThree(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsBroadcastWatchlistFeedEventTopicThree(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_broadcast_watchlist_feed_event_topic_three(
-        self,
-    ) -> Option<WsBroadcastWatchlistFeedEventTopicThree> {
+    pub fn into_ws_broadcast_watchlist_feed_event_topic_three(self) -> Option<WsBroadcastWatchlistFeedEventTopicThree> {
         match self {
-            Self::WsBroadcastWatchlistFeedEventTopicThree(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsBroadcastWatchlistFeedEventTopicThree(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_broadcast_watchlist_feed_event_topic_five(
-        &self,
-    ) -> Option<&WsBroadcastWatchlistFeedEventTopicFive> {
+    pub fn as_ws_broadcast_watchlist_feed_event_topic_five(&self) -> Option<&WsBroadcastWatchlistFeedEventTopicFive> {
         match self {
-            Self::WsBroadcastWatchlistFeedEventTopicFive(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsBroadcastWatchlistFeedEventTopicFive(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_broadcast_watchlist_feed_event_topic_five(
-        self,
-    ) -> Option<WsBroadcastWatchlistFeedEventTopicFive> {
+    pub fn into_ws_broadcast_watchlist_feed_event_topic_five(self) -> Option<WsBroadcastWatchlistFeedEventTopicFive> {
         match self {
-            Self::WsBroadcastWatchlistFeedEventTopicFive(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsBroadcastWatchlistFeedEventTopicFive(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_broadcast_watchlist_feed_event_topic_seven(
-        &self,
-    ) -> Option<&WsBroadcastWatchlistFeedEventTopicSeven> {
+    pub fn as_ws_broadcast_watchlist_feed_event_topic_seven(&self) -> Option<&WsBroadcastWatchlistFeedEventTopicSeven> {
         match self {
-            Self::WsBroadcastWatchlistFeedEventTopicSeven(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsBroadcastWatchlistFeedEventTopicSeven(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_broadcast_watchlist_feed_event_topic_seven(
-        self,
-    ) -> Option<WsBroadcastWatchlistFeedEventTopicSeven> {
+    pub fn into_ws_broadcast_watchlist_feed_event_topic_seven(self) -> Option<WsBroadcastWatchlistFeedEventTopicSeven> {
         match self {
-            Self::WsBroadcastWatchlistFeedEventTopicSeven(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsBroadcastWatchlistFeedEventTopicSeven(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_string(&self) -> Option<&str> {
         match self {
-            Self::String(value) => Some(value),
-            _ => None,
-        }
+                    Self::String(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_string(self) -> Option<String> {
         match self {
-            Self::String(value) => Some(value),
-            _ => None,
-        }
+                    Self::String(value) => Some(value),
+                    _ => None,
+                }
     }
 }
 
 impl fmt::Display for WsBroadcastWatchlistFeedEventTopic {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::WsBroadcastWatchlistFeedEventTopicZero(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsBroadcastWatchlistFeedEventTopicOne(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsBroadcastWatchlistFeedEventTopicThree(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsBroadcastWatchlistFeedEventTopicFive(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsBroadcastWatchlistFeedEventTopicSeven(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
+            Self::WsBroadcastWatchlistFeedEventTopicZero(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsBroadcastWatchlistFeedEventTopicOne(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsBroadcastWatchlistFeedEventTopicThree(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsBroadcastWatchlistFeedEventTopicFive(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsBroadcastWatchlistFeedEventTopicSeven(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
             Self::String(value) => write!(f, "{}", value),
         }
     }

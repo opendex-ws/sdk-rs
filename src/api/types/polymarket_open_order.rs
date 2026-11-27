@@ -131,34 +131,16 @@ impl PolymarketOpenOrderBuilder {
         Ok(PolymarketOpenOrder {
             created_at: self.created_at,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
-            market: self
-                .market
-                .ok_or_else(|| BuildError::missing_field("market"))?,
-            order_type: self
-                .order_type
-                .ok_or_else(|| BuildError::missing_field("order_type"))?,
-            original_size: self
-                .original_size
-                .ok_or_else(|| BuildError::missing_field("original_size"))?,
-            outcome: self
-                .outcome
-                .ok_or_else(|| BuildError::missing_field("outcome"))?,
-            price: self
-                .price
-                .ok_or_else(|| BuildError::missing_field("price"))?,
+            market: self.market.ok_or_else(|| BuildError::missing_field("market"))?,
+            order_type: self.order_type.ok_or_else(|| BuildError::missing_field("order_type"))?,
+            original_size: self.original_size.ok_or_else(|| BuildError::missing_field("original_size"))?,
+            outcome: self.outcome.ok_or_else(|| BuildError::missing_field("outcome"))?,
+            price: self.price.ok_or_else(|| BuildError::missing_field("price"))?,
             side: self.side.ok_or_else(|| BuildError::missing_field("side"))?,
-            size_matched: self
-                .size_matched
-                .ok_or_else(|| BuildError::missing_field("size_matched"))?,
-            size_remaining: self
-                .size_remaining
-                .ok_or_else(|| BuildError::missing_field("size_remaining"))?,
-            status: self
-                .status
-                .ok_or_else(|| BuildError::missing_field("status"))?,
-            token_id: self
-                .token_id
-                .ok_or_else(|| BuildError::missing_field("token_id"))?,
+            size_matched: self.size_matched.ok_or_else(|| BuildError::missing_field("size_matched"))?,
+            size_remaining: self.size_remaining.ok_or_else(|| BuildError::missing_field("size_remaining"))?,
+            status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
+            token_id: self.token_id.ok_or_else(|| BuildError::missing_field("token_id"))?,
         })
     }
 }

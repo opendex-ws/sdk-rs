@@ -205,53 +205,25 @@ impl TokenMarketLiveSnapshotBuilder {
     /// - [`token_symbol`](TokenMarketLiveSnapshotBuilder::token_symbol)
     pub fn build(self) -> Result<TokenMarketLiveSnapshot, BuildError> {
         Ok(TokenMarketLiveSnapshot {
-            platform_info_fields: self
-                .platform_info_fields
-                .ok_or_else(|| BuildError::missing_field("platform_info_fields"))?,
-            token_status_flags_fields: self
-                .token_status_flags_fields
-                .ok_or_else(|| BuildError::missing_field("token_status_flags_fields"))?,
+            platform_info_fields: self.platform_info_fields.ok_or_else(|| BuildError::missing_field("platform_info_fields"))?,
+            token_status_flags_fields: self.token_status_flags_fields.ok_or_else(|| BuildError::missing_field("token_status_flags_fields"))?,
             capability: self.capability,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
             correction_version: self.correction_version,
-            created_at_age_seconds: self
-                .created_at_age_seconds
-                .ok_or_else(|| BuildError::missing_field("created_at_age_seconds"))?,
-            created_at_timestamp: self
-                .created_at_timestamp
-                .ok_or_else(|| BuildError::missing_field("created_at_timestamp"))?,
-            created_at_timestamp_str: self
-                .created_at_timestamp_str
-                .ok_or_else(|| BuildError::missing_field("created_at_timestamp_str"))?,
+            created_at_age_seconds: self.created_at_age_seconds.ok_or_else(|| BuildError::missing_field("created_at_age_seconds"))?,
+            created_at_timestamp: self.created_at_timestamp.ok_or_else(|| BuildError::missing_field("created_at_timestamp"))?,
+            created_at_timestamp_str: self.created_at_timestamp_str.ok_or_else(|| BuildError::missing_field("created_at_timestamp_str"))?,
             execution_protocol: self.execution_protocol,
             launch_origin: self.launch_origin,
-            pair_address: self
-                .pair_address
-                .ok_or_else(|| BuildError::missing_field("pair_address"))?,
+            pair_address: self.pair_address.ok_or_else(|| BuildError::missing_field("pair_address"))?,
             pool_assessment: self.pool_assessment,
-            quote: self
-                .quote
-                .ok_or_else(|| BuildError::missing_field("quote"))?,
-            quote_token_symbol: self
-                .quote_token_symbol
-                .ok_or_else(|| BuildError::missing_field("quote_token_symbol"))?,
-            stats: self
-                .stats
-                .ok_or_else(|| BuildError::missing_field("stats"))?,
-            token_address: self
-                .token_address
-                .ok_or_else(|| BuildError::missing_field("token_address"))?,
-            token_decimals: self
-                .token_decimals
-                .ok_or_else(|| BuildError::missing_field("token_decimals"))?,
-            token_name: self
-                .token_name
-                .ok_or_else(|| BuildError::missing_field("token_name"))?,
-            token_symbol: self
-                .token_symbol
-                .ok_or_else(|| BuildError::missing_field("token_symbol"))?,
+            quote: self.quote.ok_or_else(|| BuildError::missing_field("quote"))?,
+            quote_token_symbol: self.quote_token_symbol.ok_or_else(|| BuildError::missing_field("quote_token_symbol"))?,
+            stats: self.stats.ok_or_else(|| BuildError::missing_field("stats"))?,
+            token_address: self.token_address.ok_or_else(|| BuildError::missing_field("token_address"))?,
+            token_decimals: self.token_decimals.ok_or_else(|| BuildError::missing_field("token_decimals"))?,
+            token_name: self.token_name.ok_or_else(|| BuildError::missing_field("token_name"))?,
+            token_symbol: self.token_symbol.ok_or_else(|| BuildError::missing_field("token_symbol"))?,
         })
     }
 }

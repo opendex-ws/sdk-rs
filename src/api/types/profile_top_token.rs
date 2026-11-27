@@ -62,16 +62,10 @@ impl ProfileTopTokenBuilder {
     /// - [`token_address`](ProfileTopTokenBuilder::token_address)
     pub fn build(self) -> Result<ProfileTopToken, BuildError> {
         Ok(ProfileTopToken {
-            outcome: self
-                .outcome
-                .ok_or_else(|| BuildError::missing_field("outcome"))?,
+            outcome: self.outcome.ok_or_else(|| BuildError::missing_field("outcome"))?,
             pnl_percent: self.pnl_percent,
-            symbol: self
-                .symbol
-                .ok_or_else(|| BuildError::missing_field("symbol"))?,
-            token_address: self
-                .token_address
-                .ok_or_else(|| BuildError::missing_field("token_address"))?,
+            symbol: self.symbol.ok_or_else(|| BuildError::missing_field("symbol"))?,
+            token_address: self.token_address.ok_or_else(|| BuildError::missing_field("token_address"))?,
         })
     }
 }

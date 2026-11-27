@@ -48,15 +48,9 @@ impl WatchlistRankTokenIdentityBuilder {
     /// - [`symbol`](WatchlistRankTokenIdentityBuilder::symbol)
     pub fn build(self) -> Result<WatchlistRankTokenIdentity, BuildError> {
         Ok(WatchlistRankTokenIdentity {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            symbol: self
-                .symbol
-                .ok_or_else(|| BuildError::missing_field("symbol"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            symbol: self.symbol.ok_or_else(|| BuildError::missing_field("symbol"))?,
         })
     }
 }

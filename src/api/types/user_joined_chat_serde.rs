@@ -41,9 +41,7 @@ impl UserJoinedChatSerdeBuilder {
     pub fn build(self) -> Result<UserJoinedChatSerde, BuildError> {
         Ok(UserJoinedChatSerde {
             chat: self.chat.ok_or_else(|| BuildError::missing_field("chat"))?,
-            phone_number: self
-                .phone_number
-                .ok_or_else(|| BuildError::missing_field("phone_number"))?,
+            phone_number: self.phone_number.ok_or_else(|| BuildError::missing_field("phone_number"))?,
         })
     }
 }

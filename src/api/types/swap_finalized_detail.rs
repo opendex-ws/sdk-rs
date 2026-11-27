@@ -64,9 +64,7 @@ impl SwapFinalizedDetailBuilder {
         Ok(SwapFinalizedDetail {
             side: self.side,
             swap_id: self.swap_id,
-            trade_id: self
-                .trade_id
-                .ok_or_else(|| BuildError::missing_field("trade_id"))?,
+            trade_id: self.trade_id.ok_or_else(|| BuildError::missing_field("trade_id"))?,
             tx_hash: self.tx_hash,
         })
     }

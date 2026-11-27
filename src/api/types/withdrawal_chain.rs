@@ -53,14 +53,10 @@ impl WithdrawalChainBuilder {
     /// - [`vm_type`](WithdrawalChainBuilder::vm_type)
     pub fn build(self) -> Result<WithdrawalChain, BuildError> {
         Ok(WithdrawalChain {
-            currencies: self
-                .currencies
-                .ok_or_else(|| BuildError::missing_field("currencies"))?,
+            currencies: self.currencies.ok_or_else(|| BuildError::missing_field("currencies"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
-            vm_type: self
-                .vm_type
-                .ok_or_else(|| BuildError::missing_field("vm_type"))?,
+            vm_type: self.vm_type.ok_or_else(|| BuildError::missing_field("vm_type"))?,
         })
     }
 }

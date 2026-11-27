@@ -129,42 +129,18 @@ impl MarketOverviewActivityBuilder {
     /// - [`volume_usd_change_pct`](MarketOverviewActivityBuilder::volume_usd_change_pct)
     pub fn build(self) -> Result<MarketOverviewActivity, BuildError> {
         Ok(MarketOverviewActivity {
-            buy_transactions: self
-                .buy_transactions
-                .ok_or_else(|| BuildError::missing_field("buy_transactions"))?,
-            buy_volume_usd: self
-                .buy_volume_usd
-                .ok_or_else(|| BuildError::missing_field("buy_volume_usd"))?,
-            buy_volume_usd_change_pct: self
-                .buy_volume_usd_change_pct
-                .ok_or_else(|| BuildError::missing_field("buy_volume_usd_change_pct"))?,
-            sell_transactions: self
-                .sell_transactions
-                .ok_or_else(|| BuildError::missing_field("sell_transactions"))?,
-            sell_volume_usd: self
-                .sell_volume_usd
-                .ok_or_else(|| BuildError::missing_field("sell_volume_usd"))?,
-            sell_volume_usd_change_pct: self
-                .sell_volume_usd_change_pct
-                .ok_or_else(|| BuildError::missing_field("sell_volume_usd_change_pct"))?,
-            traders: self
-                .traders
-                .ok_or_else(|| BuildError::missing_field("traders"))?,
-            traders_change_pct: self
-                .traders_change_pct
-                .ok_or_else(|| BuildError::missing_field("traders_change_pct"))?,
-            transactions: self
-                .transactions
-                .ok_or_else(|| BuildError::missing_field("transactions"))?,
-            transactions_change_pct: self
-                .transactions_change_pct
-                .ok_or_else(|| BuildError::missing_field("transactions_change_pct"))?,
-            volume_usd: self
-                .volume_usd
-                .ok_or_else(|| BuildError::missing_field("volume_usd"))?,
-            volume_usd_change_pct: self
-                .volume_usd_change_pct
-                .ok_or_else(|| BuildError::missing_field("volume_usd_change_pct"))?,
+            buy_transactions: self.buy_transactions.ok_or_else(|| BuildError::missing_field("buy_transactions"))?,
+            buy_volume_usd: self.buy_volume_usd.ok_or_else(|| BuildError::missing_field("buy_volume_usd"))?,
+            buy_volume_usd_change_pct: self.buy_volume_usd_change_pct.ok_or_else(|| BuildError::missing_field("buy_volume_usd_change_pct"))?,
+            sell_transactions: self.sell_transactions.ok_or_else(|| BuildError::missing_field("sell_transactions"))?,
+            sell_volume_usd: self.sell_volume_usd.ok_or_else(|| BuildError::missing_field("sell_volume_usd"))?,
+            sell_volume_usd_change_pct: self.sell_volume_usd_change_pct.ok_or_else(|| BuildError::missing_field("sell_volume_usd_change_pct"))?,
+            traders: self.traders.ok_or_else(|| BuildError::missing_field("traders"))?,
+            traders_change_pct: self.traders_change_pct.ok_or_else(|| BuildError::missing_field("traders_change_pct"))?,
+            transactions: self.transactions.ok_or_else(|| BuildError::missing_field("transactions"))?,
+            transactions_change_pct: self.transactions_change_pct.ok_or_else(|| BuildError::missing_field("transactions_change_pct"))?,
+            volume_usd: self.volume_usd.ok_or_else(|| BuildError::missing_field("volume_usd"))?,
+            volume_usd_change_pct: self.volume_usd_change_pct.ok_or_else(|| BuildError::missing_field("volume_usd_change_pct"))?,
         })
     }
 }

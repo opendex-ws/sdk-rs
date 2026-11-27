@@ -58,14 +58,10 @@ impl WalletLabelSummaryBuilder {
     /// - [`wallet_count`](WalletLabelSummaryBuilder::wallet_count)
     pub fn build(self) -> Result<WalletLabelSummary, BuildError> {
         Ok(WalletLabelSummary {
-            label: self
-                .label
-                .ok_or_else(|| BuildError::missing_field("label"))?,
+            label: self.label.ok_or_else(|| BuildError::missing_field("label"))?,
             photo_id: self.photo_id,
             source: self.source,
-            wallet_count: self
-                .wallet_count
-                .ok_or_else(|| BuildError::missing_field("wallet_count"))?,
+            wallet_count: self.wallet_count.ok_or_else(|| BuildError::missing_field("wallet_count"))?,
         })
     }
 }

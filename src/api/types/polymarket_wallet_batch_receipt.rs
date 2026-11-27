@@ -80,9 +80,7 @@ impl PolymarketWalletBatchReceiptBuilder {
             error: self.error,
             next_retry_at: self.next_retry_at,
             op: self.op,
-            state: self
-                .state
-                .ok_or_else(|| BuildError::missing_field("state"))?,
+            state: self.state.ok_or_else(|| BuildError::missing_field("state"))?,
             transaction_id: self.transaction_id,
         })
     }

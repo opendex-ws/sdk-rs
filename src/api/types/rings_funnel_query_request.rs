@@ -7,6 +7,9 @@ pub struct RingsFunnelQueryRequest {
     pub from: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub to: Option<String>,
+    #[serde(rename = "hideBots")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hide_bots: Option<bool>,
 }
 
 impl RingsFunnelQueryRequest {
@@ -20,6 +23,7 @@ impl RingsFunnelQueryRequest {
 pub struct RingsFunnelQueryRequestBuilder {
     from: Option<String>,
     to: Option<String>,
+    hide_bots: Option<bool>,
 }
 
 impl RingsFunnelQueryRequestBuilder {
@@ -33,11 +37,18 @@ impl RingsFunnelQueryRequestBuilder {
         self
     }
 
+    pub fn hide_bots(mut self, value: bool) -> Self {
+        self.hide_bots = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`RingsFunnelQueryRequest`].
     pub fn build(self) -> Result<RingsFunnelQueryRequest, BuildError> {
         Ok(RingsFunnelQueryRequest {
             from: self.from,
             to: self.to,
+            hide_bots: self.hide_bots,
         })
     }
 }
+

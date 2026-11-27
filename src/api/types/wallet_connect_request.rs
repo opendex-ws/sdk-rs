@@ -77,9 +77,7 @@ impl WalletConnectRequestBuilder {
     /// - [`address`](WalletConnectRequestBuilder::address)
     pub fn build(self) -> Result<WalletConnectRequest, BuildError> {
         Ok(WalletConnectRequest {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
             challenge_id: self.challenge_id,
             extension_id: self.extension_id,
             message: self.message,
@@ -88,3 +86,4 @@ impl WalletConnectRequestBuilder {
         })
     }
 }
+

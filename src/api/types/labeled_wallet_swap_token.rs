@@ -56,13 +56,9 @@ impl LabeledWalletSwapTokenBuilder {
     /// - [`pair_address`](LabeledWalletSwapTokenBuilder::pair_address)
     pub fn build(self) -> Result<LabeledWalletSwapToken, BuildError> {
         Ok(LabeledWalletSwapToken {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
             name: self.name,
-            pair_address: self
-                .pair_address
-                .ok_or_else(|| BuildError::missing_field("pair_address"))?,
+            pair_address: self.pair_address.ok_or_else(|| BuildError::missing_field("pair_address"))?,
             symbol: self.symbol,
         })
     }

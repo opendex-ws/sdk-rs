@@ -220,59 +220,29 @@ impl WithdrawalOperationBuilder {
     /// - [`version`](WithdrawalOperationBuilder::version)
     pub fn build(self) -> Result<WithdrawalOperation, BuildError> {
         Ok(WithdrawalOperation {
-            destination_chain_id: self
-                .destination_chain_id
-                .ok_or_else(|| BuildError::missing_field("destination_chain_id"))?,
-            destination_currency: self
-                .destination_currency
-                .ok_or_else(|| BuildError::missing_field("destination_currency"))?,
-            destination_decimals: self
-                .destination_decimals
-                .ok_or_else(|| BuildError::missing_field("destination_decimals"))?,
-            destination_symbol: self
-                .destination_symbol
-                .ok_or_else(|| BuildError::missing_field("destination_symbol"))?,
+            destination_chain_id: self.destination_chain_id.ok_or_else(|| BuildError::missing_field("destination_chain_id"))?,
+            destination_currency: self.destination_currency.ok_or_else(|| BuildError::missing_field("destination_currency"))?,
+            destination_decimals: self.destination_decimals.ok_or_else(|| BuildError::missing_field("destination_decimals"))?,
+            destination_symbol: self.destination_symbol.ok_or_else(|| BuildError::missing_field("destination_symbol"))?,
             destination_transaction: self.destination_transaction,
             error: self.error,
-            expected_credit_atomic: self
-                .expected_credit_atomic
-                .ok_or_else(|| BuildError::missing_field("expected_credit_atomic"))?,
-            expires_at: self
-                .expires_at
-                .ok_or_else(|| BuildError::missing_field("expires_at"))?,
+            expected_credit_atomic: self.expected_credit_atomic.ok_or_else(|| BuildError::missing_field("expected_credit_atomic"))?,
+            expires_at: self.expires_at.ok_or_else(|| BuildError::missing_field("expires_at"))?,
             fee_atomic: self.fee_atomic,
             fee_usd: self.fee_usd,
             kind: self.kind.ok_or_else(|| BuildError::missing_field("kind"))?,
-            minimum_credit_atomic: self
-                .minimum_credit_atomic
-                .ok_or_else(|| BuildError::missing_field("minimum_credit_atomic"))?,
+            minimum_credit_atomic: self.minimum_credit_atomic.ok_or_else(|| BuildError::missing_field("minimum_credit_atomic"))?,
             next_retry_at: self.next_retry_at,
-            operation_id: self
-                .operation_id
-                .ok_or_else(|| BuildError::missing_field("operation_id"))?,
+            operation_id: self.operation_id.ok_or_else(|| BuildError::missing_field("operation_id"))?,
             owner_approval: self.owner_approval,
-            phase: self
-                .phase
-                .ok_or_else(|| BuildError::missing_field("phase"))?,
-            recipient: self
-                .recipient
-                .ok_or_else(|| BuildError::missing_field("recipient"))?,
-            source_amount_atomic: self
-                .source_amount_atomic
-                .ok_or_else(|| BuildError::missing_field("source_amount_atomic"))?,
+            phase: self.phase.ok_or_else(|| BuildError::missing_field("phase"))?,
+            recipient: self.recipient.ok_or_else(|| BuildError::missing_field("recipient"))?,
+            source_amount_atomic: self.source_amount_atomic.ok_or_else(|| BuildError::missing_field("source_amount_atomic"))?,
             source_transaction: self.source_transaction,
-            state: self
-                .state
-                .ok_or_else(|| BuildError::missing_field("state"))?,
-            updated_at: self
-                .updated_at
-                .ok_or_else(|| BuildError::missing_field("updated_at"))?,
-            venue: self
-                .venue
-                .ok_or_else(|| BuildError::missing_field("venue"))?,
-            version: self
-                .version
-                .ok_or_else(|| BuildError::missing_field("version"))?,
+            state: self.state.ok_or_else(|| BuildError::missing_field("state"))?,
+            updated_at: self.updated_at.ok_or_else(|| BuildError::missing_field("updated_at"))?,
+            venue: self.venue.ok_or_else(|| BuildError::missing_field("venue"))?,
+            version: self.version.ok_or_else(|| BuildError::missing_field("version"))?,
         })
     }
 }

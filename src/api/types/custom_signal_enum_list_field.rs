@@ -74,22 +74,12 @@ impl CustomSignalEnumListFieldBuilder {
     /// - [`r#type`](CustomSignalEnumListFieldBuilder::r#type)
     pub fn build(self) -> Result<CustomSignalEnumListField, BuildError> {
         Ok(CustomSignalEnumListField {
-            filterable: self
-                .filterable
-                .ok_or_else(|| BuildError::missing_field("filterable"))?,
-            item_type: self
-                .item_type
-                .ok_or_else(|| BuildError::missing_field("item_type"))?,
+            filterable: self.filterable.ok_or_else(|| BuildError::missing_field("filterable"))?,
+            item_type: self.item_type.ok_or_else(|| BuildError::missing_field("item_type"))?,
             key: self.key.ok_or_else(|| BuildError::missing_field("key"))?,
-            options: self
-                .options
-                .ok_or_else(|| BuildError::missing_field("options"))?,
-            required: self
-                .required
-                .ok_or_else(|| BuildError::missing_field("required"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            options: self.options.ok_or_else(|| BuildError::missing_field("options"))?,
+            required: self.required.ok_or_else(|| BuildError::missing_field("required"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

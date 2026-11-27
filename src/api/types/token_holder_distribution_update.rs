@@ -69,21 +69,11 @@ impl TokenHolderDistributionUpdateBuilder {
     /// - [`holders`](TokenHolderDistributionUpdateBuilder::holders)
     pub fn build(self) -> Result<TokenHolderDistributionUpdate, BuildError> {
         Ok(TokenHolderDistributionUpdate {
-            bucket: self
-                .bucket
-                .ok_or_else(|| BuildError::missing_field("bucket"))?,
-            bucket_balance_token: self
-                .bucket_balance_token
-                .ok_or_else(|| BuildError::missing_field("bucket_balance_token"))?,
-            bucket_balance_token_str: self
-                .bucket_balance_token_str
-                .ok_or_else(|| BuildError::missing_field("bucket_balance_token_str"))?,
-            distribution: self
-                .distribution
-                .ok_or_else(|| BuildError::missing_field("distribution"))?,
-            holders: self
-                .holders
-                .ok_or_else(|| BuildError::missing_field("holders"))?,
+            bucket: self.bucket.ok_or_else(|| BuildError::missing_field("bucket"))?,
+            bucket_balance_token: self.bucket_balance_token.ok_or_else(|| BuildError::missing_field("bucket_balance_token"))?,
+            bucket_balance_token_str: self.bucket_balance_token_str.ok_or_else(|| BuildError::missing_field("bucket_balance_token_str"))?,
+            distribution: self.distribution.ok_or_else(|| BuildError::missing_field("distribution"))?,
+            holders: self.holders.ok_or_else(|| BuildError::missing_field("holders"))?,
         })
     }
 }

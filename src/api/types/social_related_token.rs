@@ -51,9 +51,7 @@ impl SocialRelatedTokenBuilder {
         Ok(SocialRelatedToken {
             name: self.name,
             symbol: self.symbol,
-            token_address: self
-                .token_address
-                .ok_or_else(|| BuildError::missing_field("token_address"))?,
+            token_address: self.token_address.ok_or_else(|| BuildError::missing_field("token_address"))?,
         })
     }
 }

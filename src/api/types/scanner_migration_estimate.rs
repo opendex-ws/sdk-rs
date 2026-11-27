@@ -58,9 +58,7 @@ impl ScannerMigrationEstimateBuilder {
     /// - [`id`](ScannerMigrationEstimateBuilder::id)
     pub fn build(self) -> Result<ScannerMigrationEstimate, BuildError> {
         Ok(ScannerMigrationEstimate {
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
             estimated_migration_market_cap_usd: self.estimated_migration_market_cap_usd,
             estimated_migration_market_cap_usd_str: self.estimated_migration_market_cap_usd_str,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,

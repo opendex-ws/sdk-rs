@@ -60,11 +60,10 @@ impl TradersSearchQueryRequestBuilder {
     pub fn build(self) -> Result<TradersSearchQueryRequest, BuildError> {
         Ok(TradersSearchQueryRequest {
             chain: self.chain,
-            time_range: self
-                .time_range
-                .ok_or_else(|| BuildError::missing_field("time_range"))?,
+            time_range: self.time_range.ok_or_else(|| BuildError::missing_field("time_range"))?,
             q: self.q.ok_or_else(|| BuildError::missing_field("q"))?,
             cursor: self.cursor,
         })
     }
 }
+

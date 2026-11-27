@@ -31,9 +31,7 @@ impl RemoveTargetRequestBuilder {
     /// - [`target_id`](RemoveTargetRequestBuilder::target_id)
     pub fn build(self) -> Result<RemoveTargetRequest, BuildError> {
         Ok(RemoveTargetRequest {
-            target_id: self
-                .target_id
-                .ok_or_else(|| BuildError::missing_field("target_id"))?,
+            target_id: self.target_id.ok_or_else(|| BuildError::missing_field("target_id"))?,
         })
     }
 }

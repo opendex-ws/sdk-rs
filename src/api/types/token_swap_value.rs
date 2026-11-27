@@ -177,51 +177,21 @@ impl TokenSwapValueBuilder {
     /// - [`token`](TokenSwapValueBuilder::token)
     pub fn build(self) -> Result<TokenSwapValue, BuildError> {
         Ok(TokenSwapValue {
-            amount_native: self
-                .amount_native
-                .ok_or_else(|| BuildError::missing_field("amount_native"))?,
-            amount_native_str: self
-                .amount_native_str
-                .ok_or_else(|| BuildError::missing_field("amount_native_str"))?,
-            amount_token: self
-                .amount_token
-                .ok_or_else(|| BuildError::missing_field("amount_token"))?,
-            amount_token_str: self
-                .amount_token_str
-                .ok_or_else(|| BuildError::missing_field("amount_token_str"))?,
-            amount_usd: self
-                .amount_usd
-                .ok_or_else(|| BuildError::missing_field("amount_usd"))?,
-            amount_usd_str: self
-                .amount_usd_str
-                .ok_or_else(|| BuildError::missing_field("amount_usd_str"))?,
-            market_cap_native: self
-                .market_cap_native
-                .ok_or_else(|| BuildError::missing_field("market_cap_native"))?,
-            market_cap_native_str: self
-                .market_cap_native_str
-                .ok_or_else(|| BuildError::missing_field("market_cap_native_str"))?,
-            market_cap_usd: self
-                .market_cap_usd
-                .ok_or_else(|| BuildError::missing_field("market_cap_usd"))?,
-            market_cap_usd_str: self
-                .market_cap_usd_str
-                .ok_or_else(|| BuildError::missing_field("market_cap_usd_str"))?,
-            price_native: self
-                .price_native
-                .ok_or_else(|| BuildError::missing_field("price_native"))?,
-            price_native_str: self
-                .price_native_str
-                .ok_or_else(|| BuildError::missing_field("price_native_str"))?,
-            price_usd: self
-                .price_usd
-                .ok_or_else(|| BuildError::missing_field("price_usd"))?,
-            price_usd_str: self
-                .price_usd_str
-                .ok_or_else(|| BuildError::missing_field("price_usd_str"))?,
-            token: self
-                .token
-                .ok_or_else(|| BuildError::missing_field("token"))?,
+            amount_native: self.amount_native.ok_or_else(|| BuildError::missing_field("amount_native"))?,
+            amount_native_str: self.amount_native_str.ok_or_else(|| BuildError::missing_field("amount_native_str"))?,
+            amount_token: self.amount_token.ok_or_else(|| BuildError::missing_field("amount_token"))?,
+            amount_token_str: self.amount_token_str.ok_or_else(|| BuildError::missing_field("amount_token_str"))?,
+            amount_usd: self.amount_usd.ok_or_else(|| BuildError::missing_field("amount_usd"))?,
+            amount_usd_str: self.amount_usd_str.ok_or_else(|| BuildError::missing_field("amount_usd_str"))?,
+            market_cap_native: self.market_cap_native.ok_or_else(|| BuildError::missing_field("market_cap_native"))?,
+            market_cap_native_str: self.market_cap_native_str.ok_or_else(|| BuildError::missing_field("market_cap_native_str"))?,
+            market_cap_usd: self.market_cap_usd.ok_or_else(|| BuildError::missing_field("market_cap_usd"))?,
+            market_cap_usd_str: self.market_cap_usd_str.ok_or_else(|| BuildError::missing_field("market_cap_usd_str"))?,
+            price_native: self.price_native.ok_or_else(|| BuildError::missing_field("price_native"))?,
+            price_native_str: self.price_native_str.ok_or_else(|| BuildError::missing_field("price_native_str"))?,
+            price_usd: self.price_usd.ok_or_else(|| BuildError::missing_field("price_usd"))?,
+            price_usd_str: self.price_usd_str.ok_or_else(|| BuildError::missing_field("price_usd_str"))?,
+            token: self.token.ok_or_else(|| BuildError::missing_field("token"))?,
         })
     }
 }

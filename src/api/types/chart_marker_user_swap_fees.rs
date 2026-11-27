@@ -39,9 +39,7 @@ impl ChartMarkerUserSwapFeesBuilder {
     /// - [`usd`](ChartMarkerUserSwapFeesBuilder::usd)
     pub fn build(self) -> Result<ChartMarkerUserSwapFees, BuildError> {
         Ok(ChartMarkerUserSwapFees {
-            native: self
-                .native
-                .ok_or_else(|| BuildError::missing_field("native"))?,
+            native: self.native.ok_or_else(|| BuildError::missing_field("native"))?,
             usd: self.usd.ok_or_else(|| BuildError::missing_field("usd"))?,
         })
     }

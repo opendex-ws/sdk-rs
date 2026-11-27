@@ -40,12 +40,8 @@ impl ScannerItemSparklineItemBuilder {
     /// - [`value_str`](ScannerItemSparklineItemBuilder::value_str)
     pub fn build(self) -> Result<ScannerItemSparklineItem, BuildError> {
         Ok(ScannerItemSparklineItem {
-            value: self
-                .value
-                .ok_or_else(|| BuildError::missing_field("value"))?,
-            value_str: self
-                .value_str
-                .ok_or_else(|| BuildError::missing_field("value_str"))?,
+            value: self.value.ok_or_else(|| BuildError::missing_field("value"))?,
+            value_str: self.value_str.ok_or_else(|| BuildError::missing_field("value_str"))?,
         })
     }
 }

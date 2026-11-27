@@ -57,13 +57,9 @@ impl TokenChartMarkersResponseBuilder {
     pub fn build(self) -> Result<TokenChartMarkersResponse, BuildError> {
         Ok(TokenChartMarkersResponse {
             from: self.from.ok_or_else(|| BuildError::missing_field("from"))?,
-            markers: self
-                .markers
-                .ok_or_else(|| BuildError::missing_field("markers"))?,
+            markers: self.markers.ok_or_else(|| BuildError::missing_field("markers"))?,
             to: self.to.ok_or_else(|| BuildError::missing_field("to"))?,
-            truncated: self
-                .truncated
-                .ok_or_else(|| BuildError::missing_field("truncated"))?,
+            truncated: self.truncated.ok_or_else(|| BuildError::missing_field("truncated"))?,
         })
     }
 }

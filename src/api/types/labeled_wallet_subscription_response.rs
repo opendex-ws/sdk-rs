@@ -47,15 +47,9 @@ impl LabeledWalletSubscriptionResponseBuilder {
     /// - [`wallet_address`](LabeledWalletSubscriptionResponseBuilder::wallet_address)
     pub fn build(self) -> Result<LabeledWalletSubscriptionResponse, BuildError> {
         Ok(LabeledWalletSubscriptionResponse {
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            subscribed: self
-                .subscribed
-                .ok_or_else(|| BuildError::missing_field("subscribed"))?,
-            wallet_address: self
-                .wallet_address
-                .ok_or_else(|| BuildError::missing_field("wallet_address"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            subscribed: self.subscribed.ok_or_else(|| BuildError::missing_field("subscribed"))?,
+            wallet_address: self.wallet_address.ok_or_else(|| BuildError::missing_field("wallet_address"))?,
         })
     }
 }

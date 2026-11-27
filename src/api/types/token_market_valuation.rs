@@ -105,30 +105,14 @@ impl TokenMarketValuationBuilder {
     /// - [`price_usd_str`](TokenMarketValuationBuilder::price_usd_str)
     pub fn build(self) -> Result<TokenMarketValuation, BuildError> {
         Ok(TokenMarketValuation {
-            market_cap_native: self
-                .market_cap_native
-                .ok_or_else(|| BuildError::missing_field("market_cap_native"))?,
-            market_cap_native_str: self
-                .market_cap_native_str
-                .ok_or_else(|| BuildError::missing_field("market_cap_native_str"))?,
-            market_cap_usd: self
-                .market_cap_usd
-                .ok_or_else(|| BuildError::missing_field("market_cap_usd"))?,
-            market_cap_usd_str: self
-                .market_cap_usd_str
-                .ok_or_else(|| BuildError::missing_field("market_cap_usd_str"))?,
-            price_native: self
-                .price_native
-                .ok_or_else(|| BuildError::missing_field("price_native"))?,
-            price_native_str: self
-                .price_native_str
-                .ok_or_else(|| BuildError::missing_field("price_native_str"))?,
-            price_usd: self
-                .price_usd
-                .ok_or_else(|| BuildError::missing_field("price_usd"))?,
-            price_usd_str: self
-                .price_usd_str
-                .ok_or_else(|| BuildError::missing_field("price_usd_str"))?,
+            market_cap_native: self.market_cap_native.ok_or_else(|| BuildError::missing_field("market_cap_native"))?,
+            market_cap_native_str: self.market_cap_native_str.ok_or_else(|| BuildError::missing_field("market_cap_native_str"))?,
+            market_cap_usd: self.market_cap_usd.ok_or_else(|| BuildError::missing_field("market_cap_usd"))?,
+            market_cap_usd_str: self.market_cap_usd_str.ok_or_else(|| BuildError::missing_field("market_cap_usd_str"))?,
+            price_native: self.price_native.ok_or_else(|| BuildError::missing_field("price_native"))?,
+            price_native_str: self.price_native_str.ok_or_else(|| BuildError::missing_field("price_native_str"))?,
+            price_usd: self.price_usd.ok_or_else(|| BuildError::missing_field("price_usd"))?,
+            price_usd_str: self.price_usd_str.ok_or_else(|| BuildError::missing_field("price_usd_str"))?,
         })
     }
 }

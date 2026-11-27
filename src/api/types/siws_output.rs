@@ -59,16 +59,10 @@ impl SiwsOutputBuilder {
     /// - [`signed_message`](SiwsOutputBuilder::signed_message)
     pub fn build(self) -> Result<SiwsOutput, BuildError> {
         Ok(SiwsOutput {
-            account: self
-                .account
-                .ok_or_else(|| BuildError::missing_field("account"))?,
-            signature: self
-                .signature
-                .ok_or_else(|| BuildError::missing_field("signature"))?,
+            account: self.account.ok_or_else(|| BuildError::missing_field("account"))?,
+            signature: self.signature.ok_or_else(|| BuildError::missing_field("signature"))?,
             signature_type: self.signature_type,
-            signed_message: self
-                .signed_message
-                .ok_or_else(|| BuildError::missing_field("signed_message"))?,
+            signed_message: self.signed_message.ok_or_else(|| BuildError::missing_field("signed_message"))?,
         })
     }
 }

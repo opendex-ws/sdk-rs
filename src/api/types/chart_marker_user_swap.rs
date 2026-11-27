@@ -110,27 +110,15 @@ impl ChartMarkerUserSwapBuilder {
     /// - [`wallet_address`](ChartMarkerUserSwapBuilder::wallet_address)
     pub fn build(self) -> Result<ChartMarkerUserSwap, BuildError> {
         Ok(ChartMarkerUserSwap {
-            age_seconds: self
-                .age_seconds
-                .ok_or_else(|| BuildError::missing_field("age_seconds"))?,
+            age_seconds: self.age_seconds.ok_or_else(|| BuildError::missing_field("age_seconds"))?,
             fees: self.fees.ok_or_else(|| BuildError::missing_field("fees"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
-            pair_address: self
-                .pair_address
-                .ok_or_else(|| BuildError::missing_field("pair_address"))?,
+            pair_address: self.pair_address.ok_or_else(|| BuildError::missing_field("pair_address"))?,
             side: self.side.ok_or_else(|| BuildError::missing_field("side"))?,
-            timestamp: self
-                .timestamp
-                .ok_or_else(|| BuildError::missing_field("timestamp"))?,
-            timestamp_str: self
-                .timestamp_str
-                .ok_or_else(|| BuildError::missing_field("timestamp_str"))?,
-            value: self
-                .value
-                .ok_or_else(|| BuildError::missing_field("value"))?,
-            wallet_address: self
-                .wallet_address
-                .ok_or_else(|| BuildError::missing_field("wallet_address"))?,
+            timestamp: self.timestamp.ok_or_else(|| BuildError::missing_field("timestamp"))?,
+            timestamp_str: self.timestamp_str.ok_or_else(|| BuildError::missing_field("timestamp_str"))?,
+            value: self.value.ok_or_else(|| BuildError::missing_field("value"))?,
+            wallet_address: self.wallet_address.ok_or_else(|| BuildError::missing_field("wallet_address"))?,
         })
     }
 }

@@ -41,9 +41,7 @@ impl WsUnauthCommandBuilder {
     pub fn build(self) -> Result<WsUnauthCommand, BuildError> {
         Ok(WsUnauthCommand {
             request_id: self.request_id,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

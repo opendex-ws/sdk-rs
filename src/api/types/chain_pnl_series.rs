@@ -36,12 +36,8 @@ impl ChainPnlSeriesBuilder {
     /// - [`series`](ChainPnlSeriesBuilder::series)
     pub fn build(self) -> Result<ChainPnlSeries, BuildError> {
         Ok(ChainPnlSeries {
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            series: self
-                .series
-                .ok_or_else(|| BuildError::missing_field("series"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            series: self.series.ok_or_else(|| BuildError::missing_field("series"))?,
         })
     }
 }

@@ -39,12 +39,8 @@ impl ScannerListResponseBuilder {
     /// - [`cursor_pagination_fields`](ScannerListResponseBuilder::cursor_pagination_fields)
     pub fn build(self) -> Result<ScannerListResponse, BuildError> {
         Ok(ScannerListResponse {
-            scanner_tokens_snapshot_fields: self
-                .scanner_tokens_snapshot_fields
-                .ok_or_else(|| BuildError::missing_field("scanner_tokens_snapshot_fields"))?,
-            cursor_pagination_fields: self
-                .cursor_pagination_fields
-                .ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
+            scanner_tokens_snapshot_fields: self.scanner_tokens_snapshot_fields.ok_or_else(|| BuildError::missing_field("scanner_tokens_snapshot_fields"))?,
+            cursor_pagination_fields: self.cursor_pagination_fields.ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
         })
     }
 }

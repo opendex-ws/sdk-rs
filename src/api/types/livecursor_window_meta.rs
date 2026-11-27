@@ -51,13 +51,9 @@ impl LivecursorWindowMetaBuilder {
     /// - [`window_id`](LivecursorWindowMetaBuilder::window_id)
     pub fn build(self) -> Result<LivecursorWindowMeta, BuildError> {
         Ok(LivecursorWindowMeta {
-            end_cursor: self
-                .end_cursor
-                .ok_or_else(|| BuildError::missing_field("end_cursor"))?,
+            end_cursor: self.end_cursor.ok_or_else(|| BuildError::missing_field("end_cursor"))?,
             start_cursor: self.start_cursor,
-            window_id: self
-                .window_id
-                .ok_or_else(|| BuildError::missing_field("window_id"))?,
+            window_id: self.window_id.ok_or_else(|| BuildError::missing_field("window_id"))?,
         })
     }
 }

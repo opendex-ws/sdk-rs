@@ -79,12 +79,8 @@ impl IntegrationSourceIdentityBuilder {
     pub fn build(self) -> Result<IntegrationSourceIdentity, BuildError> {
         Ok(IntegrationSourceIdentity {
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
-            integration_id: self
-                .integration_id
-                .ok_or_else(|| BuildError::missing_field("integration_id"))?,
-            integration_name: self
-                .integration_name
-                .ok_or_else(|| BuildError::missing_field("integration_name"))?,
+            integration_id: self.integration_id.ok_or_else(|| BuildError::missing_field("integration_id"))?,
+            integration_name: self.integration_name.ok_or_else(|| BuildError::missing_field("integration_name"))?,
             integration_photo_id: self.integration_photo_id,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
             photo_id: self.photo_id,

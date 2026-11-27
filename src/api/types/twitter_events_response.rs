@@ -39,12 +39,8 @@ impl TwitterEventsResponseBuilder {
     /// - [`events`](TwitterEventsResponseBuilder::events)
     pub fn build(self) -> Result<TwitterEventsResponse, BuildError> {
         Ok(TwitterEventsResponse {
-            twitter_events_pagination_fields: self
-                .twitter_events_pagination_fields
-                .ok_or_else(|| BuildError::missing_field("twitter_events_pagination_fields"))?,
-            events: self
-                .events
-                .ok_or_else(|| BuildError::missing_field("events"))?,
+            twitter_events_pagination_fields: self.twitter_events_pagination_fields.ok_or_else(|| BuildError::missing_field("twitter_events_pagination_fields"))?,
+            events: self.events.ok_or_else(|| BuildError::missing_field("events"))?,
         })
     }
 }

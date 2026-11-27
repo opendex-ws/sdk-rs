@@ -86,27 +86,13 @@ impl V2WithdrawResponseBuilder {
     /// - [`token`](V2WithdrawResponseBuilder::token)
     pub fn build(self) -> Result<V2WithdrawResponse, BuildError> {
         Ok(V2WithdrawResponse {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
-            amount: self
-                .amount
-                .ok_or_else(|| BuildError::missing_field("amount"))?,
-            coupon_hash: self
-                .coupon_hash
-                .ok_or_else(|| BuildError::missing_field("coupon_hash"))?,
-            deadline: self
-                .deadline
-                .ok_or_else(|| BuildError::missing_field("deadline"))?,
-            recovery_id: self
-                .recovery_id
-                .ok_or_else(|| BuildError::missing_field("recovery_id"))?,
-            signature: self
-                .signature
-                .ok_or_else(|| BuildError::missing_field("signature"))?,
-            token: self
-                .token
-                .ok_or_else(|| BuildError::missing_field("token"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
+            amount: self.amount.ok_or_else(|| BuildError::missing_field("amount"))?,
+            coupon_hash: self.coupon_hash.ok_or_else(|| BuildError::missing_field("coupon_hash"))?,
+            deadline: self.deadline.ok_or_else(|| BuildError::missing_field("deadline"))?,
+            recovery_id: self.recovery_id.ok_or_else(|| BuildError::missing_field("recovery_id"))?,
+            signature: self.signature.ok_or_else(|| BuildError::missing_field("signature"))?,
+            token: self.token.ok_or_else(|| BuildError::missing_field("token"))?,
         })
     }
 }

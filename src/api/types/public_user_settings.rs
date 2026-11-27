@@ -30,9 +30,7 @@ impl PublicUserSettingsBuilder {
     /// - [`anonymous`](PublicUserSettingsBuilder::anonymous)
     pub fn build(self) -> Result<PublicUserSettings, BuildError> {
         Ok(PublicUserSettings {
-            anonymous: self
-                .anonymous
-                .ok_or_else(|| BuildError::missing_field("anonymous"))?,
+            anonymous: self.anonymous.ok_or_else(|| BuildError::missing_field("anonymous"))?,
         })
     }
 }

@@ -96,17 +96,11 @@ impl TwitterAuthorBuilder {
         Ok(TwitterAuthor {
             avatar: self.avatar,
             followers: self.followers,
-            handle: self
-                .handle
-                .ok_or_else(|| BuildError::missing_field("handle"))?,
+            handle: self.handle.ok_or_else(|| BuildError::missing_field("handle"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             name: self.name,
-            subscribed: self
-                .subscribed
-                .ok_or_else(|| BuildError::missing_field("subscribed"))?,
-            subscription_count: self
-                .subscription_count
-                .ok_or_else(|| BuildError::missing_field("subscription_count"))?,
+            subscribed: self.subscribed.ok_or_else(|| BuildError::missing_field("subscribed"))?,
+            subscription_count: self.subscription_count.ok_or_else(|| BuildError::missing_field("subscription_count"))?,
             tags: self.tags.ok_or_else(|| BuildError::missing_field("tags"))?,
         })
     }

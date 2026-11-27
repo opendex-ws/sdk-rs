@@ -69,21 +69,11 @@ impl CommissionItemBuilder {
     /// - [`timestamp`](CommissionItemBuilder::timestamp)
     pub fn build(self) -> Result<CommissionItem, BuildError> {
         Ok(CommissionItem {
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            fee_type: self
-                .fee_type
-                .ok_or_else(|| BuildError::missing_field("fee_type"))?,
-            from_user: self
-                .from_user
-                .ok_or_else(|| BuildError::missing_field("from_user"))?,
-            revenue_usd: self
-                .revenue_usd
-                .ok_or_else(|| BuildError::missing_field("revenue_usd"))?,
-            timestamp: self
-                .timestamp
-                .ok_or_else(|| BuildError::missing_field("timestamp"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            fee_type: self.fee_type.ok_or_else(|| BuildError::missing_field("fee_type"))?,
+            from_user: self.from_user.ok_or_else(|| BuildError::missing_field("from_user"))?,
+            revenue_usd: self.revenue_usd.ok_or_else(|| BuildError::missing_field("revenue_usd"))?,
+            timestamp: self.timestamp.ok_or_else(|| BuildError::missing_field("timestamp"))?,
         })
     }
 }

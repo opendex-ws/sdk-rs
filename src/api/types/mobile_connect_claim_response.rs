@@ -30,9 +30,7 @@ impl MobileConnectClaimResponseBuilder {
     /// - [`token`](MobileConnectClaimResponseBuilder::token)
     pub fn build(self) -> Result<MobileConnectClaimResponse, BuildError> {
         Ok(MobileConnectClaimResponse {
-            token: self
-                .token
-                .ok_or_else(|| BuildError::missing_field("token"))?,
+            token: self.token.ok_or_else(|| BuildError::missing_field("token"))?,
         })
     }
 }

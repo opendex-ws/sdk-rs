@@ -45,9 +45,7 @@ impl OrgSignatureBuilder {
     /// - [`ts`](OrgSignatureBuilder::ts)
     pub fn build(self) -> Result<OrgSignature, BuildError> {
         Ok(OrgSignature {
-            key_id: self
-                .key_id
-                .ok_or_else(|| BuildError::missing_field("key_id"))?,
+            key_id: self.key_id.ok_or_else(|| BuildError::missing_field("key_id"))?,
             sig: self.sig.ok_or_else(|| BuildError::missing_field("sig"))?,
             ts: self.ts.ok_or_else(|| BuildError::missing_field("ts"))?,
         })

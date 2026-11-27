@@ -41,12 +41,8 @@ impl TokenMigrationSummaryBuilder {
     /// - [`migration_pct`](TokenMigrationSummaryBuilder::migration_pct)
     pub fn build(self) -> Result<TokenMigrationSummary, BuildError> {
         Ok(TokenMigrationSummary {
-            migrated: self
-                .migrated
-                .ok_or_else(|| BuildError::missing_field("migrated"))?,
-            migration_pct: self
-                .migration_pct
-                .ok_or_else(|| BuildError::missing_field("migration_pct"))?,
+            migrated: self.migrated.ok_or_else(|| BuildError::missing_field("migrated"))?,
+            migration_pct: self.migration_pct.ok_or_else(|| BuildError::missing_field("migration_pct"))?,
         })
     }
 }

@@ -31,7 +31,7 @@ pub struct TokenMarketHolderInfo {
     /// Share of supply held by the ten largest wallets. Unavailable data reports 0.
     #[serde(rename = "top10Pct")]
     #[serde(with = "crate::core::number_serializers")]
-    pub top10pct: f64,
+    pub top_10_pct: f64,
     /// Number of trader wallets, meaning bots, holding the token.
     pub traders: i64,
     /// Share of supply held by trader wallets. Unavailable data reports 0.
@@ -57,7 +57,7 @@ pub struct TokenMarketHolderInfoBuilder {
     insiders_pct: Option<f64>,
     snipers: Option<i64>,
     snipers_pct: Option<f64>,
-    top10pct: Option<f64>,
+    top_10_pct: Option<f64>,
     traders: Option<i64>,
     traders_pct: Option<f64>,
 }
@@ -103,8 +103,8 @@ impl TokenMarketHolderInfoBuilder {
         self
     }
 
-    pub fn top10pct(mut self, value: f64) -> Self {
-        self.top10pct = Some(value);
+    pub fn top_10_pct(mut self, value: f64) -> Self {
+        self.top_10_pct = Some(value);
         self
     }
 
@@ -128,44 +128,22 @@ impl TokenMarketHolderInfoBuilder {
     /// - [`insiders_pct`](TokenMarketHolderInfoBuilder::insiders_pct)
     /// - [`snipers`](TokenMarketHolderInfoBuilder::snipers)
     /// - [`snipers_pct`](TokenMarketHolderInfoBuilder::snipers_pct)
-    /// - [`top10pct`](TokenMarketHolderInfoBuilder::top10pct)
+    /// - [`top_10_pct`](TokenMarketHolderInfoBuilder::top_10_pct)
     /// - [`traders`](TokenMarketHolderInfoBuilder::traders)
     /// - [`traders_pct`](TokenMarketHolderInfoBuilder::traders_pct)
     pub fn build(self) -> Result<TokenMarketHolderInfo, BuildError> {
         Ok(TokenMarketHolderInfo {
-            bundlers: self
-                .bundlers
-                .ok_or_else(|| BuildError::missing_field("bundlers"))?,
-            bundlers_pct: self
-                .bundlers_pct
-                .ok_or_else(|| BuildError::missing_field("bundlers_pct"))?,
-            dev_pct: self
-                .dev_pct
-                .ok_or_else(|| BuildError::missing_field("dev_pct"))?,
-            holder_count: self
-                .holder_count
-                .ok_or_else(|| BuildError::missing_field("holder_count"))?,
-            insiders: self
-                .insiders
-                .ok_or_else(|| BuildError::missing_field("insiders"))?,
-            insiders_pct: self
-                .insiders_pct
-                .ok_or_else(|| BuildError::missing_field("insiders_pct"))?,
-            snipers: self
-                .snipers
-                .ok_or_else(|| BuildError::missing_field("snipers"))?,
-            snipers_pct: self
-                .snipers_pct
-                .ok_or_else(|| BuildError::missing_field("snipers_pct"))?,
-            top10pct: self
-                .top10pct
-                .ok_or_else(|| BuildError::missing_field("top10pct"))?,
-            traders: self
-                .traders
-                .ok_or_else(|| BuildError::missing_field("traders"))?,
-            traders_pct: self
-                .traders_pct
-                .ok_or_else(|| BuildError::missing_field("traders_pct"))?,
+            bundlers: self.bundlers.ok_or_else(|| BuildError::missing_field("bundlers"))?,
+            bundlers_pct: self.bundlers_pct.ok_or_else(|| BuildError::missing_field("bundlers_pct"))?,
+            dev_pct: self.dev_pct.ok_or_else(|| BuildError::missing_field("dev_pct"))?,
+            holder_count: self.holder_count.ok_or_else(|| BuildError::missing_field("holder_count"))?,
+            insiders: self.insiders.ok_or_else(|| BuildError::missing_field("insiders"))?,
+            insiders_pct: self.insiders_pct.ok_or_else(|| BuildError::missing_field("insiders_pct"))?,
+            snipers: self.snipers.ok_or_else(|| BuildError::missing_field("snipers"))?,
+            snipers_pct: self.snipers_pct.ok_or_else(|| BuildError::missing_field("snipers_pct"))?,
+            top_10_pct: self.top_10_pct.ok_or_else(|| BuildError::missing_field("top_10_pct"))?,
+            traders: self.traders.ok_or_else(|| BuildError::missing_field("traders"))?,
+            traders_pct: self.traders_pct.ok_or_else(|| BuildError::missing_field("traders_pct"))?,
         })
     }
 }

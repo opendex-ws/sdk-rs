@@ -107,25 +107,15 @@ impl FundingSourceBreakdownBuilder {
     /// - [`transfer_count`](FundingSourceBreakdownBuilder::transfer_count)
     pub fn build(self) -> Result<FundingSourceBreakdown, BuildError> {
         Ok(FundingSourceBreakdown {
-            amount: self
-                .amount
-                .ok_or_else(|| BuildError::missing_field("amount"))?,
-            asset: self
-                .asset
-                .ok_or_else(|| BuildError::missing_field("asset"))?,
+            amount: self.amount.ok_or_else(|| BuildError::missing_field("amount"))?,
+            asset: self.asset.ok_or_else(|| BuildError::missing_field("asset"))?,
             entity_type: self.entity_type,
-            is_other: self
-                .is_other
-                .ok_or_else(|| BuildError::missing_field("is_other"))?,
+            is_other: self.is_other.ok_or_else(|| BuildError::missing_field("is_other"))?,
             label: self.label,
             provider: self.provider,
             source_address: self.source_address,
-            source_count: self
-                .source_count
-                .ok_or_else(|| BuildError::missing_field("source_count"))?,
-            transfer_count: self
-                .transfer_count
-                .ok_or_else(|| BuildError::missing_field("transfer_count"))?,
+            source_count: self.source_count.ok_or_else(|| BuildError::missing_field("source_count"))?,
+            transfer_count: self.transfer_count.ok_or_else(|| BuildError::missing_field("transfer_count"))?,
         })
     }
 }

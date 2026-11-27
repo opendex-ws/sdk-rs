@@ -47,15 +47,9 @@ impl WatchlistCallSourceTwoBuilder {
     /// - [`r#type`](WatchlistCallSourceTwoBuilder::r#type)
     pub fn build(self) -> Result<WatchlistCallSourceTwo, BuildError> {
         Ok(WatchlistCallSourceTwo {
-            tg_source_identity_fields: self
-                .tg_source_identity_fields
-                .ok_or_else(|| BuildError::missing_field("tg_source_identity_fields"))?,
-            tg_call_context_fields: self
-                .tg_call_context_fields
-                .ok_or_else(|| BuildError::missing_field("tg_call_context_fields"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            tg_source_identity_fields: self.tg_source_identity_fields.ok_or_else(|| BuildError::missing_field("tg_source_identity_fields"))?,
+            tg_call_context_fields: self.tg_call_context_fields.ok_or_else(|| BuildError::missing_field("tg_call_context_fields"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

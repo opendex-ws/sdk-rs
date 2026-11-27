@@ -89,19 +89,13 @@ impl ScannerCollectionAssetBuilder {
     /// - [`variants`](ScannerCollectionAssetBuilder::variants)
     pub fn build(self) -> Result<ScannerCollectionAsset, BuildError> {
         Ok(ScannerCollectionAsset {
-            asset_id: self
-                .asset_id
-                .ok_or_else(|| BuildError::missing_field("asset_id"))?,
-            category: self
-                .category
-                .ok_or_else(|| BuildError::missing_field("category"))?,
+            asset_id: self.asset_id.ok_or_else(|| BuildError::missing_field("asset_id"))?,
+            category: self.category.ok_or_else(|| BuildError::missing_field("category"))?,
             image_url: self.image_url,
             name: self.name,
             primary_variant: self.primary_variant,
             symbol: self.symbol,
-            variants: self
-                .variants
-                .ok_or_else(|| BuildError::missing_field("variants"))?,
+            variants: self.variants.ok_or_else(|| BuildError::missing_field("variants"))?,
         })
     }
 }

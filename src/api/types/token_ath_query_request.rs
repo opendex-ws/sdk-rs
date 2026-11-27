@@ -28,6 +28,9 @@ impl TokenAthQueryRequestBuilder {
 
     /// Consumes the builder and constructs a [`TokenAthQueryRequest`].
     pub fn build(self) -> Result<TokenAthQueryRequest, BuildError> {
-        Ok(TokenAthQueryRequest { since: self.since })
+        Ok(TokenAthQueryRequest {
+            since: self.since,
+        })
     }
 }
+

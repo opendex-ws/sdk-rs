@@ -219,55 +219,29 @@ impl OperationBuilder {
     /// - [`version`](OperationBuilder::version)
     pub fn build(self) -> Result<Operation, BuildError> {
         Ok(Operation {
-            amount_atomic: self
-                .amount_atomic
-                .ok_or_else(|| BuildError::missing_field("amount_atomic"))?,
+            amount_atomic: self.amount_atomic.ok_or_else(|| BuildError::missing_field("amount_atomic"))?,
             arbitrum_transaction: self.arbitrum_transaction,
             bridge_request_id: self.bridge_request_id,
             bridge_transaction: self.bridge_transaction,
-            created_at: self
-                .created_at
-                .ok_or_else(|| BuildError::missing_field("created_at"))?,
-            destination_address: self
-                .destination_address
-                .ok_or_else(|| BuildError::missing_field("destination_address"))?,
-            expected_credit_atomic: self
-                .expected_credit_atomic
-                .ok_or_else(|| BuildError::missing_field("expected_credit_atomic"))?,
-            expires_at: self
-                .expires_at
-                .ok_or_else(|| BuildError::missing_field("expires_at"))?,
+            created_at: self.created_at.ok_or_else(|| BuildError::missing_field("created_at"))?,
+            destination_address: self.destination_address.ok_or_else(|| BuildError::missing_field("destination_address"))?,
+            expected_credit_atomic: self.expected_credit_atomic.ok_or_else(|| BuildError::missing_field("expected_credit_atomic"))?,
+            expires_at: self.expires_at.ok_or_else(|| BuildError::missing_field("expires_at"))?,
             fees: self.fees.ok_or_else(|| BuildError::missing_field("fees"))?,
             hyperliquid_nonce: self.hyperliquid_nonce,
             hyperliquid_transaction: self.hyperliquid_transaction,
             kind: self.kind.ok_or_else(|| BuildError::missing_field("kind"))?,
-            minimum_credit_atomic: self
-                .minimum_credit_atomic
-                .ok_or_else(|| BuildError::missing_field("minimum_credit_atomic"))?,
-            operation_id: self
-                .operation_id
-                .ok_or_else(|| BuildError::missing_field("operation_id"))?,
-            phase: self
-                .phase
-                .ok_or_else(|| BuildError::missing_field("phase"))?,
+            minimum_credit_atomic: self.minimum_credit_atomic.ok_or_else(|| BuildError::missing_field("minimum_credit_atomic"))?,
+            operation_id: self.operation_id.ok_or_else(|| BuildError::missing_field("operation_id"))?,
+            phase: self.phase.ok_or_else(|| BuildError::missing_field("phase"))?,
             reason: self.reason,
-            recipient: self
-                .recipient
-                .ok_or_else(|| BuildError::missing_field("recipient"))?,
+            recipient: self.recipient.ok_or_else(|| BuildError::missing_field("recipient"))?,
             refund_transaction: self.refund_transaction,
             solana_transaction: self.solana_transaction,
-            state: self
-                .state
-                .ok_or_else(|| BuildError::missing_field("state"))?,
-            updated_at: self
-                .updated_at
-                .ok_or_else(|| BuildError::missing_field("updated_at"))?,
-            venue: self
-                .venue
-                .ok_or_else(|| BuildError::missing_field("venue"))?,
-            version: self
-                .version
-                .ok_or_else(|| BuildError::missing_field("version"))?,
+            state: self.state.ok_or_else(|| BuildError::missing_field("state"))?,
+            updated_at: self.updated_at.ok_or_else(|| BuildError::missing_field("updated_at"))?,
+            venue: self.venue.ok_or_else(|| BuildError::missing_field("venue"))?,
+            version: self.version.ok_or_else(|| BuildError::missing_field("version"))?,
         })
     }
 }

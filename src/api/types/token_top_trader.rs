@@ -296,77 +296,33 @@ impl TokenTopTraderBuilder {
     /// - [`wallet_address`](TokenTopTraderBuilder::wallet_address)
     pub fn build(self) -> Result<TokenTopTrader, BuildError> {
         Ok(TokenTopTrader {
-            balance_pct: self
-                .balance_pct
-                .ok_or_else(|| BuildError::missing_field("balance_pct"))?,
-            bought_token: self
-                .bought_token
-                .ok_or_else(|| BuildError::missing_field("bought_token"))?,
-            bought_token_str: self
-                .bought_token_str
-                .ok_or_else(|| BuildError::missing_field("bought_token_str"))?,
-            bought_usd: self
-                .bought_usd
-                .ok_or_else(|| BuildError::missing_field("bought_usd"))?,
-            bought_usd_str: self
-                .bought_usd_str
-                .ok_or_else(|| BuildError::missing_field("bought_usd_str"))?,
+            balance_pct: self.balance_pct.ok_or_else(|| BuildError::missing_field("balance_pct"))?,
+            bought_token: self.bought_token.ok_or_else(|| BuildError::missing_field("bought_token"))?,
+            bought_token_str: self.bought_token_str.ok_or_else(|| BuildError::missing_field("bought_token_str"))?,
+            bought_usd: self.bought_usd.ok_or_else(|| BuildError::missing_field("bought_usd"))?,
+            bought_usd_str: self.bought_usd_str.ok_or_else(|| BuildError::missing_field("bought_usd_str"))?,
             buys: self.buys.ok_or_else(|| BuildError::missing_field("buys"))?,
             funding_source: self.funding_source,
-            holder_since_age_seconds: self
-                .holder_since_age_seconds
-                .ok_or_else(|| BuildError::missing_field("holder_since_age_seconds"))?,
-            holder_since_timestamp: self
-                .holder_since_timestamp
-                .ok_or_else(|| BuildError::missing_field("holder_since_timestamp"))?,
-            holder_since_timestamp_str: self
-                .holder_since_timestamp_str
-                .ok_or_else(|| BuildError::missing_field("holder_since_timestamp_str"))?,
+            holder_since_age_seconds: self.holder_since_age_seconds.ok_or_else(|| BuildError::missing_field("holder_since_age_seconds"))?,
+            holder_since_timestamp: self.holder_since_timestamp.ok_or_else(|| BuildError::missing_field("holder_since_timestamp"))?,
+            holder_since_timestamp_str: self.holder_since_timestamp_str.ok_or_else(|| BuildError::missing_field("holder_since_timestamp_str"))?,
             labels: self.labels,
             pnl_sparkline: self.pnl_sparkline,
-            pnl_usd: self
-                .pnl_usd
-                .ok_or_else(|| BuildError::missing_field("pnl_usd"))?,
-            pnl_usd_str: self
-                .pnl_usd_str
-                .ok_or_else(|| BuildError::missing_field("pnl_usd_str"))?,
+            pnl_usd: self.pnl_usd.ok_or_else(|| BuildError::missing_field("pnl_usd"))?,
+            pnl_usd_str: self.pnl_usd_str.ok_or_else(|| BuildError::missing_field("pnl_usd_str"))?,
             rank: self.rank.ok_or_else(|| BuildError::missing_field("rank"))?,
-            remaining_token: self
-                .remaining_token
-                .ok_or_else(|| BuildError::missing_field("remaining_token"))?,
-            remaining_token_str: self
-                .remaining_token_str
-                .ok_or_else(|| BuildError::missing_field("remaining_token_str"))?,
-            remaining_usd: self
-                .remaining_usd
-                .ok_or_else(|| BuildError::missing_field("remaining_usd"))?,
-            remaining_usd_str: self
-                .remaining_usd_str
-                .ok_or_else(|| BuildError::missing_field("remaining_usd_str"))?,
-            sells: self
-                .sells
-                .ok_or_else(|| BuildError::missing_field("sells"))?,
-            sold_token: self
-                .sold_token
-                .ok_or_else(|| BuildError::missing_field("sold_token"))?,
-            sold_token_str: self
-                .sold_token_str
-                .ok_or_else(|| BuildError::missing_field("sold_token_str"))?,
-            sold_usd: self
-                .sold_usd
-                .ok_or_else(|| BuildError::missing_field("sold_usd"))?,
-            sold_usd_str: self
-                .sold_usd_str
-                .ok_or_else(|| BuildError::missing_field("sold_usd_str"))?,
-            total_tokens: self
-                .total_tokens
-                .ok_or_else(|| BuildError::missing_field("total_tokens"))?,
-            total_tokens_str: self
-                .total_tokens_str
-                .ok_or_else(|| BuildError::missing_field("total_tokens_str"))?,
-            wallet_address: self
-                .wallet_address
-                .ok_or_else(|| BuildError::missing_field("wallet_address"))?,
+            remaining_token: self.remaining_token.ok_or_else(|| BuildError::missing_field("remaining_token"))?,
+            remaining_token_str: self.remaining_token_str.ok_or_else(|| BuildError::missing_field("remaining_token_str"))?,
+            remaining_usd: self.remaining_usd.ok_or_else(|| BuildError::missing_field("remaining_usd"))?,
+            remaining_usd_str: self.remaining_usd_str.ok_or_else(|| BuildError::missing_field("remaining_usd_str"))?,
+            sells: self.sells.ok_or_else(|| BuildError::missing_field("sells"))?,
+            sold_token: self.sold_token.ok_or_else(|| BuildError::missing_field("sold_token"))?,
+            sold_token_str: self.sold_token_str.ok_or_else(|| BuildError::missing_field("sold_token_str"))?,
+            sold_usd: self.sold_usd.ok_or_else(|| BuildError::missing_field("sold_usd"))?,
+            sold_usd_str: self.sold_usd_str.ok_or_else(|| BuildError::missing_field("sold_usd_str"))?,
+            total_tokens: self.total_tokens.ok_or_else(|| BuildError::missing_field("total_tokens"))?,
+            total_tokens_str: self.total_tokens_str.ok_or_else(|| BuildError::missing_field("total_tokens_str"))?,
+            wallet_address: self.wallet_address.ok_or_else(|| BuildError::missing_field("wallet_address"))?,
         })
     }
 }

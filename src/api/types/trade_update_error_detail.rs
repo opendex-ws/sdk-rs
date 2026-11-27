@@ -49,9 +49,7 @@ impl TradeUpdateErrorDetailBuilder {
     /// - [`error`](TradeUpdateErrorDetailBuilder::error)
     pub fn build(self) -> Result<TradeUpdateErrorDetail, BuildError> {
         Ok(TradeUpdateErrorDetail {
-            error: self
-                .error
-                .ok_or_else(|| BuildError::missing_field("error"))?,
+            error: self.error.ok_or_else(|| BuildError::missing_field("error"))?,
             side: self.side,
             swap_ids: self.swap_ids,
         })

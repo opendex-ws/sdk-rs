@@ -48,9 +48,7 @@ impl ThesisTokenBuilder {
     /// - [`address`](ThesisTokenBuilder::address)
     pub fn build(self) -> Result<ThesisToken, BuildError> {
         Ok(ThesisToken {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
             name: self.name,
             symbol: self.symbol,
         })

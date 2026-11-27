@@ -38,9 +38,7 @@ impl PolymarketClobHeadersBuilder {
     /// - [`url`](PolymarketClobHeadersBuilder::url)
     pub fn build(self) -> Result<PolymarketClobHeaders, BuildError> {
         Ok(PolymarketClobHeaders {
-            headers: self
-                .headers
-                .ok_or_else(|| BuildError::missing_field("headers"))?,
+            headers: self.headers.ok_or_else(|| BuildError::missing_field("headers"))?,
             url: self.url.ok_or_else(|| BuildError::missing_field("url"))?,
         })
     }

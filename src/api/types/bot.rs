@@ -97,24 +97,14 @@ impl BotBuilder {
     /// - [`status`](BotBuilder::status)
     pub fn build(self) -> Result<Bot, BuildError> {
         Ok(Bot {
-            chain_configs: self
-                .chain_configs
-                .ok_or_else(|| BuildError::missing_field("chain_configs"))?,
-            created_at: self
-                .created_at
-                .ok_or_else(|| BuildError::missing_field("created_at"))?,
+            chain_configs: self.chain_configs.ok_or_else(|| BuildError::missing_field("chain_configs"))?,
+            created_at: self.created_at.ok_or_else(|| BuildError::missing_field("created_at"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             lifetime_since: self.lifetime_since,
             limits: self.limits,
-            source: self
-                .source
-                .ok_or_else(|| BuildError::missing_field("source"))?,
-            stats: self
-                .stats
-                .ok_or_else(|| BuildError::missing_field("stats"))?,
-            status: self
-                .status
-                .ok_or_else(|| BuildError::missing_field("status"))?,
+            source: self.source.ok_or_else(|| BuildError::missing_field("source"))?,
+            stats: self.stats.ok_or_else(|| BuildError::missing_field("stats"))?,
+            status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
         })
     }
 }

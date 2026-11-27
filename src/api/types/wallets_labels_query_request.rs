@@ -59,11 +59,10 @@ impl WalletsLabelsQueryRequestBuilder {
     pub fn build(self) -> Result<WalletsLabelsQueryRequest, BuildError> {
         Ok(WalletsLabelsQueryRequest {
             query: self.query,
-            sources: self
-                .sources
-                .ok_or_else(|| BuildError::missing_field("sources"))?,
+            sources: self.sources.ok_or_else(|| BuildError::missing_field("sources"))?,
             chain: self.chain,
             cursor: self.cursor,
         })
     }
 }
+

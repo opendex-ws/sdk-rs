@@ -65,15 +65,11 @@ impl WatchlistSourceItemOneBuilder {
     /// - [`r#type`](WatchlistSourceItemOneBuilder::r#type)
     pub fn build(self) -> Result<WatchlistSourceItemOne, BuildError> {
         Ok(WatchlistSourceItemOne {
-            automation: self
-                .automation
-                .ok_or_else(|| BuildError::missing_field("automation"))?,
+            automation: self.automation.ok_or_else(|| BuildError::missing_field("automation"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
             photo_id: self.photo_id,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

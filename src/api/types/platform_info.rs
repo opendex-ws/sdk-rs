@@ -51,15 +51,9 @@ impl PlatformInfoBuilder {
     /// - [`platform_type`](PlatformInfoBuilder::platform_type)
     pub fn build(self) -> Result<PlatformInfo, BuildError> {
         Ok(PlatformInfo {
-            platform_address: self
-                .platform_address
-                .ok_or_else(|| BuildError::missing_field("platform_address"))?,
-            platform_name: self
-                .platform_name
-                .ok_or_else(|| BuildError::missing_field("platform_name"))?,
-            platform_type: self
-                .platform_type
-                .ok_or_else(|| BuildError::missing_field("platform_type"))?,
+            platform_address: self.platform_address.ok_or_else(|| BuildError::missing_field("platform_address"))?,
+            platform_name: self.platform_name.ok_or_else(|| BuildError::missing_field("platform_name"))?,
+            platform_type: self.platform_type.ok_or_else(|| BuildError::missing_field("platform_type"))?,
         })
     }
 }

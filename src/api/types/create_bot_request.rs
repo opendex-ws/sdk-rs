@@ -47,13 +47,10 @@ impl CreateBotRequestBuilder {
     /// - [`source`](CreateBotRequestBuilder::source)
     pub fn build(self) -> Result<CreateBotRequest, BuildError> {
         Ok(CreateBotRequest {
-            chain_configs: self
-                .chain_configs
-                .ok_or_else(|| BuildError::missing_field("chain_configs"))?,
+            chain_configs: self.chain_configs.ok_or_else(|| BuildError::missing_field("chain_configs"))?,
             limits: self.limits,
-            source: self
-                .source
-                .ok_or_else(|| BuildError::missing_field("source"))?,
+            source: self.source.ok_or_else(|| BuildError::missing_field("source"))?,
         })
     }
 }
+

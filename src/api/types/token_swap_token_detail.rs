@@ -51,15 +51,9 @@ impl TokenSwapTokenDetailBuilder {
     /// - [`token_supply_str`](TokenSwapTokenDetailBuilder::token_supply_str)
     pub fn build(self) -> Result<TokenSwapTokenDetail, BuildError> {
         Ok(TokenSwapTokenDetail {
-            token_identity_fields: self
-                .token_identity_fields
-                .ok_or_else(|| BuildError::missing_field("token_identity_fields"))?,
-            token_supply: self
-                .token_supply
-                .ok_or_else(|| BuildError::missing_field("token_supply"))?,
-            token_supply_str: self
-                .token_supply_str
-                .ok_or_else(|| BuildError::missing_field("token_supply_str"))?,
+            token_identity_fields: self.token_identity_fields.ok_or_else(|| BuildError::missing_field("token_identity_fields"))?,
+            token_supply: self.token_supply.ok_or_else(|| BuildError::missing_field("token_supply"))?,
+            token_supply_str: self.token_supply_str.ok_or_else(|| BuildError::missing_field("token_supply_str"))?,
         })
     }
 }

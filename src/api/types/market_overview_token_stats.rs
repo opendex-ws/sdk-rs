@@ -56,18 +56,10 @@ impl MarketOverviewTokenStatsBuilder {
     /// - [`migrations_change_pct`](MarketOverviewTokenStatsBuilder::migrations_change_pct)
     pub fn build(self) -> Result<MarketOverviewTokenStats, BuildError> {
         Ok(MarketOverviewTokenStats {
-            created: self
-                .created
-                .ok_or_else(|| BuildError::missing_field("created"))?,
-            created_change_pct: self
-                .created_change_pct
-                .ok_or_else(|| BuildError::missing_field("created_change_pct"))?,
-            migrations: self
-                .migrations
-                .ok_or_else(|| BuildError::missing_field("migrations"))?,
-            migrations_change_pct: self
-                .migrations_change_pct
-                .ok_or_else(|| BuildError::missing_field("migrations_change_pct"))?,
+            created: self.created.ok_or_else(|| BuildError::missing_field("created"))?,
+            created_change_pct: self.created_change_pct.ok_or_else(|| BuildError::missing_field("created_change_pct"))?,
+            migrations: self.migrations.ok_or_else(|| BuildError::missing_field("migrations"))?,
+            migrations_change_pct: self.migrations_change_pct.ok_or_else(|| BuildError::missing_field("migrations_change_pct"))?,
         })
     }
 }

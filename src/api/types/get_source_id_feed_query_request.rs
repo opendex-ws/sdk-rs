@@ -116,10 +116,9 @@ impl GetSourceIdFeedQueryRequestBuilder {
             max_multiplier: self.max_multiplier,
             min_marketcap: self.min_marketcap,
             max_marketcap: self.max_marketcap,
-            chains: self
-                .chains
-                .ok_or_else(|| BuildError::missing_field("chains"))?,
+            chains: self.chains.ok_or_else(|| BuildError::missing_field("chains"))?,
             swap_type: self.swap_type,
         })
     }
 }
+

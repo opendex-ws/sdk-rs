@@ -30,9 +30,7 @@ impl TgTopicsResponseBuilder {
     /// - [`topics`](TgTopicsResponseBuilder::topics)
     pub fn build(self) -> Result<TgTopicsResponse, BuildError> {
         Ok(TgTopicsResponse {
-            topics: self
-                .topics
-                .ok_or_else(|| BuildError::missing_field("topics"))?,
+            topics: self.topics.ok_or_else(|| BuildError::missing_field("topics"))?,
         })
     }
 }

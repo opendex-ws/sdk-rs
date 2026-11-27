@@ -29,7 +29,7 @@ pub struct TokenHolderDistribution {
     /// Share of supply held by the ten largest holders. Unavailable data reports 0.
     #[serde(rename = "top10Pct")]
     #[serde(with = "crate::core::number_serializers")]
-    pub top10pct: f64,
+    pub top_10_pct: f64,
     /// Share of supply held by trader wallets. Unavailable data reports 0.
     #[serde(rename = "traderPct")]
     #[serde(with = "crate::core::number_serializers")]
@@ -51,7 +51,7 @@ pub struct TokenHolderDistributionBuilder {
     insider_pct: Option<f64>,
     others_pct: Option<f64>,
     sniper_pct: Option<f64>,
-    top10pct: Option<f64>,
+    top_10_pct: Option<f64>,
     trader_pct: Option<f64>,
 }
 
@@ -86,8 +86,8 @@ impl TokenHolderDistributionBuilder {
         self
     }
 
-    pub fn top10pct(mut self, value: f64) -> Self {
-        self.top10pct = Some(value);
+    pub fn top_10_pct(mut self, value: f64) -> Self {
+        self.top_10_pct = Some(value);
         self
     }
 
@@ -104,34 +104,18 @@ impl TokenHolderDistributionBuilder {
     /// - [`insider_pct`](TokenHolderDistributionBuilder::insider_pct)
     /// - [`others_pct`](TokenHolderDistributionBuilder::others_pct)
     /// - [`sniper_pct`](TokenHolderDistributionBuilder::sniper_pct)
-    /// - [`top10pct`](TokenHolderDistributionBuilder::top10pct)
+    /// - [`top_10_pct`](TokenHolderDistributionBuilder::top_10_pct)
     /// - [`trader_pct`](TokenHolderDistributionBuilder::trader_pct)
     pub fn build(self) -> Result<TokenHolderDistribution, BuildError> {
         Ok(TokenHolderDistribution {
-            bundler_pct: self
-                .bundler_pct
-                .ok_or_else(|| BuildError::missing_field("bundler_pct"))?,
-            dev_pct: self
-                .dev_pct
-                .ok_or_else(|| BuildError::missing_field("dev_pct"))?,
-            insider_count: self
-                .insider_count
-                .ok_or_else(|| BuildError::missing_field("insider_count"))?,
-            insider_pct: self
-                .insider_pct
-                .ok_or_else(|| BuildError::missing_field("insider_pct"))?,
-            others_pct: self
-                .others_pct
-                .ok_or_else(|| BuildError::missing_field("others_pct"))?,
-            sniper_pct: self
-                .sniper_pct
-                .ok_or_else(|| BuildError::missing_field("sniper_pct"))?,
-            top10pct: self
-                .top10pct
-                .ok_or_else(|| BuildError::missing_field("top10pct"))?,
-            trader_pct: self
-                .trader_pct
-                .ok_or_else(|| BuildError::missing_field("trader_pct"))?,
+            bundler_pct: self.bundler_pct.ok_or_else(|| BuildError::missing_field("bundler_pct"))?,
+            dev_pct: self.dev_pct.ok_or_else(|| BuildError::missing_field("dev_pct"))?,
+            insider_count: self.insider_count.ok_or_else(|| BuildError::missing_field("insider_count"))?,
+            insider_pct: self.insider_pct.ok_or_else(|| BuildError::missing_field("insider_pct"))?,
+            others_pct: self.others_pct.ok_or_else(|| BuildError::missing_field("others_pct"))?,
+            sniper_pct: self.sniper_pct.ok_or_else(|| BuildError::missing_field("sniper_pct"))?,
+            top_10_pct: self.top_10_pct.ok_or_else(|| BuildError::missing_field("top_10_pct"))?,
+            trader_pct: self.trader_pct.ok_or_else(|| BuildError::missing_field("trader_pct"))?,
         })
     }
 }

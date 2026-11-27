@@ -79,12 +79,8 @@ impl MarketplaceViewerBuilder {
             bot_id: self.bot_id,
             bot_started_at_timestamp: self.bot_started_at_timestamp,
             bot_started_at_timestamp_str: self.bot_started_at_timestamp_str,
-            is_owner: self
-                .is_owner
-                .ok_or_else(|| BuildError::missing_field("is_owner"))?,
-            saved: self
-                .saved
-                .ok_or_else(|| BuildError::missing_field("saved"))?,
+            is_owner: self.is_owner.ok_or_else(|| BuildError::missing_field("is_owner"))?,
+            saved: self.saved.ok_or_else(|| BuildError::missing_field("saved"))?,
         })
     }
 }

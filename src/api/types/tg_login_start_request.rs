@@ -30,9 +30,8 @@ impl TgLoginStartRequestBuilder {
     /// - [`phone_number`](TgLoginStartRequestBuilder::phone_number)
     pub fn build(self) -> Result<TgLoginStartRequest, BuildError> {
         Ok(TgLoginStartRequest {
-            phone_number: self
-                .phone_number
-                .ok_or_else(|| BuildError::missing_field("phone_number"))?,
+            phone_number: self.phone_number.ok_or_else(|| BuildError::missing_field("phone_number"))?,
         })
     }
 }
+

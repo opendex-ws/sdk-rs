@@ -30,9 +30,8 @@ impl EnableChatsBulkRequestBuilder {
     /// - [`chat_ids`](EnableChatsBulkRequestBuilder::chat_ids)
     pub fn build(self) -> Result<EnableChatsBulkRequest, BuildError> {
         Ok(EnableChatsBulkRequest {
-            chat_ids: self
-                .chat_ids
-                .ok_or_else(|| BuildError::missing_field("chat_ids"))?,
+            chat_ids: self.chat_ids.ok_or_else(|| BuildError::missing_field("chat_ids"))?,
         })
     }
 }
+

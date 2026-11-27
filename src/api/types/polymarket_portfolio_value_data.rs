@@ -39,12 +39,8 @@ impl PolymarketPortfolioValueDataBuilder {
     /// - [`value`](PolymarketPortfolioValueDataBuilder::value)
     pub fn build(self) -> Result<PolymarketPortfolioValueData, BuildError> {
         Ok(PolymarketPortfolioValueData {
-            proxy_wallet: self
-                .proxy_wallet
-                .ok_or_else(|| BuildError::missing_field("proxy_wallet"))?,
-            value: self
-                .value
-                .ok_or_else(|| BuildError::missing_field("value"))?,
+            proxy_wallet: self.proxy_wallet.ok_or_else(|| BuildError::missing_field("proxy_wallet"))?,
+            value: self.value.ok_or_else(|| BuildError::missing_field("value"))?,
         })
     }
 }

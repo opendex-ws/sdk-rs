@@ -162,12 +162,8 @@ impl TradersRankingQueryRequestBuilder {
     /// - [`sources`](TradersRankingQueryRequestBuilder::sources)
     pub fn build(self) -> Result<TradersRankingQueryRequest, BuildError> {
         Ok(TradersRankingQueryRequest {
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            time_range: self
-                .time_range
-                .ok_or_else(|| BuildError::missing_field("time_range"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            time_range: self.time_range.ok_or_else(|| BuildError::missing_field("time_range"))?,
             cursor: self.cursor,
             pnl_usd_min: self.pnl_usd_min,
             pnl_usd_max: self.pnl_usd_max,
@@ -179,9 +175,8 @@ impl TradersRankingQueryRequestBuilder {
             sell_count_max: self.sell_count_max,
             latest_swap_age_minutes_min: self.latest_swap_age_minutes_min,
             latest_swap_age_minutes_max: self.latest_swap_age_minutes_max,
-            sources: self
-                .sources
-                .ok_or_else(|| BuildError::missing_field("sources"))?,
+            sources: self.sources.ok_or_else(|| BuildError::missing_field("sources"))?,
         })
     }
 }
+

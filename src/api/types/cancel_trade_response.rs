@@ -3,9 +3,9 @@ pub use crate::prelude::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(untagged)]
 pub enum CancelTradeResponse {
-    AbortTradeResponse(AbortTradeResponse),
+        AbortTradeResponse(AbortTradeResponse),
 
-    AbortAllTradeResponse(AbortAllTradeResponse),
+        AbortAllTradeResponse(AbortAllTradeResponse),
 }
 
 impl CancelTradeResponse {
@@ -17,48 +17,41 @@ impl CancelTradeResponse {
         matches!(self, Self::AbortAllTradeResponse(_))
     }
 
+
     pub fn as_abort_trade_response(&self) -> Option<&AbortTradeResponse> {
         match self {
-            Self::AbortTradeResponse(value) => Some(value),
-            _ => None,
-        }
+                    Self::AbortTradeResponse(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_abort_trade_response(self) -> Option<AbortTradeResponse> {
         match self {
-            Self::AbortTradeResponse(value) => Some(value),
-            _ => None,
-        }
+                    Self::AbortTradeResponse(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_abort_all_trade_response(&self) -> Option<&AbortAllTradeResponse> {
         match self {
-            Self::AbortAllTradeResponse(value) => Some(value),
-            _ => None,
-        }
+                    Self::AbortAllTradeResponse(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_abort_all_trade_response(self) -> Option<AbortAllTradeResponse> {
         match self {
-            Self::AbortAllTradeResponse(value) => Some(value),
-            _ => None,
-        }
+                    Self::AbortAllTradeResponse(value) => Some(value),
+                    _ => None,
+                }
     }
 }
 
 impl fmt::Display for CancelTradeResponse {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::AbortTradeResponse(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::AbortAllTradeResponse(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
+            Self::AbortTradeResponse(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::AbortAllTradeResponse(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

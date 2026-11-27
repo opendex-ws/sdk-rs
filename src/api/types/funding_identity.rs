@@ -38,12 +38,8 @@ impl FundingIdentityBuilder {
     /// - [`user_id`](FundingIdentityBuilder::user_id)
     pub fn build(self) -> Result<FundingIdentity, BuildError> {
         Ok(FundingIdentity {
-            organization_id: self
-                .organization_id
-                .ok_or_else(|| BuildError::missing_field("organization_id"))?,
-            user_id: self
-                .user_id
-                .ok_or_else(|| BuildError::missing_field("user_id"))?,
+            organization_id: self.organization_id.ok_or_else(|| BuildError::missing_field("organization_id"))?,
+            user_id: self.user_id.ok_or_else(|| BuildError::missing_field("user_id"))?,
         })
     }
 }

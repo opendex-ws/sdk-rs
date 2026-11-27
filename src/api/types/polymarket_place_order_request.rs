@@ -121,20 +121,15 @@ impl PolymarketPlaceOrderRequestBuilder {
             amount: self.amount,
             deposit_wallet: self.deposit_wallet,
             expiration: self.expiration,
-            market: self
-                .market
-                .ok_or_else(|| BuildError::missing_field("market"))?,
+            market: self.market.ok_or_else(|| BuildError::missing_field("market"))?,
             order_kind: self.order_kind,
             order_type: self.order_type,
             post_only: self.post_only,
-            price: self
-                .price
-                .ok_or_else(|| BuildError::missing_field("price"))?,
+            price: self.price.ok_or_else(|| BuildError::missing_field("price"))?,
             side: self.side.ok_or_else(|| BuildError::missing_field("side"))?,
             size: self.size,
-            token_id: self
-                .token_id
-                .ok_or_else(|| BuildError::missing_field("token_id"))?,
+            token_id: self.token_id.ok_or_else(|| BuildError::missing_field("token_id"))?,
         })
     }
 }
+

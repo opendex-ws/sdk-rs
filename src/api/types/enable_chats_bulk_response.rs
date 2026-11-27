@@ -30,9 +30,7 @@ impl EnableChatsBulkResponseBuilder {
     /// - [`chats`](EnableChatsBulkResponseBuilder::chats)
     pub fn build(self) -> Result<EnableChatsBulkResponse, BuildError> {
         Ok(EnableChatsBulkResponse {
-            chats: self
-                .chats
-                .ok_or_else(|| BuildError::missing_field("chats"))?,
+            chats: self.chats.ok_or_else(|| BuildError::missing_field("chats"))?,
         })
     }
 }

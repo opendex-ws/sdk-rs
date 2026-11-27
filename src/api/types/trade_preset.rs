@@ -39,12 +39,8 @@ impl TradePresetBuilder {
     /// - [`settings`](TradePresetBuilder::settings)
     pub fn build(self) -> Result<TradePreset, BuildError> {
         Ok(TradePreset {
-            buy_core_fields: self
-                .buy_core_fields
-                .ok_or_else(|| BuildError::missing_field("buy_core_fields"))?,
-            settings: self
-                .settings
-                .ok_or_else(|| BuildError::missing_field("settings"))?,
+            buy_core_fields: self.buy_core_fields.ok_or_else(|| BuildError::missing_field("buy_core_fields"))?,
+            settings: self.settings.ok_or_else(|| BuildError::missing_field("settings"))?,
         })
     }
 }

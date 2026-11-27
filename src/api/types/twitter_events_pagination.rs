@@ -40,9 +40,7 @@ impl TwitterEventsPaginationBuilder {
     /// - [`cursor`](TwitterEventsPaginationBuilder::cursor)
     pub fn build(self) -> Result<TwitterEventsPagination, BuildError> {
         Ok(TwitterEventsPagination {
-            cursor: self
-                .cursor
-                .ok_or_else(|| BuildError::missing_field("cursor"))?,
+            cursor: self.cursor.ok_or_else(|| BuildError::missing_field("cursor"))?,
             next_cursor: self.next_cursor,
         })
     }

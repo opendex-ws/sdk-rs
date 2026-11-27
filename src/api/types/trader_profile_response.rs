@@ -120,30 +120,16 @@ impl TraderProfileResponseBuilder {
     /// - [`total_stats`](TraderProfileResponseBuilder::total_stats)
     pub fn build(self) -> Result<TraderProfileResponse, BuildError> {
         Ok(TraderProfileResponse {
-            profile_identity_fields: self
-                .profile_identity_fields
-                .ok_or_else(|| BuildError::missing_field("profile_identity_fields"))?,
+            profile_identity_fields: self.profile_identity_fields.ok_or_else(|| BuildError::missing_field("profile_identity_fields"))?,
             headline_receipt: self.headline_receipt,
-            last_swap_bucket: self
-                .last_swap_bucket
-                .ok_or_else(|| BuildError::missing_field("last_swap_bucket"))?,
-            pnl_sparkline: self
-                .pnl_sparkline
-                .ok_or_else(|| BuildError::missing_field("pnl_sparkline"))?,
+            last_swap_bucket: self.last_swap_bucket.ok_or_else(|| BuildError::missing_field("last_swap_bucket"))?,
+            pnl_sparkline: self.pnl_sparkline.ok_or_else(|| BuildError::missing_field("pnl_sparkline"))?,
             receipt_items: self.receipt_items,
             receipts: self.receipts,
-            stats: self
-                .stats
-                .ok_or_else(|| BuildError::missing_field("stats"))?,
-            time_range: self
-                .time_range
-                .ok_or_else(|| BuildError::missing_field("time_range"))?,
-            top_tokens: self
-                .top_tokens
-                .ok_or_else(|| BuildError::missing_field("top_tokens"))?,
-            total_stats: self
-                .total_stats
-                .ok_or_else(|| BuildError::missing_field("total_stats"))?,
+            stats: self.stats.ok_or_else(|| BuildError::missing_field("stats"))?,
+            time_range: self.time_range.ok_or_else(|| BuildError::missing_field("time_range"))?,
+            top_tokens: self.top_tokens.ok_or_else(|| BuildError::missing_field("top_tokens"))?,
+            total_stats: self.total_stats.ok_or_else(|| BuildError::missing_field("total_stats"))?,
         })
     }
 }

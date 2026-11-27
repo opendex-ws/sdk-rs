@@ -111,30 +111,14 @@ impl UserChainStatsBuilder {
     /// - [`wins`](UserChainStatsBuilder::wins)
     pub fn build(self) -> Result<UserChainStats, BuildError> {
         Ok(UserChainStats {
-            bought_usd: self
-                .bought_usd
-                .ok_or_else(|| BuildError::missing_field("bought_usd"))?,
-            bought_usd_str: self
-                .bought_usd_str
-                .ok_or_else(|| BuildError::missing_field("bought_usd_str"))?,
-            losses: self
-                .losses
-                .ok_or_else(|| BuildError::missing_field("losses"))?,
-            profit_usd: self
-                .profit_usd
-                .ok_or_else(|| BuildError::missing_field("profit_usd"))?,
-            profit_usd_str: self
-                .profit_usd_str
-                .ok_or_else(|| BuildError::missing_field("profit_usd_str"))?,
-            sold_usd: self
-                .sold_usd
-                .ok_or_else(|| BuildError::missing_field("sold_usd"))?,
-            sold_usd_str: self
-                .sold_usd_str
-                .ok_or_else(|| BuildError::missing_field("sold_usd_str"))?,
-            trades: self
-                .trades
-                .ok_or_else(|| BuildError::missing_field("trades"))?,
+            bought_usd: self.bought_usd.ok_or_else(|| BuildError::missing_field("bought_usd"))?,
+            bought_usd_str: self.bought_usd_str.ok_or_else(|| BuildError::missing_field("bought_usd_str"))?,
+            losses: self.losses.ok_or_else(|| BuildError::missing_field("losses"))?,
+            profit_usd: self.profit_usd.ok_or_else(|| BuildError::missing_field("profit_usd"))?,
+            profit_usd_str: self.profit_usd_str.ok_or_else(|| BuildError::missing_field("profit_usd_str"))?,
+            sold_usd: self.sold_usd.ok_or_else(|| BuildError::missing_field("sold_usd"))?,
+            sold_usd_str: self.sold_usd_str.ok_or_else(|| BuildError::missing_field("sold_usd_str"))?,
+            trades: self.trades.ok_or_else(|| BuildError::missing_field("trades"))?,
             wins: self.wins.ok_or_else(|| BuildError::missing_field("wins"))?,
         })
     }

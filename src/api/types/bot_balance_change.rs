@@ -41,12 +41,8 @@ impl BotBalanceChangeBuilder {
     /// - [`timestamp`](BotBalanceChangeBuilder::timestamp)
     pub fn build(self) -> Result<BotBalanceChange, BuildError> {
         Ok(BotBalanceChange {
-            amount_usd: self
-                .amount_usd
-                .ok_or_else(|| BuildError::missing_field("amount_usd"))?,
-            timestamp: self
-                .timestamp
-                .ok_or_else(|| BuildError::missing_field("timestamp"))?,
+            amount_usd: self.amount_usd.ok_or_else(|| BuildError::missing_field("amount_usd"))?,
+            timestamp: self.timestamp.ok_or_else(|| BuildError::missing_field("timestamp"))?,
         })
     }
 }

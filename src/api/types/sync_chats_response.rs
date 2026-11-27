@@ -30,9 +30,7 @@ impl SyncChatsResponseBuilder {
     /// - [`chats`](SyncChatsResponseBuilder::chats)
     pub fn build(self) -> Result<SyncChatsResponse, BuildError> {
         Ok(SyncChatsResponse {
-            chats: self
-                .chats
-                .ok_or_else(|| BuildError::missing_field("chats"))?,
+            chats: self.chats.ok_or_else(|| BuildError::missing_field("chats"))?,
         })
     }
 }

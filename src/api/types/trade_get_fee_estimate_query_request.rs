@@ -30,9 +30,8 @@ impl TradeGetFeeEstimateQueryRequestBuilder {
     /// - [`r#type`](TradeGetFeeEstimateQueryRequestBuilder::r#type)
     pub fn build(self) -> Result<TradeGetFeeEstimateQueryRequest, BuildError> {
         Ok(TradeGetFeeEstimateQueryRequest {
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }
+

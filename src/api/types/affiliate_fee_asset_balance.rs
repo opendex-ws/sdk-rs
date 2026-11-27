@@ -89,25 +89,13 @@ impl AffiliateFeeAssetBalanceBuilder {
     /// - [`token_address`](AffiliateFeeAssetBalanceBuilder::token_address)
     pub fn build(self) -> Result<AffiliateFeeAssetBalance, BuildError> {
         Ok(AffiliateFeeAssetBalance {
-            available_atomic: self
-                .available_atomic
-                .ok_or_else(|| BuildError::missing_field("available_atomic"))?,
-            available_display: self
-                .available_display
-                .ok_or_else(|| BuildError::missing_field("available_display"))?,
-            decimals: self
-                .decimals
-                .ok_or_else(|| BuildError::missing_field("decimals"))?,
-            reserved_atomic: self
-                .reserved_atomic
-                .ok_or_else(|| BuildError::missing_field("reserved_atomic"))?,
-            reserved_display: self
-                .reserved_display
-                .ok_or_else(|| BuildError::missing_field("reserved_display"))?,
+            available_atomic: self.available_atomic.ok_or_else(|| BuildError::missing_field("available_atomic"))?,
+            available_display: self.available_display.ok_or_else(|| BuildError::missing_field("available_display"))?,
+            decimals: self.decimals.ok_or_else(|| BuildError::missing_field("decimals"))?,
+            reserved_atomic: self.reserved_atomic.ok_or_else(|| BuildError::missing_field("reserved_atomic"))?,
+            reserved_display: self.reserved_display.ok_or_else(|| BuildError::missing_field("reserved_display"))?,
             symbol: self.symbol,
-            token_address: self
-                .token_address
-                .ok_or_else(|| BuildError::missing_field("token_address"))?,
+            token_address: self.token_address.ok_or_else(|| BuildError::missing_field("token_address"))?,
         })
     }
 }

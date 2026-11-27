@@ -50,9 +50,7 @@ impl CursorPaginationBuilder {
     /// - [`cursor`](CursorPaginationBuilder::cursor)
     pub fn build(self) -> Result<CursorPagination, BuildError> {
         Ok(CursorPagination {
-            cursor: self
-                .cursor
-                .ok_or_else(|| BuildError::missing_field("cursor"))?,
+            cursor: self.cursor.ok_or_else(|| BuildError::missing_field("cursor"))?,
             next_cursor: self.next_cursor,
             prev_cursor: self.prev_cursor,
         })

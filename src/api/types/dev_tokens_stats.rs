@@ -121,36 +121,16 @@ impl DevTokensStatsBuilder {
     /// - [`total`](DevTokensStatsBuilder::total)
     pub fn build(self) -> Result<DevTokensStats, BuildError> {
         Ok(DevTokensStats {
-            highest_market_cap_native: self
-                .highest_market_cap_native
-                .ok_or_else(|| BuildError::missing_field("highest_market_cap_native"))?,
-            highest_market_cap_native_str: self
-                .highest_market_cap_native_str
-                .ok_or_else(|| BuildError::missing_field("highest_market_cap_native_str"))?,
-            highest_market_cap_token_address: self
-                .highest_market_cap_token_address
-                .ok_or_else(|| BuildError::missing_field("highest_market_cap_token_address"))?,
-            highest_market_cap_token_name: self
-                .highest_market_cap_token_name
-                .ok_or_else(|| BuildError::missing_field("highest_market_cap_token_name"))?,
-            highest_market_cap_token_symbol: self
-                .highest_market_cap_token_symbol
-                .ok_or_else(|| BuildError::missing_field("highest_market_cap_token_symbol"))?,
-            highest_market_cap_usd: self
-                .highest_market_cap_usd
-                .ok_or_else(|| BuildError::missing_field("highest_market_cap_usd"))?,
-            highest_market_cap_usd_str: self
-                .highest_market_cap_usd_str
-                .ok_or_else(|| BuildError::missing_field("highest_market_cap_usd_str"))?,
-            migrated: self
-                .migrated
-                .ok_or_else(|| BuildError::missing_field("migrated"))?,
-            not_migrated: self
-                .not_migrated
-                .ok_or_else(|| BuildError::missing_field("not_migrated"))?,
-            total: self
-                .total
-                .ok_or_else(|| BuildError::missing_field("total"))?,
+            highest_market_cap_native: self.highest_market_cap_native.ok_or_else(|| BuildError::missing_field("highest_market_cap_native"))?,
+            highest_market_cap_native_str: self.highest_market_cap_native_str.ok_or_else(|| BuildError::missing_field("highest_market_cap_native_str"))?,
+            highest_market_cap_token_address: self.highest_market_cap_token_address.ok_or_else(|| BuildError::missing_field("highest_market_cap_token_address"))?,
+            highest_market_cap_token_name: self.highest_market_cap_token_name.ok_or_else(|| BuildError::missing_field("highest_market_cap_token_name"))?,
+            highest_market_cap_token_symbol: self.highest_market_cap_token_symbol.ok_or_else(|| BuildError::missing_field("highest_market_cap_token_symbol"))?,
+            highest_market_cap_usd: self.highest_market_cap_usd.ok_or_else(|| BuildError::missing_field("highest_market_cap_usd"))?,
+            highest_market_cap_usd_str: self.highest_market_cap_usd_str.ok_or_else(|| BuildError::missing_field("highest_market_cap_usd_str"))?,
+            migrated: self.migrated.ok_or_else(|| BuildError::missing_field("migrated"))?,
+            not_migrated: self.not_migrated.ok_or_else(|| BuildError::missing_field("not_migrated"))?,
+            total: self.total.ok_or_else(|| BuildError::missing_field("total"))?,
         })
     }
 }

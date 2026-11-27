@@ -30,9 +30,7 @@ impl TokenStatusFlagsBuilder {
     /// - [`rugged`](TokenStatusFlagsBuilder::rugged)
     pub fn build(self) -> Result<TokenStatusFlags, BuildError> {
         Ok(TokenStatusFlags {
-            rugged: self
-                .rugged
-                .ok_or_else(|| BuildError::missing_field("rugged"))?,
+            rugged: self.rugged.ok_or_else(|| BuildError::missing_field("rugged"))?,
         })
     }
 }

@@ -27,26 +27,17 @@ pub struct MarketOverviewResponseFeeEstimatesValueBuilder {
 }
 
 impl MarketOverviewResponseFeeEstimatesValueBuilder {
-    pub fn combined_fee(
-        mut self,
-        value: MarketOverviewResponseFeeEstimatesValueCombinedFee,
-    ) -> Self {
+    pub fn combined_fee(mut self, value: MarketOverviewResponseFeeEstimatesValueCombinedFee) -> Self {
         self.combined_fee = Some(value);
         self
     }
 
-    pub fn priority_fee(
-        mut self,
-        value: MarketOverviewResponseFeeEstimatesValuePriorityFee,
-    ) -> Self {
+    pub fn priority_fee(mut self, value: MarketOverviewResponseFeeEstimatesValuePriorityFee) -> Self {
         self.priority_fee = Some(value);
         self
     }
 
-    pub fn validator_tip(
-        mut self,
-        value: MarketOverviewResponseFeeEstimatesValueValidatorTip,
-    ) -> Self {
+    pub fn validator_tip(mut self, value: MarketOverviewResponseFeeEstimatesValueValidatorTip) -> Self {
         self.validator_tip = Some(value);
         self
     }
@@ -58,15 +49,9 @@ impl MarketOverviewResponseFeeEstimatesValueBuilder {
     /// - [`validator_tip`](MarketOverviewResponseFeeEstimatesValueBuilder::validator_tip)
     pub fn build(self) -> Result<MarketOverviewResponseFeeEstimatesValue, BuildError> {
         Ok(MarketOverviewResponseFeeEstimatesValue {
-            combined_fee: self
-                .combined_fee
-                .ok_or_else(|| BuildError::missing_field("combined_fee"))?,
-            priority_fee: self
-                .priority_fee
-                .ok_or_else(|| BuildError::missing_field("priority_fee"))?,
-            validator_tip: self
-                .validator_tip
-                .ok_or_else(|| BuildError::missing_field("validator_tip"))?,
+            combined_fee: self.combined_fee.ok_or_else(|| BuildError::missing_field("combined_fee"))?,
+            priority_fee: self.priority_fee.ok_or_else(|| BuildError::missing_field("priority_fee"))?,
+            validator_tip: self.validator_tip.ok_or_else(|| BuildError::missing_field("validator_tip"))?,
         })
     }
 }

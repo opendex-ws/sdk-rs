@@ -107,11 +107,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .api_key(api_key.clone())
         .build()?;
     let challenge = base
-        .auth_v2
+        .auth_v_2
         .auth_challenge(
             &AuthChallengeWeb3OnlyRequest {
                 method: AuthChallengeMethod::Web3,
-                web3: AuthChallengeWeb3Request {
+                web_3: AuthChallengeWeb3Request {
                     address: address.clone(),
                     chain: chain.clone(),
                     chain_id: None,
@@ -132,7 +132,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let signature = sign_message(&challenge.message)?;
     let signin = base
-        .auth_v2
+        .auth_v_2
         .auth_signin(
             &AuthSigninRequest {
                 affiliate_user_id: None,
@@ -141,7 +141,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 fingerprint: None,
                 method: SigninMethod::Web3,
                 partner_jwt: None,
-                web3: Some(Web3SigninRequest::Web3SigninRequestOne(
+                web_3: Some(Web3SigninRequest::Web3SigninRequestOne(
                     Web3SigninRequestOne {
                         address: challenge.address.clone(),
                         chain,
@@ -167,13 +167,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     );
 
     let sdk = OpenDexSdk::new(base_url.clone(), signin.token.clone(), api_key.clone())?;
-    let profile = sdk.rest.user_v2.user_get_profile(None).await?;
+    let profile = sdk.rest.user_v_2.user_get_profile(None).await?;
     println!(
         "authenticated profile {} ({})",
         profile.username, profile.id
     );
 
-    let refreshed = sdk.rest.auth_v2.auth_refresh(None).await?;
+    let refreshed = sdk.rest.auth_v_2.auth_refresh(None).await?;
     println!(
         "refreshed token={}...",
         &refreshed.token[..refreshed.token.len().min(12)]

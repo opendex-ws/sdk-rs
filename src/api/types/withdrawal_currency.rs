@@ -53,18 +53,10 @@ impl WithdrawalCurrencyBuilder {
     /// - [`symbol`](WithdrawalCurrencyBuilder::symbol)
     pub fn build(self) -> Result<WithdrawalCurrency, BuildError> {
         Ok(WithdrawalCurrency {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
-            decimals: self
-                .decimals
-                .ok_or_else(|| BuildError::missing_field("decimals"))?,
-            is_native: self
-                .is_native
-                .ok_or_else(|| BuildError::missing_field("is_native"))?,
-            symbol: self
-                .symbol
-                .ok_or_else(|| BuildError::missing_field("symbol"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
+            decimals: self.decimals.ok_or_else(|| BuildError::missing_field("decimals"))?,
+            is_native: self.is_native.ok_or_else(|| BuildError::missing_field("is_native"))?,
+            symbol: self.symbol.ok_or_else(|| BuildError::missing_field("symbol"))?,
         })
     }
 }

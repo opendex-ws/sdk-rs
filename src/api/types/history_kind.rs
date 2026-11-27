@@ -1,7 +1,7 @@
 pub use crate::prelude::*;
 
 /// What to download.
-///
+/// 
 /// `swaps` is raw swaps. `1s` and `5s` are one-second and five-second candles.
 /// 15-second candles and coarser stay on the candles route.
 #[non_exhaustive]

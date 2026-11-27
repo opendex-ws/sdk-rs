@@ -48,13 +48,9 @@ impl ScannerItemBuilder {
     /// - [`sparkline`](ScannerItemBuilder::sparkline)
     pub fn build(self) -> Result<ScannerItem, BuildError> {
         Ok(ScannerItem {
-            token_snapshot_base_fields: self
-                .token_snapshot_base_fields
-                .ok_or_else(|| BuildError::missing_field("token_snapshot_base_fields"))?,
+            token_snapshot_base_fields: self.token_snapshot_base_fields.ok_or_else(|| BuildError::missing_field("token_snapshot_base_fields"))?,
             dev_address: self.dev_address,
-            sparkline: self
-                .sparkline
-                .ok_or_else(|| BuildError::missing_field("sparkline"))?,
+            sparkline: self.sparkline.ok_or_else(|| BuildError::missing_field("sparkline"))?,
         })
     }
 }

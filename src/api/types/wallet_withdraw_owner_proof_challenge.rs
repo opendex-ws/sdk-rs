@@ -80,19 +80,11 @@ impl WalletWithdrawOwnerProofChallengeBuilder {
     pub fn build(self) -> Result<WalletWithdrawOwnerProofChallenge, BuildError> {
         Ok(WalletWithdrawOwnerProofChallenge {
             kind: self.kind.ok_or_else(|| BuildError::missing_field("kind"))?,
-            message: self
-                .message
-                .ok_or_else(|| BuildError::missing_field("message"))?,
-            preview_id: self
-                .preview_id
-                .ok_or_else(|| BuildError::missing_field("preview_id"))?,
-            r#ref: self
-                .r#ref
-                .ok_or_else(|| BuildError::missing_field("r#ref"))?,
+            message: self.message.ok_or_else(|| BuildError::missing_field("message"))?,
+            preview_id: self.preview_id.ok_or_else(|| BuildError::missing_field("preview_id"))?,
+            r#ref: self.r#ref.ok_or_else(|| BuildError::missing_field("r#ref"))?,
             ts: self.ts.ok_or_else(|| BuildError::missing_field("ts"))?,
-            valid_until: self
-                .valid_until
-                .ok_or_else(|| BuildError::missing_field("valid_until"))?,
+            valid_until: self.valid_until.ok_or_else(|| BuildError::missing_field("valid_until"))?,
         })
     }
 }

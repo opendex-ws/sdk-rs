@@ -37,12 +37,8 @@ impl PnlUnattributedBuilder {
     /// - [`launchpad`](PnlUnattributedBuilder::launchpad)
     pub fn build(self) -> Result<PnlUnattributed, BuildError> {
         Ok(PnlUnattributed {
-            dex_protocol: self
-                .dex_protocol
-                .ok_or_else(|| BuildError::missing_field("dex_protocol"))?,
-            launchpad: self
-                .launchpad
-                .ok_or_else(|| BuildError::missing_field("launchpad"))?,
+            dex_protocol: self.dex_protocol.ok_or_else(|| BuildError::missing_field("dex_protocol"))?,
+            launchpad: self.launchpad.ok_or_else(|| BuildError::missing_field("launchpad"))?,
         })
     }
 }

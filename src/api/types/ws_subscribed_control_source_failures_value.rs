@@ -36,12 +36,8 @@ impl WsSubscribedControlSourceFailuresValueBuilder {
     /// - [`retryable`](WsSubscribedControlSourceFailuresValueBuilder::retryable)
     pub fn build(self) -> Result<WsSubscribedControlSourceFailuresValue, BuildError> {
         Ok(WsSubscribedControlSourceFailuresValue {
-            reason: self
-                .reason
-                .ok_or_else(|| BuildError::missing_field("reason"))?,
-            retryable: self
-                .retryable
-                .ok_or_else(|| BuildError::missing_field("retryable"))?,
+            reason: self.reason.ok_or_else(|| BuildError::missing_field("reason"))?,
+            retryable: self.retryable.ok_or_else(|| BuildError::missing_field("retryable"))?,
         })
     }
 }

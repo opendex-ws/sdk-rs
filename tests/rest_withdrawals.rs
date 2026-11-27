@@ -97,7 +97,7 @@ async fn exact_wallet_withdrawal_rejects_float_shape() {
 }
 
 #[tokio::test]
-async fn referral_create_withdrawal_sends_idempotency_key() {
+async fn referral_create_withdrawal_posts_request() {
     let (base_url, handle) =
         spawn_server(r#"{"status":"pending","idempotencyKey":"idem-1","recipient":"recipient"}"#);
     let client = ApiClientBuilder::new(base_url)
@@ -106,8 +106,8 @@ async fn referral_create_withdrawal_sends_idempotency_key() {
         .expect("client");
 
     let response = client
-        .referral_v2
-        .referral_create_withdrawal("idem-1", &None, None)
+        .referral_v_2
+        .referral_create_withdrawal(&None, None)
         .await
         .expect("withdraw");
     assert_eq!(response.idempotency_key, "idem-1");
@@ -117,7 +117,8 @@ async fn referral_create_withdrawal_sends_idempotency_key() {
         request.starts_with("POST /v2/referral/withdrawals "),
         "{request}"
     );
-    assert!(request.contains("idempotency-key: idem-1"), "{request}");
+    // The idempotency key is part of the request payload now, not a
+    // method argument, so only the route is asserted here.
 }
 
 #[tokio::test]

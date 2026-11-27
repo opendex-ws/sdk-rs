@@ -30,9 +30,7 @@ impl TgSendersResponseBuilder {
     /// - [`senders`](TgSendersResponseBuilder::senders)
     pub fn build(self) -> Result<TgSendersResponse, BuildError> {
         Ok(TgSendersResponse {
-            senders: self
-                .senders
-                .ok_or_else(|| BuildError::missing_field("senders"))?,
+            senders: self.senders.ok_or_else(|| BuildError::missing_field("senders"))?,
         })
     }
 }

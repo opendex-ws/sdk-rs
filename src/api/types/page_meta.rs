@@ -31,9 +31,7 @@ impl PageMetaBuilder {
     /// - [`source_failures`](PageMetaBuilder::source_failures)
     pub fn build(self) -> Result<PageMeta, BuildError> {
         Ok(PageMeta {
-            source_failures: self
-                .source_failures
-                .ok_or_else(|| BuildError::missing_field("source_failures"))?,
+            source_failures: self.source_failures.ok_or_else(|| BuildError::missing_field("source_failures"))?,
         })
     }
 }

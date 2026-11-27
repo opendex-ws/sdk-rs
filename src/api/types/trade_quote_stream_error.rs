@@ -40,9 +40,7 @@ impl TradeQuoteStreamErrorBuilder {
     pub fn build(self) -> Result<TradeQuoteStreamError, BuildError> {
         Ok(TradeQuoteStreamError {
             code: self.code.ok_or_else(|| BuildError::missing_field("code"))?,
-            message: self
-                .message
-                .ok_or_else(|| BuildError::missing_field("message"))?,
+            message: self.message.ok_or_else(|| BuildError::missing_field("message"))?,
         })
     }
 }

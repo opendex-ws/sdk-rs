@@ -37,12 +37,8 @@ impl MarketOverviewAggregateBuilder {
     /// - [`token_stats`](MarketOverviewAggregateBuilder::token_stats)
     pub fn build(self) -> Result<MarketOverviewAggregate, BuildError> {
         Ok(MarketOverviewAggregate {
-            activity: self
-                .activity
-                .ok_or_else(|| BuildError::missing_field("activity"))?,
-            token_stats: self
-                .token_stats
-                .ok_or_else(|| BuildError::missing_field("token_stats"))?,
+            activity: self.activity.ok_or_else(|| BuildError::missing_field("activity"))?,
+            token_stats: self.token_stats.ok_or_else(|| BuildError::missing_field("token_stats"))?,
         })
     }
 }

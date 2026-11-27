@@ -51,15 +51,9 @@ impl ChatTitleWasEditedSerdeBuilder {
     /// - [`phone_number`](ChatTitleWasEditedSerdeBuilder::phone_number)
     pub fn build(self) -> Result<ChatTitleWasEditedSerde, BuildError> {
         Ok(ChatTitleWasEditedSerde {
-            chat_id: self
-                .chat_id
-                .ok_or_else(|| BuildError::missing_field("chat_id"))?,
-            new_title: self
-                .new_title
-                .ok_or_else(|| BuildError::missing_field("new_title"))?,
-            phone_number: self
-                .phone_number
-                .ok_or_else(|| BuildError::missing_field("phone_number"))?,
+            chat_id: self.chat_id.ok_or_else(|| BuildError::missing_field("chat_id"))?,
+            new_title: self.new_title.ok_or_else(|| BuildError::missing_field("new_title"))?,
+            phone_number: self.phone_number.ok_or_else(|| BuildError::missing_field("phone_number"))?,
         })
     }
 }

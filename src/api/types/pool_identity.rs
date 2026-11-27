@@ -26,11 +26,13 @@ pub struct PoolIdentity {
     #[serde(rename = "poolId")]
     pub pool_id: String,
     pub protocol: RouterType,
-    pub token0: Address,
-    pub token1: Address,
+    #[serde(rename = "token0")]
+    pub token_0: Address,
+    #[serde(rename = "token1")]
+    pub token_1: Address,
     #[serde(rename = "v4Key")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub v4key: Option<V4PoolKey>,
+    pub v_4_key: Option<V4PoolKey>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub variant: Option<VenueLabel>,
 }
@@ -54,9 +56,9 @@ pub struct PoolIdentityBuilder {
     pool_address: Option<Address>,
     pool_id: Option<String>,
     protocol: Option<RouterType>,
-    token0: Option<Address>,
-    token1: Option<Address>,
-    v4key: Option<V4PoolKey>,
+    token_0: Option<Address>,
+    token_1: Option<Address>,
+    v_4_key: Option<V4PoolKey>,
     variant: Option<VenueLabel>,
 }
 
@@ -111,18 +113,18 @@ impl PoolIdentityBuilder {
         self
     }
 
-    pub fn token0(mut self, value: Address) -> Self {
-        self.token0 = Some(value);
+    pub fn token_0(mut self, value: Address) -> Self {
+        self.token_0 = Some(value);
         self
     }
 
-    pub fn token1(mut self, value: Address) -> Self {
-        self.token1 = Some(value);
+    pub fn token_1(mut self, value: Address) -> Self {
+        self.token_1 = Some(value);
         self
     }
 
-    pub fn v4key(mut self, value: V4PoolKey) -> Self {
-        self.v4key = Some(value);
+    pub fn v_4_key(mut self, value: V4PoolKey) -> Self {
+        self.v_4_key = Some(value);
         self
     }
 
@@ -137,35 +139,23 @@ impl PoolIdentityBuilder {
     /// - [`manager`](PoolIdentityBuilder::manager)
     /// - [`pool_id`](PoolIdentityBuilder::pool_id)
     /// - [`protocol`](PoolIdentityBuilder::protocol)
-    /// - [`token0`](PoolIdentityBuilder::token0)
-    /// - [`token1`](PoolIdentityBuilder::token1)
+    /// - [`token_0`](PoolIdentityBuilder::token_0)
+    /// - [`token_1`](PoolIdentityBuilder::token_1)
     pub fn build(self) -> Result<PoolIdentity, BuildError> {
         Ok(PoolIdentity {
-            chain_id: self
-                .chain_id
-                .ok_or_else(|| BuildError::missing_field("chain_id"))?,
+            chain_id: self.chain_id.ok_or_else(|| BuildError::missing_field("chain_id"))?,
             cl_key: self.cl_key,
             factory: self.factory,
             fee_stamp: self.fee_stamp,
-            manager: self
-                .manager
-                .ok_or_else(|| BuildError::missing_field("manager"))?,
+            manager: self.manager.ok_or_else(|| BuildError::missing_field("manager"))?,
             metric: self.metric,
             observed_fee_ppm: self.observed_fee_ppm,
             pool_address: self.pool_address,
-            pool_id: self
-                .pool_id
-                .ok_or_else(|| BuildError::missing_field("pool_id"))?,
-            protocol: self
-                .protocol
-                .ok_or_else(|| BuildError::missing_field("protocol"))?,
-            token0: self
-                .token0
-                .ok_or_else(|| BuildError::missing_field("token0"))?,
-            token1: self
-                .token1
-                .ok_or_else(|| BuildError::missing_field("token1"))?,
-            v4key: self.v4key,
+            pool_id: self.pool_id.ok_or_else(|| BuildError::missing_field("pool_id"))?,
+            protocol: self.protocol.ok_or_else(|| BuildError::missing_field("protocol"))?,
+            token_0: self.token_0.ok_or_else(|| BuildError::missing_field("token_0"))?,
+            token_1: self.token_1.ok_or_else(|| BuildError::missing_field("token_1"))?,
+            v_4_key: self.v_4_key,
             variant: self.variant,
         })
     }

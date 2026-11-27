@@ -38,9 +38,7 @@ impl TradeBaseSwapsItemOneBuilder {
     /// - [`side`](TradeBaseSwapsItemOneBuilder::side)
     pub fn build(self) -> Result<TradeBaseSwapsItemOne, BuildError> {
         Ok(TradeBaseSwapsItemOne {
-            executed_trade_swap_row_fields: self
-                .executed_trade_swap_row_fields
-                .ok_or_else(|| BuildError::missing_field("executed_trade_swap_row_fields"))?,
+            executed_trade_swap_row_fields: self.executed_trade_swap_row_fields.ok_or_else(|| BuildError::missing_field("executed_trade_swap_row_fields"))?,
             side: self.side.ok_or_else(|| BuildError::missing_field("side"))?,
         })
     }

@@ -3,185 +3,183 @@ pub use crate::prelude::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(untagged)]
 pub enum WsSubscribeCommand {
-    WsSubscribeUserPnlCommand(WsSubscribeUserPnlCommand),
+        WsSubscribeUserPnlCommand(WsSubscribeUserPnlCommand),
 
-    WsSubscribePageTerminalCommand(WsSubscribePageTerminalCommand),
+        WsSubscribePageTerminalCommand(WsSubscribePageTerminalCommand),
 
-    WsSubscribePageScannerCommand(WsSubscribePageScannerCommand),
+        WsSubscribePageScannerCommand(WsSubscribePageScannerCommand),
 
-    WsSubscribePageSearchCommand(WsSubscribePageSearchCommand),
+        WsSubscribePageSearchCommand(WsSubscribePageSearchCommand),
 
-    WsSubscribePageMemepoolCommand(WsSubscribePageMemepoolCommand),
+        WsSubscribePageMemepoolCommand(WsSubscribePageMemepoolCommand),
 
-    WsSubscribePageWatchlistCommand(WsSubscribePageWatchlistCommand),
+        WsSubscribePageWatchlistCommand(WsSubscribePageWatchlistCommand),
 
-    WsSubscribePageTradingCommand(WsSubscribePageTradingCommand),
+        WsSubscribePageTradingCommand(WsSubscribePageTradingCommand),
 
-    WsSubscribePageBotsCommand(WsSubscribePageBotsCommand),
+        WsSubscribePageBotsCommand(WsSubscribePageBotsCommand),
 
-    WsSubscribePageUserCommand(WsSubscribePageUserCommand),
+        WsSubscribePageUserCommand(WsSubscribePageUserCommand),
 
-    WsSubscribePageWalletCommand(WsSubscribePageWalletCommand),
+        WsSubscribePageWalletCommand(WsSubscribePageWalletCommand),
 
-    WsSubscribeTradesActiveCommand(WsSubscribeTradesActiveCommand),
+        WsSubscribeTradesActiveCommand(WsSubscribeTradesActiveCommand),
 
-    WsSubscribeTradesCompletedCommand(WsSubscribeTradesCompletedCommand),
+        WsSubscribeTradesCompletedCommand(WsSubscribeTradesCompletedCommand),
 
-    WsSubscribeTradePresetsCommand(WsSubscribeTradePresetsCommand),
+        WsSubscribeTradePresetsCommand(WsSubscribeTradePresetsCommand),
 
-    WsSubscribeUserSettingsCommand(WsSubscribeUserSettingsCommand),
+        WsSubscribeUserSettingsCommand(WsSubscribeUserSettingsCommand),
 
-    WsSubscribeUserWalletsCommand(WsSubscribeUserWalletsCommand),
+        WsSubscribeUserWalletsCommand(WsSubscribeUserWalletsCommand),
 
-    WsSubscribeUserProfileCommand(WsSubscribeUserProfileCommand),
+        WsSubscribeUserProfileCommand(WsSubscribeUserProfileCommand),
 
-    WsSubscribeReferralCodeCommand(WsSubscribeReferralCodeCommand),
+        WsSubscribeReferralCodeCommand(WsSubscribeReferralCodeCommand),
 
-    WsSubscribeReferralCommissionsSummaryCommand(WsSubscribeReferralCommissionsSummaryCommand),
+        WsSubscribeReferralCommissionsSummaryCommand(WsSubscribeReferralCommissionsSummaryCommand),
 
-    WsSubscribeWatchlistTgLoginStatusCommand(WsSubscribeWatchlistTgLoginStatusCommand),
+        WsSubscribeWatchlistTgLoginStatusCommand(WsSubscribeWatchlistTgLoginStatusCommand),
 
-    WsSubscribeWatchlistTgChatsCommand(WsSubscribeWatchlistTgChatsCommand),
+        WsSubscribeWatchlistTgChatsCommand(WsSubscribeWatchlistTgChatsCommand),
 
-    WsSubscribeWatchlistTgChatSendersCommand(WsSubscribeWatchlistTgChatSendersCommand),
+        WsSubscribeWatchlistTgChatSendersCommand(WsSubscribeWatchlistTgChatSendersCommand),
 
-    WsSubscribeWatchlistTgChatTopicsCommand(WsSubscribeWatchlistTgChatTopicsCommand),
+        WsSubscribeWatchlistTgChatTopicsCommand(WsSubscribeWatchlistTgChatTopicsCommand),
 
-    WsSubscribeWatchlistSourcesAllCommand(WsSubscribeWatchlistSourcesAllCommand),
+        WsSubscribeWatchlistSourcesAllCommand(WsSubscribeWatchlistSourcesAllCommand),
 
-    WsSubscribeWatchlistSourcesCallersCommand(WsSubscribeWatchlistSourcesCallersCommand),
+        WsSubscribeWatchlistSourcesCallersCommand(WsSubscribeWatchlistSourcesCallersCommand),
 
-    WsSubscribeWatchlistSourcesTgCommand(WsSubscribeWatchlistSourcesTgCommand),
+        WsSubscribeWatchlistSourcesTgCommand(WsSubscribeWatchlistSourcesTgCommand),
 
-    WsSubscribeWatchlistSourcesListsCommand(WsSubscribeWatchlistSourcesListsCommand),
+        WsSubscribeWatchlistSourcesListsCommand(WsSubscribeWatchlistSourcesListsCommand),
 
-    WsSubscribeWatchlistSourcesWalletsCommand(WsSubscribeWatchlistSourcesWalletsCommand),
+        WsSubscribeWatchlistSourcesWalletsCommand(WsSubscribeWatchlistSourcesWalletsCommand),
 
-    WsSubscribeWatchlistRankingAllCommand(WsSubscribeWatchlistRankingAllCommand),
+        WsSubscribeWatchlistRankingAllCommand(WsSubscribeWatchlistRankingAllCommand),
 
-    WsSubscribeWatchlistRankingCallersCommand(WsSubscribeWatchlistRankingCallersCommand),
+        WsSubscribeWatchlistRankingCallersCommand(WsSubscribeWatchlistRankingCallersCommand),
 
-    WsSubscribeWatchlistRankingTgCommand(WsSubscribeWatchlistRankingTgCommand),
+        WsSubscribeWatchlistRankingTgCommand(WsSubscribeWatchlistRankingTgCommand),
 
-    WsSubscribeWatchlistRankingListsCommand(WsSubscribeWatchlistRankingListsCommand),
+        WsSubscribeWatchlistRankingListsCommand(WsSubscribeWatchlistRankingListsCommand),
 
-    WsSubscribeWatchlistRankingWalletsCommand(WsSubscribeWatchlistRankingWalletsCommand),
+        WsSubscribeWatchlistRankingWalletsCommand(WsSubscribeWatchlistRankingWalletsCommand),
 
-    WsSubscribeWatchlistRankingIntegrationCommand(WsSubscribeWatchlistRankingIntegrationCommand),
+        WsSubscribeWatchlistRankingIntegrationCommand(WsSubscribeWatchlistRankingIntegrationCommand),
 
-    WsSubscribeUserFavouritesCommand(WsSubscribeUserFavouritesCommand),
+        WsSubscribeUserFavouritesCommand(WsSubscribeUserFavouritesCommand),
 
-    WsSubscribeBotsListCommand(WsSubscribeBotsListCommand),
+        WsSubscribeBotsListCommand(WsSubscribeBotsListCommand),
 
-    WsSubscribeBotsStatsCommand(WsSubscribeBotsStatsCommand),
+        WsSubscribeBotsStatsCommand(WsSubscribeBotsStatsCommand),
 
-    WsSubscribeBotsTradesActiveCommand(WsSubscribeBotsTradesActiveCommand),
+        WsSubscribeBotsTradesActiveCommand(WsSubscribeBotsTradesActiveCommand),
 
-    WsSubscribeBotsTradesCompletedCommand(WsSubscribeBotsTradesCompletedCommand),
+        WsSubscribeBotsTradesCompletedCommand(WsSubscribeBotsTradesCompletedCommand),
 
-    WsSubscribeBotTradesActiveCommand(WsSubscribeBotTradesActiveCommand),
+        WsSubscribeBotTradesActiveCommand(WsSubscribeBotTradesActiveCommand),
 
-    WsSubscribeBotTradesCompletedCommand(WsSubscribeBotTradesCompletedCommand),
+        WsSubscribeBotTradesCompletedCommand(WsSubscribeBotTradesCompletedCommand),
 
-    WsSubscribeBotsLogsCommand(WsSubscribeBotsLogsCommand),
+        WsSubscribeBotsLogsCommand(WsSubscribeBotsLogsCommand),
 
-    WsSubscribeBotLogsCommand(WsSubscribeBotLogsCommand),
+        WsSubscribeBotLogsCommand(WsSubscribeBotLogsCommand),
 
-    WsSubscribeBotsBalanceChangesCommand(WsSubscribeBotsBalanceChangesCommand),
+        WsSubscribeBotsBalanceChangesCommand(WsSubscribeBotsBalanceChangesCommand),
 
-    WsSubscribeBotBalanceChangesCommand(WsSubscribeBotBalanceChangesCommand),
+        WsSubscribeBotBalanceChangesCommand(WsSubscribeBotBalanceChangesCommand),
 
-    WsSubscribeTraderRankingCommand(WsSubscribeTraderRankingCommand),
+        WsSubscribeTraderRankingCommand(WsSubscribeTraderRankingCommand),
 
-    WsSubscribeTraderOverviewCommand(WsSubscribeTraderOverviewCommand),
+        WsSubscribeTraderOverviewCommand(WsSubscribeTraderOverviewCommand),
 
-    WsSubscribeTradeQuoteCommand(WsSubscribeTradeQuoteCommand),
+        WsSubscribeTradeQuoteCommand(WsSubscribeTradeQuoteCommand),
 
-    WsSubscribeTraderSwapsCommand(WsSubscribeTraderSwapsCommand),
+        WsSubscribeTraderSwapsCommand(WsSubscribeTraderSwapsCommand),
 
-    WsSubscribeTraderTokenPnlCommand(WsSubscribeTraderTokenPnlCommand),
+        WsSubscribeTraderTokenPnlCommand(WsSubscribeTraderTokenPnlCommand),
 
-    WsSubscribeTraderTokenSwapsCommand(WsSubscribeTraderTokenSwapsCommand),
+        WsSubscribeTraderTokenSwapsCommand(WsSubscribeTraderTokenSwapsCommand),
 
-    WsSubscribeTraderTokenPnlDetailCommand(WsSubscribeTraderTokenPnlDetailCommand),
+        WsSubscribeTraderTokenPnlDetailCommand(WsSubscribeTraderTokenPnlDetailCommand),
 
-    WsSubscribeTwitterFeedCommand(WsSubscribeTwitterFeedCommand),
+        WsSubscribeTwitterFeedCommand(WsSubscribeTwitterFeedCommand),
 
-    WsSubscribeTwitterPersonalCommand(WsSubscribeTwitterPersonalCommand),
+        WsSubscribeTwitterPersonalCommand(WsSubscribeTwitterPersonalCommand),
 
-    WsSubscribeWalletsFeedCommand(WsSubscribeWalletsFeedCommand),
+        WsSubscribeWalletsFeedCommand(WsSubscribeWalletsFeedCommand),
 
-    WsSubscribeWalletsPersonalCommand(WsSubscribeWalletsPersonalCommand),
+        WsSubscribeWalletsPersonalCommand(WsSubscribeWalletsPersonalCommand),
 
-    WsSubscribeWalletsThesisCommand(WsSubscribeWalletsThesisCommand),
+        WsSubscribeWalletsThesisCommand(WsSubscribeWalletsThesisCommand),
 
-    WsSubscribeWalletsThesisPersonalCommand(WsSubscribeWalletsThesisPersonalCommand),
+        WsSubscribeWalletsThesisPersonalCommand(WsSubscribeWalletsThesisPersonalCommand),
 
-    WsSubscribeRingsFeedCommand(WsSubscribeRingsFeedCommand),
+        WsSubscribeRingsFeedCommand(WsSubscribeRingsFeedCommand),
 
-    WsSubscribePegPricesCommand(WsSubscribePegPricesCommand),
+        WsSubscribePegPricesCommand(WsSubscribePegPricesCommand),
 
-    WsSubscribeScannerStatsCommand(WsSubscribeScannerStatsCommand),
+        WsSubscribeScannerStatsCommand(WsSubscribeScannerStatsCommand),
 
-    WsSubscribeFeeEstimateCommand(WsSubscribeFeeEstimateCommand),
+        WsSubscribeFeeEstimateCommand(WsSubscribeFeeEstimateCommand),
 
-    WsSubscribeTokenDevTokensCommand(WsSubscribeTokenDevTokensCommand),
+        WsSubscribeTokenDevTokensCommand(WsSubscribeTokenDevTokensCommand),
 
-    WsSubscribeTokenSafetyCommand(WsSubscribeTokenSafetyCommand),
+        WsSubscribeTokenSafetyCommand(WsSubscribeTokenSafetyCommand),
 
-    WsSubscribeScannerTokensCommand(WsSubscribeScannerTokensCommand),
+        WsSubscribeScannerTokensCommand(WsSubscribeScannerTokensCommand),
 
-    WsSubscribeScannerTrenchesCommand(WsSubscribeScannerTrenchesCommand),
+        WsSubscribeScannerTrenchesCommand(WsSubscribeScannerTrenchesCommand),
 
-    WsSubscribeScannerLookupCommand(WsSubscribeScannerLookupCommand),
+        WsSubscribeScannerLookupCommand(WsSubscribeScannerLookupCommand),
 
-    WsSubscribeTokenCandleDefaultCommand(WsSubscribeTokenCandleDefaultCommand),
+        WsSubscribeTokenCandleDefaultCommand(WsSubscribeTokenCandleDefaultCommand),
 
-    WsSubscribeTokenCandleCommand(WsSubscribeTokenCandleCommand),
+        WsSubscribeTokenCandleCommand(WsSubscribeTokenCandleCommand),
 
-    WsSubscribeTokenPriceCommand(WsSubscribeTokenPriceCommand),
+        WsSubscribeTokenPriceCommand(WsSubscribeTokenPriceCommand),
 
-    WsSubscribeTokenStatsCommand(WsSubscribeTokenStatsCommand),
+        WsSubscribeTokenStatsCommand(WsSubscribeTokenStatsCommand),
 
-    WsSubscribeTokenSwapsCommand(WsSubscribeTokenSwapsCommand),
+        WsSubscribeTokenSwapsCommand(WsSubscribeTokenSwapsCommand),
 
-    WsSubscribeTokenHoldersCommand(WsSubscribeTokenHoldersCommand),
+        WsSubscribeTokenHoldersCommand(WsSubscribeTokenHoldersCommand),
 
-    WsSubscribeTokenTopTradersCommand(WsSubscribeTokenTopTradersCommand),
+        WsSubscribeTokenTopTradersCommand(WsSubscribeTokenTopTradersCommand),
 
-    WsSubscribeTokenMigrationCommand(WsSubscribeTokenMigrationCommand),
+        WsSubscribeTokenMigrationCommand(WsSubscribeTokenMigrationCommand),
 
-    WsSubscribeTokenChartMarkersCommand(WsSubscribeTokenChartMarkersCommand),
+        WsSubscribeTokenChartMarkersCommand(WsSubscribeTokenChartMarkersCommand),
 
-    WsSubscribeTokenFeedCommand(WsSubscribeTokenFeedCommand),
+        WsSubscribeTokenFeedCommand(WsSubscribeTokenFeedCommand),
 
-    WsSubscribeTokenAllCommand(WsSubscribeTokenAllCommand),
+        WsSubscribeTokenAllCommand(WsSubscribeTokenAllCommand),
 
-    WsSubscribeWatchlistAllCommand(WsSubscribeWatchlistAllCommand),
+        WsSubscribeWatchlistAllCommand(WsSubscribeWatchlistAllCommand),
 
-    WsSubscribeWatchlistCallersCommand(WsSubscribeWatchlistCallersCommand),
+        WsSubscribeWatchlistCallersCommand(WsSubscribeWatchlistCallersCommand),
 
-    WsSubscribeWatchlistCallersIdCommand(WsSubscribeWatchlistCallersIdCommand),
+        WsSubscribeWatchlistCallersIdCommand(WsSubscribeWatchlistCallersIdCommand),
 
-    WsSubscribeWatchlistIntegrationsCommand(WsSubscribeWatchlistIntegrationsCommand),
+        WsSubscribeWatchlistIntegrationsCommand(WsSubscribeWatchlistIntegrationsCommand),
 
-    WsSubscribeWatchlistIntegrationsIdCommand(WsSubscribeWatchlistIntegrationsIdCommand),
+        WsSubscribeWatchlistIntegrationsIdCommand(WsSubscribeWatchlistIntegrationsIdCommand),
 
-    WsSubscribeWatchlistIntegrationsIdCallerCommand(
-        WsSubscribeWatchlistIntegrationsIdCallerCommand,
-    ),
+        WsSubscribeWatchlistIntegrationsIdCallerCommand(WsSubscribeWatchlistIntegrationsIdCallerCommand),
 
-    WsSubscribeWatchlistListsCommand(WsSubscribeWatchlistListsCommand),
+        WsSubscribeWatchlistListsCommand(WsSubscribeWatchlistListsCommand),
 
-    WsSubscribeWatchlistListsIdCommand(WsSubscribeWatchlistListsIdCommand),
+        WsSubscribeWatchlistListsIdCommand(WsSubscribeWatchlistListsIdCommand),
 
-    WsSubscribeWatchlistWalletsCommand(WsSubscribeWatchlistWalletsCommand),
+        WsSubscribeWatchlistWalletsCommand(WsSubscribeWatchlistWalletsCommand),
 
-    WsSubscribeWatchlistWalletsIdCommand(WsSubscribeWatchlistWalletsIdCommand),
+        WsSubscribeWatchlistWalletsIdCommand(WsSubscribeWatchlistWalletsIdCommand),
 
-    WsSubscribeWatchlistTgCommand(WsSubscribeWatchlistTgCommand),
+        WsSubscribeWatchlistTgCommand(WsSubscribeWatchlistTgCommand),
 
-    WsSubscribeWatchlistTgFilterCommand(WsSubscribeWatchlistTgFilterCommand),
+        WsSubscribeWatchlistTgFilterCommand(WsSubscribeWatchlistTgFilterCommand),
 }
 
 impl WsSubscribeCommand {
@@ -514,10 +512,7 @@ impl WsSubscribeCommand {
     }
 
     pub fn is_ws_subscribe_watchlist_integrations_id_caller_command(&self) -> bool {
-        matches!(
-            self,
-            Self::WsSubscribeWatchlistIntegrationsIdCallerCommand(_)
-        )
+        matches!(self, Self::WsSubscribeWatchlistIntegrationsIdCallerCommand(_))
     }
 
     pub fn is_ws_subscribe_watchlist_lists_command(&self) -> bool {
@@ -544,1909 +539,1346 @@ impl WsSubscribeCommand {
         matches!(self, Self::WsSubscribeWatchlistTgFilterCommand(_))
     }
 
+
     pub fn as_ws_subscribe_user_pnl_command(&self) -> Option<&WsSubscribeUserPnlCommand> {
         match self {
-            Self::WsSubscribeUserPnlCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeUserPnlCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_user_pnl_command(self) -> Option<WsSubscribeUserPnlCommand> {
         match self {
-            Self::WsSubscribeUserPnlCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeUserPnlCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_page_terminal_command(&self) -> Option<&WsSubscribePageTerminalCommand> {
         match self {
-            Self::WsSubscribePageTerminalCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribePageTerminalCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_page_terminal_command(self) -> Option<WsSubscribePageTerminalCommand> {
         match self {
-            Self::WsSubscribePageTerminalCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribePageTerminalCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_page_scanner_command(&self) -> Option<&WsSubscribePageScannerCommand> {
         match self {
-            Self::WsSubscribePageScannerCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribePageScannerCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_page_scanner_command(self) -> Option<WsSubscribePageScannerCommand> {
         match self {
-            Self::WsSubscribePageScannerCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribePageScannerCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_page_search_command(&self) -> Option<&WsSubscribePageSearchCommand> {
         match self {
-            Self::WsSubscribePageSearchCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribePageSearchCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_page_search_command(self) -> Option<WsSubscribePageSearchCommand> {
         match self {
-            Self::WsSubscribePageSearchCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribePageSearchCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_page_memepool_command(&self) -> Option<&WsSubscribePageMemepoolCommand> {
         match self {
-            Self::WsSubscribePageMemepoolCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribePageMemepoolCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_page_memepool_command(self) -> Option<WsSubscribePageMemepoolCommand> {
         match self {
-            Self::WsSubscribePageMemepoolCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribePageMemepoolCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_page_watchlist_command(
-        &self,
-    ) -> Option<&WsSubscribePageWatchlistCommand> {
+    pub fn as_ws_subscribe_page_watchlist_command(&self) -> Option<&WsSubscribePageWatchlistCommand> {
         match self {
-            Self::WsSubscribePageWatchlistCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribePageWatchlistCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_page_watchlist_command(
-        self,
-    ) -> Option<WsSubscribePageWatchlistCommand> {
+    pub fn into_ws_subscribe_page_watchlist_command(self) -> Option<WsSubscribePageWatchlistCommand> {
         match self {
-            Self::WsSubscribePageWatchlistCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribePageWatchlistCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_page_trading_command(&self) -> Option<&WsSubscribePageTradingCommand> {
         match self {
-            Self::WsSubscribePageTradingCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribePageTradingCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_page_trading_command(self) -> Option<WsSubscribePageTradingCommand> {
         match self {
-            Self::WsSubscribePageTradingCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribePageTradingCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_page_bots_command(&self) -> Option<&WsSubscribePageBotsCommand> {
         match self {
-            Self::WsSubscribePageBotsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribePageBotsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_page_bots_command(self) -> Option<WsSubscribePageBotsCommand> {
         match self {
-            Self::WsSubscribePageBotsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribePageBotsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_page_user_command(&self) -> Option<&WsSubscribePageUserCommand> {
         match self {
-            Self::WsSubscribePageUserCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribePageUserCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_page_user_command(self) -> Option<WsSubscribePageUserCommand> {
         match self {
-            Self::WsSubscribePageUserCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribePageUserCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_page_wallet_command(&self) -> Option<&WsSubscribePageWalletCommand> {
         match self {
-            Self::WsSubscribePageWalletCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribePageWalletCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_page_wallet_command(self) -> Option<WsSubscribePageWalletCommand> {
         match self {
-            Self::WsSubscribePageWalletCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribePageWalletCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_trades_active_command(&self) -> Option<&WsSubscribeTradesActiveCommand> {
         match self {
-            Self::WsSubscribeTradesActiveCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTradesActiveCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_trades_active_command(self) -> Option<WsSubscribeTradesActiveCommand> {
         match self {
-            Self::WsSubscribeTradesActiveCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTradesActiveCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_trades_completed_command(
-        &self,
-    ) -> Option<&WsSubscribeTradesCompletedCommand> {
+    pub fn as_ws_subscribe_trades_completed_command(&self) -> Option<&WsSubscribeTradesCompletedCommand> {
         match self {
-            Self::WsSubscribeTradesCompletedCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTradesCompletedCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_trades_completed_command(
-        self,
-    ) -> Option<WsSubscribeTradesCompletedCommand> {
+    pub fn into_ws_subscribe_trades_completed_command(self) -> Option<WsSubscribeTradesCompletedCommand> {
         match self {
-            Self::WsSubscribeTradesCompletedCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTradesCompletedCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_trade_presets_command(&self) -> Option<&WsSubscribeTradePresetsCommand> {
         match self {
-            Self::WsSubscribeTradePresetsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTradePresetsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_trade_presets_command(self) -> Option<WsSubscribeTradePresetsCommand> {
         match self {
-            Self::WsSubscribeTradePresetsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTradePresetsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_user_settings_command(&self) -> Option<&WsSubscribeUserSettingsCommand> {
         match self {
-            Self::WsSubscribeUserSettingsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeUserSettingsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_user_settings_command(self) -> Option<WsSubscribeUserSettingsCommand> {
         match self {
-            Self::WsSubscribeUserSettingsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeUserSettingsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_user_wallets_command(&self) -> Option<&WsSubscribeUserWalletsCommand> {
         match self {
-            Self::WsSubscribeUserWalletsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeUserWalletsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_user_wallets_command(self) -> Option<WsSubscribeUserWalletsCommand> {
         match self {
-            Self::WsSubscribeUserWalletsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeUserWalletsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_user_profile_command(&self) -> Option<&WsSubscribeUserProfileCommand> {
         match self {
-            Self::WsSubscribeUserProfileCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeUserProfileCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_user_profile_command(self) -> Option<WsSubscribeUserProfileCommand> {
         match self {
-            Self::WsSubscribeUserProfileCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeUserProfileCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_referral_code_command(&self) -> Option<&WsSubscribeReferralCodeCommand> {
         match self {
-            Self::WsSubscribeReferralCodeCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeReferralCodeCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_referral_code_command(self) -> Option<WsSubscribeReferralCodeCommand> {
         match self {
-            Self::WsSubscribeReferralCodeCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeReferralCodeCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_referral_commissions_summary_command(
-        &self,
-    ) -> Option<&WsSubscribeReferralCommissionsSummaryCommand> {
+    pub fn as_ws_subscribe_referral_commissions_summary_command(&self) -> Option<&WsSubscribeReferralCommissionsSummaryCommand> {
         match self {
-            Self::WsSubscribeReferralCommissionsSummaryCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeReferralCommissionsSummaryCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_referral_commissions_summary_command(
-        self,
-    ) -> Option<WsSubscribeReferralCommissionsSummaryCommand> {
+    pub fn into_ws_subscribe_referral_commissions_summary_command(self) -> Option<WsSubscribeReferralCommissionsSummaryCommand> {
         match self {
-            Self::WsSubscribeReferralCommissionsSummaryCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeReferralCommissionsSummaryCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_watchlist_tg_login_status_command(
-        &self,
-    ) -> Option<&WsSubscribeWatchlistTgLoginStatusCommand> {
+    pub fn as_ws_subscribe_watchlist_tg_login_status_command(&self) -> Option<&WsSubscribeWatchlistTgLoginStatusCommand> {
         match self {
-            Self::WsSubscribeWatchlistTgLoginStatusCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistTgLoginStatusCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_watchlist_tg_login_status_command(
-        self,
-    ) -> Option<WsSubscribeWatchlistTgLoginStatusCommand> {
+    pub fn into_ws_subscribe_watchlist_tg_login_status_command(self) -> Option<WsSubscribeWatchlistTgLoginStatusCommand> {
         match self {
-            Self::WsSubscribeWatchlistTgLoginStatusCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistTgLoginStatusCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_watchlist_tg_chats_command(
-        &self,
-    ) -> Option<&WsSubscribeWatchlistTgChatsCommand> {
+    pub fn as_ws_subscribe_watchlist_tg_chats_command(&self) -> Option<&WsSubscribeWatchlistTgChatsCommand> {
         match self {
-            Self::WsSubscribeWatchlistTgChatsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistTgChatsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_watchlist_tg_chats_command(
-        self,
-    ) -> Option<WsSubscribeWatchlistTgChatsCommand> {
+    pub fn into_ws_subscribe_watchlist_tg_chats_command(self) -> Option<WsSubscribeWatchlistTgChatsCommand> {
         match self {
-            Self::WsSubscribeWatchlistTgChatsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistTgChatsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_watchlist_tg_chat_senders_command(
-        &self,
-    ) -> Option<&WsSubscribeWatchlistTgChatSendersCommand> {
+    pub fn as_ws_subscribe_watchlist_tg_chat_senders_command(&self) -> Option<&WsSubscribeWatchlistTgChatSendersCommand> {
         match self {
-            Self::WsSubscribeWatchlistTgChatSendersCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistTgChatSendersCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_watchlist_tg_chat_senders_command(
-        self,
-    ) -> Option<WsSubscribeWatchlistTgChatSendersCommand> {
+    pub fn into_ws_subscribe_watchlist_tg_chat_senders_command(self) -> Option<WsSubscribeWatchlistTgChatSendersCommand> {
         match self {
-            Self::WsSubscribeWatchlistTgChatSendersCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistTgChatSendersCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_watchlist_tg_chat_topics_command(
-        &self,
-    ) -> Option<&WsSubscribeWatchlistTgChatTopicsCommand> {
+    pub fn as_ws_subscribe_watchlist_tg_chat_topics_command(&self) -> Option<&WsSubscribeWatchlistTgChatTopicsCommand> {
         match self {
-            Self::WsSubscribeWatchlistTgChatTopicsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistTgChatTopicsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_watchlist_tg_chat_topics_command(
-        self,
-    ) -> Option<WsSubscribeWatchlistTgChatTopicsCommand> {
+    pub fn into_ws_subscribe_watchlist_tg_chat_topics_command(self) -> Option<WsSubscribeWatchlistTgChatTopicsCommand> {
         match self {
-            Self::WsSubscribeWatchlistTgChatTopicsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistTgChatTopicsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_watchlist_sources_all_command(
-        &self,
-    ) -> Option<&WsSubscribeWatchlistSourcesAllCommand> {
+    pub fn as_ws_subscribe_watchlist_sources_all_command(&self) -> Option<&WsSubscribeWatchlistSourcesAllCommand> {
         match self {
-            Self::WsSubscribeWatchlistSourcesAllCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistSourcesAllCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_watchlist_sources_all_command(
-        self,
-    ) -> Option<WsSubscribeWatchlistSourcesAllCommand> {
+    pub fn into_ws_subscribe_watchlist_sources_all_command(self) -> Option<WsSubscribeWatchlistSourcesAllCommand> {
         match self {
-            Self::WsSubscribeWatchlistSourcesAllCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistSourcesAllCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_watchlist_sources_callers_command(
-        &self,
-    ) -> Option<&WsSubscribeWatchlistSourcesCallersCommand> {
+    pub fn as_ws_subscribe_watchlist_sources_callers_command(&self) -> Option<&WsSubscribeWatchlistSourcesCallersCommand> {
         match self {
-            Self::WsSubscribeWatchlistSourcesCallersCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistSourcesCallersCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_watchlist_sources_callers_command(
-        self,
-    ) -> Option<WsSubscribeWatchlistSourcesCallersCommand> {
+    pub fn into_ws_subscribe_watchlist_sources_callers_command(self) -> Option<WsSubscribeWatchlistSourcesCallersCommand> {
         match self {
-            Self::WsSubscribeWatchlistSourcesCallersCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistSourcesCallersCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_watchlist_sources_tg_command(
-        &self,
-    ) -> Option<&WsSubscribeWatchlistSourcesTgCommand> {
+    pub fn as_ws_subscribe_watchlist_sources_tg_command(&self) -> Option<&WsSubscribeWatchlistSourcesTgCommand> {
         match self {
-            Self::WsSubscribeWatchlistSourcesTgCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistSourcesTgCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_watchlist_sources_tg_command(
-        self,
-    ) -> Option<WsSubscribeWatchlistSourcesTgCommand> {
+    pub fn into_ws_subscribe_watchlist_sources_tg_command(self) -> Option<WsSubscribeWatchlistSourcesTgCommand> {
         match self {
-            Self::WsSubscribeWatchlistSourcesTgCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistSourcesTgCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_watchlist_sources_lists_command(
-        &self,
-    ) -> Option<&WsSubscribeWatchlistSourcesListsCommand> {
+    pub fn as_ws_subscribe_watchlist_sources_lists_command(&self) -> Option<&WsSubscribeWatchlistSourcesListsCommand> {
         match self {
-            Self::WsSubscribeWatchlistSourcesListsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistSourcesListsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_watchlist_sources_lists_command(
-        self,
-    ) -> Option<WsSubscribeWatchlistSourcesListsCommand> {
+    pub fn into_ws_subscribe_watchlist_sources_lists_command(self) -> Option<WsSubscribeWatchlistSourcesListsCommand> {
         match self {
-            Self::WsSubscribeWatchlistSourcesListsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistSourcesListsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_watchlist_sources_wallets_command(
-        &self,
-    ) -> Option<&WsSubscribeWatchlistSourcesWalletsCommand> {
+    pub fn as_ws_subscribe_watchlist_sources_wallets_command(&self) -> Option<&WsSubscribeWatchlistSourcesWalletsCommand> {
         match self {
-            Self::WsSubscribeWatchlistSourcesWalletsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistSourcesWalletsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_watchlist_sources_wallets_command(
-        self,
-    ) -> Option<WsSubscribeWatchlistSourcesWalletsCommand> {
+    pub fn into_ws_subscribe_watchlist_sources_wallets_command(self) -> Option<WsSubscribeWatchlistSourcesWalletsCommand> {
         match self {
-            Self::WsSubscribeWatchlistSourcesWalletsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistSourcesWalletsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_watchlist_ranking_all_command(
-        &self,
-    ) -> Option<&WsSubscribeWatchlistRankingAllCommand> {
+    pub fn as_ws_subscribe_watchlist_ranking_all_command(&self) -> Option<&WsSubscribeWatchlistRankingAllCommand> {
         match self {
-            Self::WsSubscribeWatchlistRankingAllCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistRankingAllCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_watchlist_ranking_all_command(
-        self,
-    ) -> Option<WsSubscribeWatchlistRankingAllCommand> {
+    pub fn into_ws_subscribe_watchlist_ranking_all_command(self) -> Option<WsSubscribeWatchlistRankingAllCommand> {
         match self {
-            Self::WsSubscribeWatchlistRankingAllCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistRankingAllCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_watchlist_ranking_callers_command(
-        &self,
-    ) -> Option<&WsSubscribeWatchlistRankingCallersCommand> {
+    pub fn as_ws_subscribe_watchlist_ranking_callers_command(&self) -> Option<&WsSubscribeWatchlistRankingCallersCommand> {
         match self {
-            Self::WsSubscribeWatchlistRankingCallersCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistRankingCallersCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_watchlist_ranking_callers_command(
-        self,
-    ) -> Option<WsSubscribeWatchlistRankingCallersCommand> {
+    pub fn into_ws_subscribe_watchlist_ranking_callers_command(self) -> Option<WsSubscribeWatchlistRankingCallersCommand> {
         match self {
-            Self::WsSubscribeWatchlistRankingCallersCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistRankingCallersCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_watchlist_ranking_tg_command(
-        &self,
-    ) -> Option<&WsSubscribeWatchlistRankingTgCommand> {
+    pub fn as_ws_subscribe_watchlist_ranking_tg_command(&self) -> Option<&WsSubscribeWatchlistRankingTgCommand> {
         match self {
-            Self::WsSubscribeWatchlistRankingTgCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistRankingTgCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_watchlist_ranking_tg_command(
-        self,
-    ) -> Option<WsSubscribeWatchlistRankingTgCommand> {
+    pub fn into_ws_subscribe_watchlist_ranking_tg_command(self) -> Option<WsSubscribeWatchlistRankingTgCommand> {
         match self {
-            Self::WsSubscribeWatchlistRankingTgCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistRankingTgCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_watchlist_ranking_lists_command(
-        &self,
-    ) -> Option<&WsSubscribeWatchlistRankingListsCommand> {
+    pub fn as_ws_subscribe_watchlist_ranking_lists_command(&self) -> Option<&WsSubscribeWatchlistRankingListsCommand> {
         match self {
-            Self::WsSubscribeWatchlistRankingListsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistRankingListsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_watchlist_ranking_lists_command(
-        self,
-    ) -> Option<WsSubscribeWatchlistRankingListsCommand> {
+    pub fn into_ws_subscribe_watchlist_ranking_lists_command(self) -> Option<WsSubscribeWatchlistRankingListsCommand> {
         match self {
-            Self::WsSubscribeWatchlistRankingListsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistRankingListsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_watchlist_ranking_wallets_command(
-        &self,
-    ) -> Option<&WsSubscribeWatchlistRankingWalletsCommand> {
+    pub fn as_ws_subscribe_watchlist_ranking_wallets_command(&self) -> Option<&WsSubscribeWatchlistRankingWalletsCommand> {
         match self {
-            Self::WsSubscribeWatchlistRankingWalletsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistRankingWalletsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_watchlist_ranking_wallets_command(
-        self,
-    ) -> Option<WsSubscribeWatchlistRankingWalletsCommand> {
+    pub fn into_ws_subscribe_watchlist_ranking_wallets_command(self) -> Option<WsSubscribeWatchlistRankingWalletsCommand> {
         match self {
-            Self::WsSubscribeWatchlistRankingWalletsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistRankingWalletsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_watchlist_ranking_integration_command(
-        &self,
-    ) -> Option<&WsSubscribeWatchlistRankingIntegrationCommand> {
+    pub fn as_ws_subscribe_watchlist_ranking_integration_command(&self) -> Option<&WsSubscribeWatchlistRankingIntegrationCommand> {
         match self {
-            Self::WsSubscribeWatchlistRankingIntegrationCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistRankingIntegrationCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_watchlist_ranking_integration_command(
-        self,
-    ) -> Option<WsSubscribeWatchlistRankingIntegrationCommand> {
+    pub fn into_ws_subscribe_watchlist_ranking_integration_command(self) -> Option<WsSubscribeWatchlistRankingIntegrationCommand> {
         match self {
-            Self::WsSubscribeWatchlistRankingIntegrationCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistRankingIntegrationCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_user_favourites_command(
-        &self,
-    ) -> Option<&WsSubscribeUserFavouritesCommand> {
+    pub fn as_ws_subscribe_user_favourites_command(&self) -> Option<&WsSubscribeUserFavouritesCommand> {
         match self {
-            Self::WsSubscribeUserFavouritesCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeUserFavouritesCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_user_favourites_command(
-        self,
-    ) -> Option<WsSubscribeUserFavouritesCommand> {
+    pub fn into_ws_subscribe_user_favourites_command(self) -> Option<WsSubscribeUserFavouritesCommand> {
         match self {
-            Self::WsSubscribeUserFavouritesCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeUserFavouritesCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_bots_list_command(&self) -> Option<&WsSubscribeBotsListCommand> {
         match self {
-            Self::WsSubscribeBotsListCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeBotsListCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_bots_list_command(self) -> Option<WsSubscribeBotsListCommand> {
         match self {
-            Self::WsSubscribeBotsListCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeBotsListCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_bots_stats_command(&self) -> Option<&WsSubscribeBotsStatsCommand> {
         match self {
-            Self::WsSubscribeBotsStatsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeBotsStatsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_bots_stats_command(self) -> Option<WsSubscribeBotsStatsCommand> {
         match self {
-            Self::WsSubscribeBotsStatsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeBotsStatsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_bots_trades_active_command(
-        &self,
-    ) -> Option<&WsSubscribeBotsTradesActiveCommand> {
+    pub fn as_ws_subscribe_bots_trades_active_command(&self) -> Option<&WsSubscribeBotsTradesActiveCommand> {
         match self {
-            Self::WsSubscribeBotsTradesActiveCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeBotsTradesActiveCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_bots_trades_active_command(
-        self,
-    ) -> Option<WsSubscribeBotsTradesActiveCommand> {
+    pub fn into_ws_subscribe_bots_trades_active_command(self) -> Option<WsSubscribeBotsTradesActiveCommand> {
         match self {
-            Self::WsSubscribeBotsTradesActiveCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeBotsTradesActiveCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_bots_trades_completed_command(
-        &self,
-    ) -> Option<&WsSubscribeBotsTradesCompletedCommand> {
+    pub fn as_ws_subscribe_bots_trades_completed_command(&self) -> Option<&WsSubscribeBotsTradesCompletedCommand> {
         match self {
-            Self::WsSubscribeBotsTradesCompletedCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeBotsTradesCompletedCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_bots_trades_completed_command(
-        self,
-    ) -> Option<WsSubscribeBotsTradesCompletedCommand> {
+    pub fn into_ws_subscribe_bots_trades_completed_command(self) -> Option<WsSubscribeBotsTradesCompletedCommand> {
         match self {
-            Self::WsSubscribeBotsTradesCompletedCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeBotsTradesCompletedCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_bot_trades_active_command(
-        &self,
-    ) -> Option<&WsSubscribeBotTradesActiveCommand> {
+    pub fn as_ws_subscribe_bot_trades_active_command(&self) -> Option<&WsSubscribeBotTradesActiveCommand> {
         match self {
-            Self::WsSubscribeBotTradesActiveCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeBotTradesActiveCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_bot_trades_active_command(
-        self,
-    ) -> Option<WsSubscribeBotTradesActiveCommand> {
+    pub fn into_ws_subscribe_bot_trades_active_command(self) -> Option<WsSubscribeBotTradesActiveCommand> {
         match self {
-            Self::WsSubscribeBotTradesActiveCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeBotTradesActiveCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_bot_trades_completed_command(
-        &self,
-    ) -> Option<&WsSubscribeBotTradesCompletedCommand> {
+    pub fn as_ws_subscribe_bot_trades_completed_command(&self) -> Option<&WsSubscribeBotTradesCompletedCommand> {
         match self {
-            Self::WsSubscribeBotTradesCompletedCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeBotTradesCompletedCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_bot_trades_completed_command(
-        self,
-    ) -> Option<WsSubscribeBotTradesCompletedCommand> {
+    pub fn into_ws_subscribe_bot_trades_completed_command(self) -> Option<WsSubscribeBotTradesCompletedCommand> {
         match self {
-            Self::WsSubscribeBotTradesCompletedCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeBotTradesCompletedCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_bots_logs_command(&self) -> Option<&WsSubscribeBotsLogsCommand> {
         match self {
-            Self::WsSubscribeBotsLogsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeBotsLogsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_bots_logs_command(self) -> Option<WsSubscribeBotsLogsCommand> {
         match self {
-            Self::WsSubscribeBotsLogsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeBotsLogsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_bot_logs_command(&self) -> Option<&WsSubscribeBotLogsCommand> {
         match self {
-            Self::WsSubscribeBotLogsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeBotLogsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_bot_logs_command(self) -> Option<WsSubscribeBotLogsCommand> {
         match self {
-            Self::WsSubscribeBotLogsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeBotLogsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_bots_balance_changes_command(
-        &self,
-    ) -> Option<&WsSubscribeBotsBalanceChangesCommand> {
+    pub fn as_ws_subscribe_bots_balance_changes_command(&self) -> Option<&WsSubscribeBotsBalanceChangesCommand> {
         match self {
-            Self::WsSubscribeBotsBalanceChangesCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeBotsBalanceChangesCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_bots_balance_changes_command(
-        self,
-    ) -> Option<WsSubscribeBotsBalanceChangesCommand> {
+    pub fn into_ws_subscribe_bots_balance_changes_command(self) -> Option<WsSubscribeBotsBalanceChangesCommand> {
         match self {
-            Self::WsSubscribeBotsBalanceChangesCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeBotsBalanceChangesCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_bot_balance_changes_command(
-        &self,
-    ) -> Option<&WsSubscribeBotBalanceChangesCommand> {
+    pub fn as_ws_subscribe_bot_balance_changes_command(&self) -> Option<&WsSubscribeBotBalanceChangesCommand> {
         match self {
-            Self::WsSubscribeBotBalanceChangesCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeBotBalanceChangesCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_bot_balance_changes_command(
-        self,
-    ) -> Option<WsSubscribeBotBalanceChangesCommand> {
+    pub fn into_ws_subscribe_bot_balance_changes_command(self) -> Option<WsSubscribeBotBalanceChangesCommand> {
         match self {
-            Self::WsSubscribeBotBalanceChangesCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeBotBalanceChangesCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_trader_ranking_command(
-        &self,
-    ) -> Option<&WsSubscribeTraderRankingCommand> {
+    pub fn as_ws_subscribe_trader_ranking_command(&self) -> Option<&WsSubscribeTraderRankingCommand> {
         match self {
-            Self::WsSubscribeTraderRankingCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTraderRankingCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_trader_ranking_command(
-        self,
-    ) -> Option<WsSubscribeTraderRankingCommand> {
+    pub fn into_ws_subscribe_trader_ranking_command(self) -> Option<WsSubscribeTraderRankingCommand> {
         match self {
-            Self::WsSubscribeTraderRankingCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTraderRankingCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_trader_overview_command(
-        &self,
-    ) -> Option<&WsSubscribeTraderOverviewCommand> {
+    pub fn as_ws_subscribe_trader_overview_command(&self) -> Option<&WsSubscribeTraderOverviewCommand> {
         match self {
-            Self::WsSubscribeTraderOverviewCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTraderOverviewCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_trader_overview_command(
-        self,
-    ) -> Option<WsSubscribeTraderOverviewCommand> {
+    pub fn into_ws_subscribe_trader_overview_command(self) -> Option<WsSubscribeTraderOverviewCommand> {
         match self {
-            Self::WsSubscribeTraderOverviewCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTraderOverviewCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_trade_quote_command(&self) -> Option<&WsSubscribeTradeQuoteCommand> {
         match self {
-            Self::WsSubscribeTradeQuoteCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTradeQuoteCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_trade_quote_command(self) -> Option<WsSubscribeTradeQuoteCommand> {
         match self {
-            Self::WsSubscribeTradeQuoteCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTradeQuoteCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_trader_swaps_command(&self) -> Option<&WsSubscribeTraderSwapsCommand> {
         match self {
-            Self::WsSubscribeTraderSwapsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTraderSwapsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_trader_swaps_command(self) -> Option<WsSubscribeTraderSwapsCommand> {
         match self {
-            Self::WsSubscribeTraderSwapsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTraderSwapsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_trader_token_pnl_command(
-        &self,
-    ) -> Option<&WsSubscribeTraderTokenPnlCommand> {
+    pub fn as_ws_subscribe_trader_token_pnl_command(&self) -> Option<&WsSubscribeTraderTokenPnlCommand> {
         match self {
-            Self::WsSubscribeTraderTokenPnlCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTraderTokenPnlCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_trader_token_pnl_command(
-        self,
-    ) -> Option<WsSubscribeTraderTokenPnlCommand> {
+    pub fn into_ws_subscribe_trader_token_pnl_command(self) -> Option<WsSubscribeTraderTokenPnlCommand> {
         match self {
-            Self::WsSubscribeTraderTokenPnlCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTraderTokenPnlCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_trader_token_swaps_command(
-        &self,
-    ) -> Option<&WsSubscribeTraderTokenSwapsCommand> {
+    pub fn as_ws_subscribe_trader_token_swaps_command(&self) -> Option<&WsSubscribeTraderTokenSwapsCommand> {
         match self {
-            Self::WsSubscribeTraderTokenSwapsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTraderTokenSwapsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_trader_token_swaps_command(
-        self,
-    ) -> Option<WsSubscribeTraderTokenSwapsCommand> {
+    pub fn into_ws_subscribe_trader_token_swaps_command(self) -> Option<WsSubscribeTraderTokenSwapsCommand> {
         match self {
-            Self::WsSubscribeTraderTokenSwapsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTraderTokenSwapsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_trader_token_pnl_detail_command(
-        &self,
-    ) -> Option<&WsSubscribeTraderTokenPnlDetailCommand> {
+    pub fn as_ws_subscribe_trader_token_pnl_detail_command(&self) -> Option<&WsSubscribeTraderTokenPnlDetailCommand> {
         match self {
-            Self::WsSubscribeTraderTokenPnlDetailCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTraderTokenPnlDetailCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_trader_token_pnl_detail_command(
-        self,
-    ) -> Option<WsSubscribeTraderTokenPnlDetailCommand> {
+    pub fn into_ws_subscribe_trader_token_pnl_detail_command(self) -> Option<WsSubscribeTraderTokenPnlDetailCommand> {
         match self {
-            Self::WsSubscribeTraderTokenPnlDetailCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTraderTokenPnlDetailCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_twitter_feed_command(&self) -> Option<&WsSubscribeTwitterFeedCommand> {
         match self {
-            Self::WsSubscribeTwitterFeedCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTwitterFeedCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_twitter_feed_command(self) -> Option<WsSubscribeTwitterFeedCommand> {
         match self {
-            Self::WsSubscribeTwitterFeedCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTwitterFeedCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_twitter_personal_command(
-        &self,
-    ) -> Option<&WsSubscribeTwitterPersonalCommand> {
+    pub fn as_ws_subscribe_twitter_personal_command(&self) -> Option<&WsSubscribeTwitterPersonalCommand> {
         match self {
-            Self::WsSubscribeTwitterPersonalCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTwitterPersonalCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_twitter_personal_command(
-        self,
-    ) -> Option<WsSubscribeTwitterPersonalCommand> {
+    pub fn into_ws_subscribe_twitter_personal_command(self) -> Option<WsSubscribeTwitterPersonalCommand> {
         match self {
-            Self::WsSubscribeTwitterPersonalCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTwitterPersonalCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_wallets_feed_command(&self) -> Option<&WsSubscribeWalletsFeedCommand> {
         match self {
-            Self::WsSubscribeWalletsFeedCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWalletsFeedCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_wallets_feed_command(self) -> Option<WsSubscribeWalletsFeedCommand> {
         match self {
-            Self::WsSubscribeWalletsFeedCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWalletsFeedCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_wallets_personal_command(
-        &self,
-    ) -> Option<&WsSubscribeWalletsPersonalCommand> {
+    pub fn as_ws_subscribe_wallets_personal_command(&self) -> Option<&WsSubscribeWalletsPersonalCommand> {
         match self {
-            Self::WsSubscribeWalletsPersonalCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWalletsPersonalCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_wallets_personal_command(
-        self,
-    ) -> Option<WsSubscribeWalletsPersonalCommand> {
+    pub fn into_ws_subscribe_wallets_personal_command(self) -> Option<WsSubscribeWalletsPersonalCommand> {
         match self {
-            Self::WsSubscribeWalletsPersonalCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWalletsPersonalCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_wallets_thesis_command(
-        &self,
-    ) -> Option<&WsSubscribeWalletsThesisCommand> {
+    pub fn as_ws_subscribe_wallets_thesis_command(&self) -> Option<&WsSubscribeWalletsThesisCommand> {
         match self {
-            Self::WsSubscribeWalletsThesisCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWalletsThesisCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_wallets_thesis_command(
-        self,
-    ) -> Option<WsSubscribeWalletsThesisCommand> {
+    pub fn into_ws_subscribe_wallets_thesis_command(self) -> Option<WsSubscribeWalletsThesisCommand> {
         match self {
-            Self::WsSubscribeWalletsThesisCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWalletsThesisCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_wallets_thesis_personal_command(
-        &self,
-    ) -> Option<&WsSubscribeWalletsThesisPersonalCommand> {
+    pub fn as_ws_subscribe_wallets_thesis_personal_command(&self) -> Option<&WsSubscribeWalletsThesisPersonalCommand> {
         match self {
-            Self::WsSubscribeWalletsThesisPersonalCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWalletsThesisPersonalCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_wallets_thesis_personal_command(
-        self,
-    ) -> Option<WsSubscribeWalletsThesisPersonalCommand> {
+    pub fn into_ws_subscribe_wallets_thesis_personal_command(self) -> Option<WsSubscribeWalletsThesisPersonalCommand> {
         match self {
-            Self::WsSubscribeWalletsThesisPersonalCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWalletsThesisPersonalCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_rings_feed_command(&self) -> Option<&WsSubscribeRingsFeedCommand> {
         match self {
-            Self::WsSubscribeRingsFeedCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeRingsFeedCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_rings_feed_command(self) -> Option<WsSubscribeRingsFeedCommand> {
         match self {
-            Self::WsSubscribeRingsFeedCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeRingsFeedCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_peg_prices_command(&self) -> Option<&WsSubscribePegPricesCommand> {
         match self {
-            Self::WsSubscribePegPricesCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribePegPricesCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_peg_prices_command(self) -> Option<WsSubscribePegPricesCommand> {
         match self {
-            Self::WsSubscribePegPricesCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribePegPricesCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_scanner_stats_command(&self) -> Option<&WsSubscribeScannerStatsCommand> {
         match self {
-            Self::WsSubscribeScannerStatsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeScannerStatsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_scanner_stats_command(self) -> Option<WsSubscribeScannerStatsCommand> {
         match self {
-            Self::WsSubscribeScannerStatsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeScannerStatsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_fee_estimate_command(&self) -> Option<&WsSubscribeFeeEstimateCommand> {
         match self {
-            Self::WsSubscribeFeeEstimateCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeFeeEstimateCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_fee_estimate_command(self) -> Option<WsSubscribeFeeEstimateCommand> {
         match self {
-            Self::WsSubscribeFeeEstimateCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeFeeEstimateCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_token_dev_tokens_command(
-        &self,
-    ) -> Option<&WsSubscribeTokenDevTokensCommand> {
+    pub fn as_ws_subscribe_token_dev_tokens_command(&self) -> Option<&WsSubscribeTokenDevTokensCommand> {
         match self {
-            Self::WsSubscribeTokenDevTokensCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTokenDevTokensCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_token_dev_tokens_command(
-        self,
-    ) -> Option<WsSubscribeTokenDevTokensCommand> {
+    pub fn into_ws_subscribe_token_dev_tokens_command(self) -> Option<WsSubscribeTokenDevTokensCommand> {
         match self {
-            Self::WsSubscribeTokenDevTokensCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTokenDevTokensCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_token_safety_command(&self) -> Option<&WsSubscribeTokenSafetyCommand> {
         match self {
-            Self::WsSubscribeTokenSafetyCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTokenSafetyCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_token_safety_command(self) -> Option<WsSubscribeTokenSafetyCommand> {
         match self {
-            Self::WsSubscribeTokenSafetyCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTokenSafetyCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_scanner_tokens_command(
-        &self,
-    ) -> Option<&WsSubscribeScannerTokensCommand> {
+    pub fn as_ws_subscribe_scanner_tokens_command(&self) -> Option<&WsSubscribeScannerTokensCommand> {
         match self {
-            Self::WsSubscribeScannerTokensCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeScannerTokensCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_scanner_tokens_command(
-        self,
-    ) -> Option<WsSubscribeScannerTokensCommand> {
+    pub fn into_ws_subscribe_scanner_tokens_command(self) -> Option<WsSubscribeScannerTokensCommand> {
         match self {
-            Self::WsSubscribeScannerTokensCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeScannerTokensCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_scanner_trenches_command(
-        &self,
-    ) -> Option<&WsSubscribeScannerTrenchesCommand> {
+    pub fn as_ws_subscribe_scanner_trenches_command(&self) -> Option<&WsSubscribeScannerTrenchesCommand> {
         match self {
-            Self::WsSubscribeScannerTrenchesCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeScannerTrenchesCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_scanner_trenches_command(
-        self,
-    ) -> Option<WsSubscribeScannerTrenchesCommand> {
+    pub fn into_ws_subscribe_scanner_trenches_command(self) -> Option<WsSubscribeScannerTrenchesCommand> {
         match self {
-            Self::WsSubscribeScannerTrenchesCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeScannerTrenchesCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_scanner_lookup_command(
-        &self,
-    ) -> Option<&WsSubscribeScannerLookupCommand> {
+    pub fn as_ws_subscribe_scanner_lookup_command(&self) -> Option<&WsSubscribeScannerLookupCommand> {
         match self {
-            Self::WsSubscribeScannerLookupCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeScannerLookupCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_scanner_lookup_command(
-        self,
-    ) -> Option<WsSubscribeScannerLookupCommand> {
+    pub fn into_ws_subscribe_scanner_lookup_command(self) -> Option<WsSubscribeScannerLookupCommand> {
         match self {
-            Self::WsSubscribeScannerLookupCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeScannerLookupCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_token_candle_default_command(
-        &self,
-    ) -> Option<&WsSubscribeTokenCandleDefaultCommand> {
+    pub fn as_ws_subscribe_token_candle_default_command(&self) -> Option<&WsSubscribeTokenCandleDefaultCommand> {
         match self {
-            Self::WsSubscribeTokenCandleDefaultCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTokenCandleDefaultCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_token_candle_default_command(
-        self,
-    ) -> Option<WsSubscribeTokenCandleDefaultCommand> {
+    pub fn into_ws_subscribe_token_candle_default_command(self) -> Option<WsSubscribeTokenCandleDefaultCommand> {
         match self {
-            Self::WsSubscribeTokenCandleDefaultCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTokenCandleDefaultCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_token_candle_command(&self) -> Option<&WsSubscribeTokenCandleCommand> {
         match self {
-            Self::WsSubscribeTokenCandleCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTokenCandleCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_token_candle_command(self) -> Option<WsSubscribeTokenCandleCommand> {
         match self {
-            Self::WsSubscribeTokenCandleCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTokenCandleCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_token_price_command(&self) -> Option<&WsSubscribeTokenPriceCommand> {
         match self {
-            Self::WsSubscribeTokenPriceCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTokenPriceCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_token_price_command(self) -> Option<WsSubscribeTokenPriceCommand> {
         match self {
-            Self::WsSubscribeTokenPriceCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTokenPriceCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_token_stats_command(&self) -> Option<&WsSubscribeTokenStatsCommand> {
         match self {
-            Self::WsSubscribeTokenStatsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTokenStatsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_token_stats_command(self) -> Option<WsSubscribeTokenStatsCommand> {
         match self {
-            Self::WsSubscribeTokenStatsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTokenStatsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_token_swaps_command(&self) -> Option<&WsSubscribeTokenSwapsCommand> {
         match self {
-            Self::WsSubscribeTokenSwapsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTokenSwapsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_token_swaps_command(self) -> Option<WsSubscribeTokenSwapsCommand> {
         match self {
-            Self::WsSubscribeTokenSwapsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTokenSwapsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_token_holders_command(&self) -> Option<&WsSubscribeTokenHoldersCommand> {
         match self {
-            Self::WsSubscribeTokenHoldersCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTokenHoldersCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_token_holders_command(self) -> Option<WsSubscribeTokenHoldersCommand> {
         match self {
-            Self::WsSubscribeTokenHoldersCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTokenHoldersCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_token_top_traders_command(
-        &self,
-    ) -> Option<&WsSubscribeTokenTopTradersCommand> {
+    pub fn as_ws_subscribe_token_top_traders_command(&self) -> Option<&WsSubscribeTokenTopTradersCommand> {
         match self {
-            Self::WsSubscribeTokenTopTradersCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTokenTopTradersCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_token_top_traders_command(
-        self,
-    ) -> Option<WsSubscribeTokenTopTradersCommand> {
+    pub fn into_ws_subscribe_token_top_traders_command(self) -> Option<WsSubscribeTokenTopTradersCommand> {
         match self {
-            Self::WsSubscribeTokenTopTradersCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTokenTopTradersCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_token_migration_command(
-        &self,
-    ) -> Option<&WsSubscribeTokenMigrationCommand> {
+    pub fn as_ws_subscribe_token_migration_command(&self) -> Option<&WsSubscribeTokenMigrationCommand> {
         match self {
-            Self::WsSubscribeTokenMigrationCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTokenMigrationCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_token_migration_command(
-        self,
-    ) -> Option<WsSubscribeTokenMigrationCommand> {
+    pub fn into_ws_subscribe_token_migration_command(self) -> Option<WsSubscribeTokenMigrationCommand> {
         match self {
-            Self::WsSubscribeTokenMigrationCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTokenMigrationCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_token_chart_markers_command(
-        &self,
-    ) -> Option<&WsSubscribeTokenChartMarkersCommand> {
+    pub fn as_ws_subscribe_token_chart_markers_command(&self) -> Option<&WsSubscribeTokenChartMarkersCommand> {
         match self {
-            Self::WsSubscribeTokenChartMarkersCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTokenChartMarkersCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_token_chart_markers_command(
-        self,
-    ) -> Option<WsSubscribeTokenChartMarkersCommand> {
+    pub fn into_ws_subscribe_token_chart_markers_command(self) -> Option<WsSubscribeTokenChartMarkersCommand> {
         match self {
-            Self::WsSubscribeTokenChartMarkersCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTokenChartMarkersCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_token_feed_command(&self) -> Option<&WsSubscribeTokenFeedCommand> {
         match self {
-            Self::WsSubscribeTokenFeedCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTokenFeedCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_token_feed_command(self) -> Option<WsSubscribeTokenFeedCommand> {
         match self {
-            Self::WsSubscribeTokenFeedCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTokenFeedCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_token_all_command(&self) -> Option<&WsSubscribeTokenAllCommand> {
         match self {
-            Self::WsSubscribeTokenAllCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTokenAllCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_token_all_command(self) -> Option<WsSubscribeTokenAllCommand> {
         match self {
-            Self::WsSubscribeTokenAllCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeTokenAllCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_watchlist_all_command(&self) -> Option<&WsSubscribeWatchlistAllCommand> {
         match self {
-            Self::WsSubscribeWatchlistAllCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistAllCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_watchlist_all_command(self) -> Option<WsSubscribeWatchlistAllCommand> {
         match self {
-            Self::WsSubscribeWatchlistAllCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistAllCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_watchlist_callers_command(
-        &self,
-    ) -> Option<&WsSubscribeWatchlistCallersCommand> {
+    pub fn as_ws_subscribe_watchlist_callers_command(&self) -> Option<&WsSubscribeWatchlistCallersCommand> {
         match self {
-            Self::WsSubscribeWatchlistCallersCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistCallersCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_watchlist_callers_command(
-        self,
-    ) -> Option<WsSubscribeWatchlistCallersCommand> {
+    pub fn into_ws_subscribe_watchlist_callers_command(self) -> Option<WsSubscribeWatchlistCallersCommand> {
         match self {
-            Self::WsSubscribeWatchlistCallersCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistCallersCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_watchlist_callers_id_command(
-        &self,
-    ) -> Option<&WsSubscribeWatchlistCallersIdCommand> {
+    pub fn as_ws_subscribe_watchlist_callers_id_command(&self) -> Option<&WsSubscribeWatchlistCallersIdCommand> {
         match self {
-            Self::WsSubscribeWatchlistCallersIdCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistCallersIdCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_watchlist_callers_id_command(
-        self,
-    ) -> Option<WsSubscribeWatchlistCallersIdCommand> {
+    pub fn into_ws_subscribe_watchlist_callers_id_command(self) -> Option<WsSubscribeWatchlistCallersIdCommand> {
         match self {
-            Self::WsSubscribeWatchlistCallersIdCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistCallersIdCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_watchlist_integrations_command(
-        &self,
-    ) -> Option<&WsSubscribeWatchlistIntegrationsCommand> {
+    pub fn as_ws_subscribe_watchlist_integrations_command(&self) -> Option<&WsSubscribeWatchlistIntegrationsCommand> {
         match self {
-            Self::WsSubscribeWatchlistIntegrationsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistIntegrationsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_watchlist_integrations_command(
-        self,
-    ) -> Option<WsSubscribeWatchlistIntegrationsCommand> {
+    pub fn into_ws_subscribe_watchlist_integrations_command(self) -> Option<WsSubscribeWatchlistIntegrationsCommand> {
         match self {
-            Self::WsSubscribeWatchlistIntegrationsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistIntegrationsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_watchlist_integrations_id_command(
-        &self,
-    ) -> Option<&WsSubscribeWatchlistIntegrationsIdCommand> {
+    pub fn as_ws_subscribe_watchlist_integrations_id_command(&self) -> Option<&WsSubscribeWatchlistIntegrationsIdCommand> {
         match self {
-            Self::WsSubscribeWatchlistIntegrationsIdCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistIntegrationsIdCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_watchlist_integrations_id_command(
-        self,
-    ) -> Option<WsSubscribeWatchlistIntegrationsIdCommand> {
+    pub fn into_ws_subscribe_watchlist_integrations_id_command(self) -> Option<WsSubscribeWatchlistIntegrationsIdCommand> {
         match self {
-            Self::WsSubscribeWatchlistIntegrationsIdCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistIntegrationsIdCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_watchlist_integrations_id_caller_command(
-        &self,
-    ) -> Option<&WsSubscribeWatchlistIntegrationsIdCallerCommand> {
+    pub fn as_ws_subscribe_watchlist_integrations_id_caller_command(&self) -> Option<&WsSubscribeWatchlistIntegrationsIdCallerCommand> {
         match self {
-            Self::WsSubscribeWatchlistIntegrationsIdCallerCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistIntegrationsIdCallerCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_watchlist_integrations_id_caller_command(
-        self,
-    ) -> Option<WsSubscribeWatchlistIntegrationsIdCallerCommand> {
+    pub fn into_ws_subscribe_watchlist_integrations_id_caller_command(self) -> Option<WsSubscribeWatchlistIntegrationsIdCallerCommand> {
         match self {
-            Self::WsSubscribeWatchlistIntegrationsIdCallerCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistIntegrationsIdCallerCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_watchlist_lists_command(
-        &self,
-    ) -> Option<&WsSubscribeWatchlistListsCommand> {
+    pub fn as_ws_subscribe_watchlist_lists_command(&self) -> Option<&WsSubscribeWatchlistListsCommand> {
         match self {
-            Self::WsSubscribeWatchlistListsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistListsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_watchlist_lists_command(
-        self,
-    ) -> Option<WsSubscribeWatchlistListsCommand> {
+    pub fn into_ws_subscribe_watchlist_lists_command(self) -> Option<WsSubscribeWatchlistListsCommand> {
         match self {
-            Self::WsSubscribeWatchlistListsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistListsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_watchlist_lists_id_command(
-        &self,
-    ) -> Option<&WsSubscribeWatchlistListsIdCommand> {
+    pub fn as_ws_subscribe_watchlist_lists_id_command(&self) -> Option<&WsSubscribeWatchlistListsIdCommand> {
         match self {
-            Self::WsSubscribeWatchlistListsIdCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistListsIdCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_watchlist_lists_id_command(
-        self,
-    ) -> Option<WsSubscribeWatchlistListsIdCommand> {
+    pub fn into_ws_subscribe_watchlist_lists_id_command(self) -> Option<WsSubscribeWatchlistListsIdCommand> {
         match self {
-            Self::WsSubscribeWatchlistListsIdCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistListsIdCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_watchlist_wallets_command(
-        &self,
-    ) -> Option<&WsSubscribeWatchlistWalletsCommand> {
+    pub fn as_ws_subscribe_watchlist_wallets_command(&self) -> Option<&WsSubscribeWatchlistWalletsCommand> {
         match self {
-            Self::WsSubscribeWatchlistWalletsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistWalletsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_watchlist_wallets_command(
-        self,
-    ) -> Option<WsSubscribeWatchlistWalletsCommand> {
+    pub fn into_ws_subscribe_watchlist_wallets_command(self) -> Option<WsSubscribeWatchlistWalletsCommand> {
         match self {
-            Self::WsSubscribeWatchlistWalletsCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistWalletsCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_watchlist_wallets_id_command(
-        &self,
-    ) -> Option<&WsSubscribeWatchlistWalletsIdCommand> {
+    pub fn as_ws_subscribe_watchlist_wallets_id_command(&self) -> Option<&WsSubscribeWatchlistWalletsIdCommand> {
         match self {
-            Self::WsSubscribeWatchlistWalletsIdCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistWalletsIdCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_watchlist_wallets_id_command(
-        self,
-    ) -> Option<WsSubscribeWatchlistWalletsIdCommand> {
+    pub fn into_ws_subscribe_watchlist_wallets_id_command(self) -> Option<WsSubscribeWatchlistWalletsIdCommand> {
         match self {
-            Self::WsSubscribeWatchlistWalletsIdCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistWalletsIdCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_ws_subscribe_watchlist_tg_command(&self) -> Option<&WsSubscribeWatchlistTgCommand> {
         match self {
-            Self::WsSubscribeWatchlistTgCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistTgCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_ws_subscribe_watchlist_tg_command(self) -> Option<WsSubscribeWatchlistTgCommand> {
         match self {
-            Self::WsSubscribeWatchlistTgCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistTgCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_ws_subscribe_watchlist_tg_filter_command(
-        &self,
-    ) -> Option<&WsSubscribeWatchlistTgFilterCommand> {
+    pub fn as_ws_subscribe_watchlist_tg_filter_command(&self) -> Option<&WsSubscribeWatchlistTgFilterCommand> {
         match self {
-            Self::WsSubscribeWatchlistTgFilterCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistTgFilterCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_ws_subscribe_watchlist_tg_filter_command(
-        self,
-    ) -> Option<WsSubscribeWatchlistTgFilterCommand> {
+    pub fn into_ws_subscribe_watchlist_tg_filter_command(self) -> Option<WsSubscribeWatchlistTgFilterCommand> {
         match self {
-            Self::WsSubscribeWatchlistTgFilterCommand(value) => Some(value),
-            _ => None,
-        }
+                    Self::WsSubscribeWatchlistTgFilterCommand(value) => Some(value),
+                    _ => None,
+                }
     }
 }
 
 impl fmt::Display for WsSubscribeCommand {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::WsSubscribeUserPnlCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribePageTerminalCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribePageScannerCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribePageSearchCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribePageMemepoolCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribePageWatchlistCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribePageTradingCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribePageBotsCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribePageUserCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribePageWalletCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeTradesActiveCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeTradesCompletedCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeTradePresetsCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeUserSettingsCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeUserWalletsCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeUserProfileCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeReferralCodeCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeReferralCommissionsSummaryCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistTgLoginStatusCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistTgChatsCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistTgChatSendersCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistTgChatTopicsCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistSourcesAllCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistSourcesCallersCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistSourcesTgCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistSourcesListsCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistSourcesWalletsCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistRankingAllCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistRankingCallersCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistRankingTgCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistRankingListsCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistRankingWalletsCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistRankingIntegrationCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeUserFavouritesCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeBotsListCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeBotsStatsCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeBotsTradesActiveCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeBotsTradesCompletedCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeBotTradesActiveCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeBotTradesCompletedCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeBotsLogsCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeBotLogsCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeBotsBalanceChangesCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeBotBalanceChangesCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeTraderRankingCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeTraderOverviewCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeTradeQuoteCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeTraderSwapsCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeTraderTokenPnlCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeTraderTokenSwapsCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeTraderTokenPnlDetailCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeTwitterFeedCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeTwitterPersonalCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWalletsFeedCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWalletsPersonalCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWalletsThesisCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWalletsThesisPersonalCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeRingsFeedCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribePegPricesCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeScannerStatsCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeFeeEstimateCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeTokenDevTokensCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeTokenSafetyCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeScannerTokensCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeScannerTrenchesCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeScannerLookupCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeTokenCandleDefaultCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeTokenCandleCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeTokenPriceCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeTokenStatsCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeTokenSwapsCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeTokenHoldersCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeTokenTopTradersCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeTokenMigrationCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeTokenChartMarkersCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeTokenFeedCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeTokenAllCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistAllCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistCallersCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistCallersIdCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistIntegrationsCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistIntegrationsIdCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistIntegrationsIdCallerCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistListsCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistListsIdCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistWalletsCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistWalletsIdCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistTgCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WsSubscribeWatchlistTgFilterCommand(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
+            Self::WsSubscribeUserPnlCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribePageTerminalCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribePageScannerCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribePageSearchCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribePageMemepoolCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribePageWatchlistCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribePageTradingCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribePageBotsCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribePageUserCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribePageWalletCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeTradesActiveCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeTradesCompletedCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeTradePresetsCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeUserSettingsCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeUserWalletsCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeUserProfileCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeReferralCodeCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeReferralCommissionsSummaryCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistTgLoginStatusCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistTgChatsCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistTgChatSendersCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistTgChatTopicsCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistSourcesAllCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistSourcesCallersCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistSourcesTgCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistSourcesListsCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistSourcesWalletsCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistRankingAllCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistRankingCallersCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistRankingTgCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistRankingListsCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistRankingWalletsCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistRankingIntegrationCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeUserFavouritesCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeBotsListCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeBotsStatsCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeBotsTradesActiveCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeBotsTradesCompletedCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeBotTradesActiveCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeBotTradesCompletedCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeBotsLogsCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeBotLogsCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeBotsBalanceChangesCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeBotBalanceChangesCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeTraderRankingCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeTraderOverviewCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeTradeQuoteCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeTraderSwapsCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeTraderTokenPnlCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeTraderTokenSwapsCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeTraderTokenPnlDetailCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeTwitterFeedCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeTwitterPersonalCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWalletsFeedCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWalletsPersonalCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWalletsThesisCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWalletsThesisPersonalCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeRingsFeedCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribePegPricesCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeScannerStatsCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeFeeEstimateCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeTokenDevTokensCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeTokenSafetyCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeScannerTokensCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeScannerTrenchesCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeScannerLookupCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeTokenCandleDefaultCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeTokenCandleCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeTokenPriceCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeTokenStatsCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeTokenSwapsCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeTokenHoldersCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeTokenTopTradersCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeTokenMigrationCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeTokenChartMarkersCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeTokenFeedCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeTokenAllCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistAllCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistCallersCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistCallersIdCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistIntegrationsCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistIntegrationsIdCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistIntegrationsIdCallerCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistListsCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistListsIdCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistWalletsCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistWalletsIdCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistTgCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WsSubscribeWatchlistTgFilterCommand(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

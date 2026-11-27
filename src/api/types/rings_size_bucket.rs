@@ -44,15 +44,9 @@ impl RingsSizeBucketBuilder {
     /// - [`withdrawals`](RingsSizeBucketBuilder::withdrawals)
     pub fn build(self) -> Result<RingsSizeBucket, BuildError> {
         Ok(RingsSizeBucket {
-            deposits: self
-                .deposits
-                .ok_or_else(|| BuildError::missing_field("deposits"))?,
-            label: self
-                .label
-                .ok_or_else(|| BuildError::missing_field("label"))?,
-            withdrawals: self
-                .withdrawals
-                .ok_or_else(|| BuildError::missing_field("withdrawals"))?,
+            deposits: self.deposits.ok_or_else(|| BuildError::missing_field("deposits"))?,
+            label: self.label.ok_or_else(|| BuildError::missing_field("label"))?,
+            withdrawals: self.withdrawals.ok_or_else(|| BuildError::missing_field("withdrawals"))?,
         })
     }
 }

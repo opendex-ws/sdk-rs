@@ -90,18 +90,10 @@ impl FundingSummaryBuilder {
             attributed_origin: self.attributed_origin,
             attributed_source: self.attributed_source,
             coverage_start: self.coverage_start,
-            distinct_source_count: self
-                .distinct_source_count
-                .ok_or_else(|| BuildError::missing_field("distinct_source_count"))?,
-            first_funding: self
-                .first_funding
-                .ok_or_else(|| BuildError::missing_field("first_funding"))?,
-            latest_funding: self
-                .latest_funding
-                .ok_or_else(|| BuildError::missing_field("latest_funding"))?,
-            source_breakdown: self
-                .source_breakdown
-                .ok_or_else(|| BuildError::missing_field("source_breakdown"))?,
+            distinct_source_count: self.distinct_source_count.ok_or_else(|| BuildError::missing_field("distinct_source_count"))?,
+            first_funding: self.first_funding.ok_or_else(|| BuildError::missing_field("first_funding"))?,
+            latest_funding: self.latest_funding.ok_or_else(|| BuildError::missing_field("latest_funding"))?,
+            source_breakdown: self.source_breakdown.ok_or_else(|| BuildError::missing_field("source_breakdown"))?,
         })
     }
 }

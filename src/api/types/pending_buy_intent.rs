@@ -39,9 +39,7 @@ impl PendingBuyIntentBuilder {
     /// - [`pending_buy_core_fields`](PendingBuyIntentBuilder::pending_buy_core_fields)
     pub fn build(self) -> Result<PendingBuyIntent, BuildError> {
         Ok(PendingBuyIntent {
-            pending_buy_core_fields: self
-                .pending_buy_core_fields
-                .ok_or_else(|| BuildError::missing_field("pending_buy_core_fields"))?,
+            pending_buy_core_fields: self.pending_buy_core_fields.ok_or_else(|| BuildError::missing_field("pending_buy_core_fields"))?,
             pair_address: self.pair_address,
         })
     }

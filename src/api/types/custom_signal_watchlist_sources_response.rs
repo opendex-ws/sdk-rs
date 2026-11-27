@@ -49,13 +49,9 @@ impl CustomSignalWatchlistSourcesResponseBuilder {
     /// - [`sources`](CustomSignalWatchlistSourcesResponseBuilder::sources)
     pub fn build(self) -> Result<CustomSignalWatchlistSourcesResponse, BuildError> {
         Ok(CustomSignalWatchlistSourcesResponse {
-            cursor: self
-                .cursor
-                .ok_or_else(|| BuildError::missing_field("cursor"))?,
+            cursor: self.cursor.ok_or_else(|| BuildError::missing_field("cursor"))?,
             next_cursor: self.next_cursor,
-            sources: self
-                .sources
-                .ok_or_else(|| BuildError::missing_field("sources"))?,
+            sources: self.sources.ok_or_else(|| BuildError::missing_field("sources"))?,
         })
     }
 }

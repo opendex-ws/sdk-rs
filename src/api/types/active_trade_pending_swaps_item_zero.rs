@@ -47,12 +47,8 @@ impl ActiveTradePendingSwapsItemZeroBuilder {
     /// - [`side`](ActiveTradePendingSwapsItemZeroBuilder::side)
     pub fn build(self) -> Result<ActiveTradePendingSwapsItemZero, BuildError> {
         Ok(ActiveTradePendingSwapsItemZero {
-            pending_trade_swap_row_fields: self
-                .pending_trade_swap_row_fields
-                .ok_or_else(|| BuildError::missing_field("pending_trade_swap_row_fields"))?,
-            pending_buy_core_fields: self
-                .pending_buy_core_fields
-                .ok_or_else(|| BuildError::missing_field("pending_buy_core_fields"))?,
+            pending_trade_swap_row_fields: self.pending_trade_swap_row_fields.ok_or_else(|| BuildError::missing_field("pending_trade_swap_row_fields"))?,
+            pending_buy_core_fields: self.pending_buy_core_fields.ok_or_else(|| BuildError::missing_field("pending_buy_core_fields"))?,
             side: self.side.ok_or_else(|| BuildError::missing_field("side"))?,
         })
     }

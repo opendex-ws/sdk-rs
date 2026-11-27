@@ -30,9 +30,7 @@ impl SellExecutionDetailBuilder {
     /// - [`request`](SellExecutionDetailBuilder::request)
     pub fn build(self) -> Result<SellExecutionDetail, BuildError> {
         Ok(SellExecutionDetail {
-            request: self
-                .request
-                .ok_or_else(|| BuildError::missing_field("request"))?,
+            request: self.request.ok_or_else(|| BuildError::missing_field("request"))?,
         })
     }
 }

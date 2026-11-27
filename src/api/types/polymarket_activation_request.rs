@@ -37,10 +37,9 @@ impl PolymarketActivationRequestBuilder {
     /// - [`deposit_wallet`](PolymarketActivationRequestBuilder::deposit_wallet)
     pub fn build(self) -> Result<PolymarketActivationRequest, BuildError> {
         Ok(PolymarketActivationRequest {
-            deposit_wallet: self
-                .deposit_wallet
-                .ok_or_else(|| BuildError::missing_field("deposit_wallet"))?,
+            deposit_wallet: self.deposit_wallet.ok_or_else(|| BuildError::missing_field("deposit_wallet"))?,
             market_profile: self.market_profile,
         })
     }
 }
+

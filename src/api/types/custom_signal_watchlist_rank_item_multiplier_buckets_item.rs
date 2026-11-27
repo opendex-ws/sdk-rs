@@ -36,9 +36,7 @@ impl CustomSignalWatchlistRankItemMultiplierBucketsItemBuilder {
     /// - [`tier`](CustomSignalWatchlistRankItemMultiplierBucketsItemBuilder::tier)
     pub fn build(self) -> Result<CustomSignalWatchlistRankItemMultiplierBucketsItem, BuildError> {
         Ok(CustomSignalWatchlistRankItemMultiplierBucketsItem {
-            count: self
-                .count
-                .ok_or_else(|| BuildError::missing_field("count"))?,
+            count: self.count.ok_or_else(|| BuildError::missing_field("count"))?,
             tier: self.tier.ok_or_else(|| BuildError::missing_field("tier"))?,
         })
     }

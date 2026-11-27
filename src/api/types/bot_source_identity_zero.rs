@@ -21,10 +21,7 @@ pub struct BotSourceIdentityZeroBuilder {
 }
 
 impl BotSourceIdentityZeroBuilder {
-    pub fn bot_integration_source_identity_fields(
-        mut self,
-        value: BotIntegrationSourceIdentity,
-    ) -> Self {
+    pub fn bot_integration_source_identity_fields(mut self, value: BotIntegrationSourceIdentity) -> Self {
         self.bot_integration_source_identity_fields = Some(value);
         self
     }
@@ -40,14 +37,8 @@ impl BotSourceIdentityZeroBuilder {
     /// - [`r#type`](BotSourceIdentityZeroBuilder::r#type)
     pub fn build(self) -> Result<BotSourceIdentityZero, BuildError> {
         Ok(BotSourceIdentityZero {
-            bot_integration_source_identity_fields: self
-                .bot_integration_source_identity_fields
-                .ok_or_else(|| {
-                    BuildError::missing_field("bot_integration_source_identity_fields")
-                })?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            bot_integration_source_identity_fields: self.bot_integration_source_identity_fields.ok_or_else(|| BuildError::missing_field("bot_integration_source_identity_fields"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

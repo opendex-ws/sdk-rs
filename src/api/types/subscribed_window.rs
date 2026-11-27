@@ -73,9 +73,7 @@ impl SubscribedWindowBuilder {
             mode: self.mode.ok_or_else(|| BuildError::missing_field("mode"))?,
             start_cursor: self.start_cursor,
             view: self.view,
-            window_id: self
-                .window_id
-                .ok_or_else(|| BuildError::missing_field("window_id"))?,
+            window_id: self.window_id.ok_or_else(|| BuildError::missing_field("window_id"))?,
         })
     }
 }

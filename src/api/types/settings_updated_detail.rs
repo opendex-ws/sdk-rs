@@ -49,15 +49,9 @@ impl SettingsUpdatedDetailBuilder {
     /// - [`request`](SettingsUpdatedDetailBuilder::request)
     pub fn build(self) -> Result<SettingsUpdatedDetail, BuildError> {
         Ok(SettingsUpdatedDetail {
-            action: self
-                .action
-                .ok_or_else(|| BuildError::missing_field("action"))?,
-            applied_settings: self
-                .applied_settings
-                .ok_or_else(|| BuildError::missing_field("applied_settings"))?,
-            request: self
-                .request
-                .ok_or_else(|| BuildError::missing_field("request"))?,
+            action: self.action.ok_or_else(|| BuildError::missing_field("action"))?,
+            applied_settings: self.applied_settings.ok_or_else(|| BuildError::missing_field("applied_settings"))?,
+            request: self.request.ok_or_else(|| BuildError::missing_field("request"))?,
         })
     }
 }

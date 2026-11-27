@@ -37,12 +37,8 @@ impl BotSourceIdentityFiveBuilder {
     /// - [`r#type`](BotSourceIdentityFiveBuilder::r#type)
     pub fn build(self) -> Result<BotSourceIdentityFive, BuildError> {
         Ok(BotSourceIdentityFive {
-            thesis_source_identity_fields: self
-                .thesis_source_identity_fields
-                .ok_or_else(|| BuildError::missing_field("thesis_source_identity_fields"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            thesis_source_identity_fields: self.thesis_source_identity_fields.ok_or_else(|| BuildError::missing_field("thesis_source_identity_fields"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

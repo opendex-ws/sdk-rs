@@ -46,15 +46,9 @@ impl WatchlistSourceItemFourBuilder {
     /// - [`automation`](WatchlistSourceItemFourBuilder::automation)
     pub fn build(self) -> Result<WatchlistSourceItemFour, BuildError> {
         Ok(WatchlistSourceItemFour {
-            wallet_source_identity_fields: self
-                .wallet_source_identity_fields
-                .ok_or_else(|| BuildError::missing_field("wallet_source_identity_fields"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
-            automation: self
-                .automation
-                .ok_or_else(|| BuildError::missing_field("automation"))?,
+            wallet_source_identity_fields: self.wallet_source_identity_fields.ok_or_else(|| BuildError::missing_field("wallet_source_identity_fields"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
+            automation: self.automation.ok_or_else(|| BuildError::missing_field("automation"))?,
         })
     }
 }

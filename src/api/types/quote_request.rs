@@ -29,9 +29,8 @@ impl QuoteRequestBuilder {
     /// - [`amount`](QuoteRequestBuilder::amount)
     pub fn build(self) -> Result<QuoteRequest, BuildError> {
         Ok(QuoteRequest {
-            amount: self
-                .amount
-                .ok_or_else(|| BuildError::missing_field("amount"))?,
+            amount: self.amount.ok_or_else(|| BuildError::missing_field("amount"))?,
         })
     }
 }
+

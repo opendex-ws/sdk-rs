@@ -27,6 +27,8 @@ impl AffiliateWithdrawalRequestBuilder {
 
     /// Consumes the builder and constructs a [`AffiliateWithdrawalRequest`].
     pub fn build(self) -> Result<AffiliateWithdrawalRequest, BuildError> {
-        Ok(AffiliateWithdrawalRequest { chain: self.chain })
+        Ok(AffiliateWithdrawalRequest {
+            chain: self.chain,
+        })
     }
 }

@@ -28,9 +28,7 @@ impl RingsFunnelResponseBuilder {
     /// - [`steps`](RingsFunnelResponseBuilder::steps)
     pub fn build(self) -> Result<RingsFunnelResponse, BuildError> {
         Ok(RingsFunnelResponse {
-            steps: self
-                .steps
-                .ok_or_else(|| BuildError::missing_field("steps"))?,
+            steps: self.steps.ok_or_else(|| BuildError::missing_field("steps"))?,
         })
     }
 }

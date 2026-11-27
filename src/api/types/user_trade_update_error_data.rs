@@ -30,9 +30,7 @@ impl UserTradeUpdateErrorDataBuilder {
     /// - [`detail`](UserTradeUpdateErrorDataBuilder::detail)
     pub fn build(self) -> Result<UserTradeUpdateErrorData, BuildError> {
         Ok(UserTradeUpdateErrorData {
-            detail: self
-                .detail
-                .ok_or_else(|| BuildError::missing_field("detail"))?,
+            detail: self.detail.ok_or_else(|| BuildError::missing_field("detail"))?,
         })
     }
 }

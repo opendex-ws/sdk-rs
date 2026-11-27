@@ -29,9 +29,8 @@ impl MobileConnectInitRequestBuilder {
     /// - [`token`](MobileConnectInitRequestBuilder::token)
     pub fn build(self) -> Result<MobileConnectInitRequest, BuildError> {
         Ok(MobileConnectInitRequest {
-            token: self
-                .token
-                .ok_or_else(|| BuildError::missing_field("token"))?,
+            token: self.token.ok_or_else(|| BuildError::missing_field("token"))?,
         })
     }
 }
+

@@ -49,15 +49,9 @@ impl TokenEventMetaBuilder {
     /// - [`event_type`](TokenEventMetaBuilder::event_type)
     pub fn build(self) -> Result<TokenEventMeta, BuildError> {
         Ok(TokenEventMeta {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            event_type: self
-                .event_type
-                .ok_or_else(|| BuildError::missing_field("event_type"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            event_type: self.event_type.ok_or_else(|| BuildError::missing_field("event_type"))?,
         })
     }
 }

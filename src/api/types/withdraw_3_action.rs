@@ -44,15 +44,9 @@ impl Withdraw3ActionBuilder {
     /// - [`r#type`](Withdraw3ActionBuilder::r#type)
     pub fn build(self) -> Result<Withdraw3Action, BuildError> {
         Ok(Withdraw3Action {
-            amount: self
-                .amount
-                .ok_or_else(|| BuildError::missing_field("amount"))?,
-            destination: self
-                .destination
-                .ok_or_else(|| BuildError::missing_field("destination"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            amount: self.amount.ok_or_else(|| BuildError::missing_field("amount"))?,
+            destination: self.destination.ok_or_else(|| BuildError::missing_field("destination"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

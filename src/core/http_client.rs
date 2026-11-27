@@ -108,7 +108,10 @@ impl Stream for ByteStream {
 /// auth, retries, and TLS configuration.
 #[doc(hidden)]
 pub trait RequestExecutor: Send + Sync {
-    fn execute(&self, request: Request) -> BoxFuture<'_, Result<Response, reqwest::Error>>;
+    fn execute(
+        &self,
+        request: Request,
+    ) -> BoxFuture<'_, Result<Response, reqwest::Error>>;
 }
 
 /// Default executor that delegates to a `reqwest::Client`.
@@ -117,7 +120,10 @@ struct ReqwestExecutor {
 }
 
 impl RequestExecutor for ReqwestExecutor {
-    fn execute(&self, request: Request) -> BoxFuture<'_, Result<Response, reqwest::Error>> {
+    fn execute(
+        &self,
+        request: Request,
+    ) -> BoxFuture<'_, Result<Response, reqwest::Error>> {
         Box::pin(self.client.execute(request))
     }
 }
@@ -188,7 +194,10 @@ impl HttpClient {
     /// stack is expected to handle them. This prevents double-retry and
     /// double-auth when the SDK is embedded inside a CLI.
     #[doc(hidden)]
-    pub fn with_executor(executor: Arc<dyn RequestExecutor>, config: ClientConfig) -> Self {
+    pub fn with_executor(
+        executor: Arc<dyn RequestExecutor>,
+        config: ClientConfig,
+    ) -> Self {
         let client = Client::new();
         Self {
             client,
@@ -284,9 +293,9 @@ impl HttpClient {
 
     /// Execute a request with a pre-serialized JSON body.
     ///
-    /// Use this for endpoints whose generated model cannot preserve a decimal
-    /// token exactly (for example the legacy wallet-withdraw `amount`). It still
-    /// uses the client's auth, API key, custom headers, timeout, and retries.
+    /// Used for endpoints whose generated model cannot preserve a decimal
+    /// token exactly (for example the legacy wallet-withdraw amount). Auth,
+    /// API key, custom headers, timeout, and retries still apply.
     pub async fn execute_request_json_body<T>(
         &self,
         method: Method,
@@ -387,10 +396,7 @@ impl HttpClient {
 
         if let Some(key) = api_key {
             let header_value = key.to_string();
-            headers.insert(
-                "X-API-Key",
-                header_value.parse().map_err(|_| ApiError::InvalidHeader)?,
-            );
+            headers.insert("X-API-Key", header_value.parse().map_err(|_| ApiError::InvalidHeader)?);
         }
 
         // Apply bearer token - priority: request options > OAuth > config
@@ -477,8 +483,10 @@ impl HttpClient {
         }
 
         // Parse the token response
-        let token_response: OAuthTokenResponse =
-            response.json().await.map_err(ApiError::Network)?;
+        let token_response: OAuthTokenResponse = response
+            .json()
+            .await
+            .map_err(ApiError::Network)?;
 
         let expires_in = token_response.expires_in.unwrap_or(3600) as u64;
         Ok((token_response.access_token, expires_in))
@@ -529,10 +537,7 @@ impl HttpClient {
 
             match self.client.execute(cloned_request).await {
                 Ok(response) if response.status().is_success() => return Ok(response),
-                Ok(response)
-                    if attempt < max_retries
-                        && Self::is_retryable_status(response.status().as_u16()) =>
-                {
+                Ok(response) if attempt < max_retries && Self::is_retryable_status(response.status().as_u16()) => {
                     // Exponential backoff for retryable HTTP status codes
                     let delay = std::time::Duration::from_millis(100 * 2_u64.pow(attempt));
                     tokio::time::sleep(delay).await;
@@ -599,6 +604,7 @@ impl HttpClient {
             headers,
         })
     }
+
 
     /// Execute a request and return a streaming response (for large file downloads)
     ///
@@ -725,6 +731,7 @@ impl HttpClient {
 
         Ok(ByteStream::new(response))
     }
+
 }
 
 #[cfg(test)]

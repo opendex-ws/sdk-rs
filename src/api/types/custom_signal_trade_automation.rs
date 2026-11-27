@@ -40,9 +40,7 @@ impl CustomSignalTradeAutomationBuilder {
     pub fn build(self) -> Result<CustomSignalTradeAutomation, BuildError> {
         Ok(CustomSignalTradeAutomation {
             bots: self.bots.ok_or_else(|| BuildError::missing_field("bots"))?,
-            has_bot: self
-                .has_bot
-                .ok_or_else(|| BuildError::missing_field("has_bot"))?,
+            has_bot: self.has_bot.ok_or_else(|| BuildError::missing_field("has_bot"))?,
         })
     }
 }

@@ -39,12 +39,8 @@ impl ReferralChainFeeRateBuilder {
     /// - [`chain`](ReferralChainFeeRateBuilder::chain)
     pub fn build(self) -> Result<ReferralChainFeeRate, BuildError> {
         Ok(ReferralChainFeeRate {
-            fee_rate_response_fields: self
-                .fee_rate_response_fields
-                .ok_or_else(|| BuildError::missing_field("fee_rate_response_fields"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            fee_rate_response_fields: self.fee_rate_response_fields.ok_or_else(|| BuildError::missing_field("fee_rate_response_fields"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
         })
     }
 }

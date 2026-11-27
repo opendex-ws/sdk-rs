@@ -30,9 +30,7 @@ impl TokenMultiResponseBuilder {
     /// - [`tokens`](TokenMultiResponseBuilder::tokens)
     pub fn build(self) -> Result<TokenMultiResponse, BuildError> {
         Ok(TokenMultiResponse {
-            tokens: self
-                .tokens
-                .ok_or_else(|| BuildError::missing_field("tokens"))?,
+            tokens: self.tokens.ok_or_else(|| BuildError::missing_field("tokens"))?,
         })
     }
 }

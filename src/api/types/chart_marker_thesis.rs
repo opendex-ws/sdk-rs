@@ -121,26 +121,16 @@ impl ChartMarkerThesisBuilder {
     /// - [`timestamp_str`](ChartMarkerThesisBuilder::timestamp_str)
     pub fn build(self) -> Result<ChartMarkerThesis, BuildError> {
         Ok(ChartMarkerThesis {
-            age_seconds: self
-                .age_seconds
-                .ok_or_else(|| BuildError::missing_field("age_seconds"))?,
+            age_seconds: self.age_seconds.ok_or_else(|| BuildError::missing_field("age_seconds"))?,
             author_wallet: self.author_wallet,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             labels: self.labels,
-            likes: self
-                .likes
-                .ok_or_else(|| BuildError::missing_field("likes"))?,
+            likes: self.likes.ok_or_else(|| BuildError::missing_field("likes"))?,
             market_cap_usd: self.market_cap_usd,
-            source: self
-                .source
-                .ok_or_else(|| BuildError::missing_field("source"))?,
+            source: self.source.ok_or_else(|| BuildError::missing_field("source"))?,
             text: self.text.ok_or_else(|| BuildError::missing_field("text"))?,
-            timestamp: self
-                .timestamp
-                .ok_or_else(|| BuildError::missing_field("timestamp"))?,
-            timestamp_str: self
-                .timestamp_str
-                .ok_or_else(|| BuildError::missing_field("timestamp_str"))?,
+            timestamp: self.timestamp.ok_or_else(|| BuildError::missing_field("timestamp"))?,
+            timestamp_str: self.timestamp_str.ok_or_else(|| BuildError::missing_field("timestamp_str"))?,
         })
     }
 }

@@ -37,10 +37,7 @@ impl CustomSignalGeneratedStringSchemaBuilder {
         self
     }
 
-    pub fn x_opendex_normalization(
-        mut self,
-        value: CustomSignalGeneratedStringSchemaXOpendexNormalization,
-    ) -> Self {
+    pub fn x_opendex_normalization(mut self, value: CustomSignalGeneratedStringSchemaXOpendexNormalization) -> Self {
         self.x_opendex_normalization = Some(value);
         self
     }
@@ -58,18 +55,10 @@ impl CustomSignalGeneratedStringSchemaBuilder {
     /// - [`x_opendex_normalized_max_length`](CustomSignalGeneratedStringSchemaBuilder::x_opendex_normalized_max_length)
     pub fn build(self) -> Result<CustomSignalGeneratedStringSchema, BuildError> {
         Ok(CustomSignalGeneratedStringSchema {
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
-            min_length: self
-                .min_length
-                .ok_or_else(|| BuildError::missing_field("min_length"))?,
-            x_opendex_normalization: self
-                .x_opendex_normalization
-                .ok_or_else(|| BuildError::missing_field("x_opendex_normalization"))?,
-            x_opendex_normalized_max_length: self
-                .x_opendex_normalized_max_length
-                .ok_or_else(|| BuildError::missing_field("x_opendex_normalized_max_length"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
+            min_length: self.min_length.ok_or_else(|| BuildError::missing_field("min_length"))?,
+            x_opendex_normalization: self.x_opendex_normalization.ok_or_else(|| BuildError::missing_field("x_opendex_normalization"))?,
+            x_opendex_normalized_max_length: self.x_opendex_normalized_max_length.ok_or_else(|| BuildError::missing_field("x_opendex_normalized_max_length"))?,
         })
     }
 }

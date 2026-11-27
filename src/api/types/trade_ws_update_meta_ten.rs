@@ -39,12 +39,8 @@ impl TradeWsUpdateMetaTenBuilder {
     /// - [`trade_update`](TradeWsUpdateMetaTenBuilder::trade_update)
     pub fn build(self) -> Result<TradeWsUpdateMetaTen, BuildError> {
         Ok(TradeWsUpdateMetaTen {
-            trade_ws_meta_fields_fields: self
-                .trade_ws_meta_fields_fields
-                .ok_or_else(|| BuildError::missing_field("trade_ws_meta_fields_fields"))?,
-            trade_update: self
-                .trade_update
-                .ok_or_else(|| BuildError::missing_field("trade_update"))?,
+            trade_ws_meta_fields_fields: self.trade_ws_meta_fields_fields.ok_or_else(|| BuildError::missing_field("trade_ws_meta_fields_fields"))?,
+            trade_update: self.trade_update.ok_or_else(|| BuildError::missing_field("trade_update"))?,
         })
     }
 }

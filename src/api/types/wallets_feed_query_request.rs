@@ -130,20 +130,12 @@ impl WalletsFeedQueryRequestBuilder {
     /// - [`unlabeled_fomo_chains`](WalletsFeedQueryRequestBuilder::unlabeled_fomo_chains)
     pub fn build(self) -> Result<WalletsFeedQueryRequest, BuildError> {
         Ok(WalletsFeedQueryRequest {
-            labels: self
-                .labels
-                .ok_or_else(|| BuildError::missing_field("labels"))?,
-            sources: self
-                .sources
-                .ok_or_else(|| BuildError::missing_field("sources"))?,
-            wallets: self
-                .wallets
-                .ok_or_else(|| BuildError::missing_field("wallets"))?,
+            labels: self.labels.ok_or_else(|| BuildError::missing_field("labels"))?,
+            sources: self.sources.ok_or_else(|| BuildError::missing_field("sources"))?,
+            wallets: self.wallets.ok_or_else(|| BuildError::missing_field("wallets"))?,
             curated: self.curated,
             chain: self.chain,
-            unlabeled_fomo_chains: self
-                .unlabeled_fomo_chains
-                .ok_or_else(|| BuildError::missing_field("unlabeled_fomo_chains"))?,
+            unlabeled_fomo_chains: self.unlabeled_fomo_chains.ok_or_else(|| BuildError::missing_field("unlabeled_fomo_chains"))?,
             minutes: self.minutes,
             min_usd: self.min_usd,
             max_usd: self.max_usd,
@@ -152,3 +144,4 @@ impl WalletsFeedQueryRequestBuilder {
         })
     }
 }
+

@@ -71,15 +71,9 @@ impl CustomSignalGeneratedNumberSchemaBuilder {
     /// - [`x_opendex_max_fractional_digits`](CustomSignalGeneratedNumberSchemaBuilder::x_opendex_max_fractional_digits)
     pub fn build(self) -> Result<CustomSignalGeneratedNumberSchema, BuildError> {
         Ok(CustomSignalGeneratedNumberSchema {
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
-            x_opendex_max_integer_digits: self
-                .x_opendex_max_integer_digits
-                .ok_or_else(|| BuildError::missing_field("x_opendex_max_integer_digits"))?,
-            x_opendex_max_fractional_digits: self
-                .x_opendex_max_fractional_digits
-                .ok_or_else(|| BuildError::missing_field("x_opendex_max_fractional_digits"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
+            x_opendex_max_integer_digits: self.x_opendex_max_integer_digits.ok_or_else(|| BuildError::missing_field("x_opendex_max_integer_digits"))?,
+            x_opendex_max_fractional_digits: self.x_opendex_max_fractional_digits.ok_or_else(|| BuildError::missing_field("x_opendex_max_fractional_digits"))?,
             minimum: self.minimum,
             maximum: self.maximum,
             multiple_of: self.multiple_of,

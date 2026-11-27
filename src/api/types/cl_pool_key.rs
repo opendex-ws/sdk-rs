@@ -39,12 +39,8 @@ impl ClPoolKeyBuilder {
     /// - [`fee_model`](ClPoolKeyBuilder::fee_model)
     pub fn build(self) -> Result<ClPoolKey, BuildError> {
         Ok(ClPoolKey {
-            factory_key: self
-                .factory_key
-                .ok_or_else(|| BuildError::missing_field("factory_key"))?,
-            fee_model: self
-                .fee_model
-                .ok_or_else(|| BuildError::missing_field("fee_model"))?,
+            factory_key: self.factory_key.ok_or_else(|| BuildError::missing_field("factory_key"))?,
+            fee_model: self.fee_model.ok_or_else(|| BuildError::missing_field("fee_model"))?,
         })
     }
 }

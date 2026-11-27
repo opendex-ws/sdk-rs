@@ -36,12 +36,8 @@ impl CustomSignalIntegrationsResponseBuilder {
     /// - [`integrations`](CustomSignalIntegrationsResponseBuilder::integrations)
     pub fn build(self) -> Result<CustomSignalIntegrationsResponse, BuildError> {
         Ok(CustomSignalIntegrationsResponse {
-            enabled: self
-                .enabled
-                .ok_or_else(|| BuildError::missing_field("enabled"))?,
-            integrations: self
-                .integrations
-                .ok_or_else(|| BuildError::missing_field("integrations"))?,
+            enabled: self.enabled.ok_or_else(|| BuildError::missing_field("enabled"))?,
+            integrations: self.integrations.ok_or_else(|| BuildError::missing_field("integrations"))?,
         })
     }
 }

@@ -50,15 +50,9 @@ impl TradeMetTargetBuilder {
     /// - [`swap_ids`](TradeMetTargetBuilder::swap_ids)
     pub fn build(self) -> Result<TradeMetTarget, BuildError> {
         Ok(TradeMetTarget {
-            trade_target_fields: self
-                .trade_target_fields
-                .ok_or_else(|| BuildError::missing_field("trade_target_fields"))?,
-            met_at: self
-                .met_at
-                .ok_or_else(|| BuildError::missing_field("met_at"))?,
-            swap_ids: self
-                .swap_ids
-                .ok_or_else(|| BuildError::missing_field("swap_ids"))?,
+            trade_target_fields: self.trade_target_fields.ok_or_else(|| BuildError::missing_field("trade_target_fields"))?,
+            met_at: self.met_at.ok_or_else(|| BuildError::missing_field("met_at"))?,
+            swap_ids: self.swap_ids.ok_or_else(|| BuildError::missing_field("swap_ids"))?,
         })
     }
 }

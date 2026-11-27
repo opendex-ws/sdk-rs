@@ -48,15 +48,9 @@ impl BuyExecutionBuilder {
     /// - [`swap_ids`](BuyExecutionBuilder::swap_ids)
     pub fn build(self) -> Result<BuyExecution, BuildError> {
         Ok(BuyExecution {
-            action: self
-                .action
-                .ok_or_else(|| BuildError::missing_field("action"))?,
-            detail: self
-                .detail
-                .ok_or_else(|| BuildError::missing_field("detail"))?,
-            swap_ids: self
-                .swap_ids
-                .ok_or_else(|| BuildError::missing_field("swap_ids"))?,
+            action: self.action.ok_or_else(|| BuildError::missing_field("action"))?,
+            detail: self.detail.ok_or_else(|| BuildError::missing_field("detail"))?,
+            swap_ids: self.swap_ids.ok_or_else(|| BuildError::missing_field("swap_ids"))?,
         })
     }
 }

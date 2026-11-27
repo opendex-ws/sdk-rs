@@ -93,10 +93,10 @@ pub struct TokenPairMarket {
     /// Total trading volume for this pair over the last 24 hours, in USD.
     #[serde(rename = "volume24hUsd")]
     #[serde(with = "crate::core::number_serializers")]
-    pub volume24h_usd: f64,
+    pub volume_24_h_usd: f64,
     /// Exact decimal string for `volume24hUsd`.
     #[serde(rename = "volume24hUsdStr")]
-    pub volume24h_usd_str: String,
+    pub volume_24_h_usd_str: String,
 }
 
 impl TokenPairMarket {
@@ -135,8 +135,8 @@ pub struct TokenPairMarketBuilder {
     quote_token_address: Option<String>,
     quote_token_decimals: Option<i64>,
     quote_token_symbol: Option<String>,
-    volume24h_usd: Option<f64>,
-    volume24h_usd_str: Option<String>,
+    volume_24_h_usd: Option<f64>,
+    volume_24_h_usd_str: Option<String>,
 }
 
 impl TokenPairMarketBuilder {
@@ -275,13 +275,13 @@ impl TokenPairMarketBuilder {
         self
     }
 
-    pub fn volume24h_usd(mut self, value: f64) -> Self {
-        self.volume24h_usd = Some(value);
+    pub fn volume_24_h_usd(mut self, value: f64) -> Self {
+        self.volume_24_h_usd = Some(value);
         self
     }
 
-    pub fn volume24h_usd_str(mut self, value: impl Into<String>) -> Self {
-        self.volume24h_usd_str = Some(value.into());
+    pub fn volume_24_h_usd_str(mut self, value: impl Into<String>) -> Self {
+        self.volume_24_h_usd_str = Some(value.into());
         self
     }
 
@@ -309,87 +309,39 @@ impl TokenPairMarketBuilder {
     /// - [`quote_token_address`](TokenPairMarketBuilder::quote_token_address)
     /// - [`quote_token_decimals`](TokenPairMarketBuilder::quote_token_decimals)
     /// - [`quote_token_symbol`](TokenPairMarketBuilder::quote_token_symbol)
-    /// - [`volume24h_usd`](TokenPairMarketBuilder::volume24h_usd)
-    /// - [`volume24h_usd_str`](TokenPairMarketBuilder::volume24h_usd_str)
+    /// - [`volume_24_h_usd`](TokenPairMarketBuilder::volume_24_h_usd)
+    /// - [`volume_24_h_usd_str`](TokenPairMarketBuilder::volume_24_h_usd_str)
     pub fn build(self) -> Result<TokenPairMarket, BuildError> {
         Ok(TokenPairMarket {
-            platform_info_fields: self
-                .platform_info_fields
-                .ok_or_else(|| BuildError::missing_field("platform_info_fields"))?,
-            base_token_address: self
-                .base_token_address
-                .ok_or_else(|| BuildError::missing_field("base_token_address"))?,
-            base_token_decimals: self
-                .base_token_decimals
-                .ok_or_else(|| BuildError::missing_field("base_token_decimals"))?,
-            base_token_name: self
-                .base_token_name
-                .ok_or_else(|| BuildError::missing_field("base_token_name"))?,
-            base_token_symbol: self
-                .base_token_symbol
-                .ok_or_else(|| BuildError::missing_field("base_token_symbol"))?,
+            platform_info_fields: self.platform_info_fields.ok_or_else(|| BuildError::missing_field("platform_info_fields"))?,
+            base_token_address: self.base_token_address.ok_or_else(|| BuildError::missing_field("base_token_address"))?,
+            base_token_decimals: self.base_token_decimals.ok_or_else(|| BuildError::missing_field("base_token_decimals"))?,
+            base_token_name: self.base_token_name.ok_or_else(|| BuildError::missing_field("base_token_name"))?,
+            base_token_symbol: self.base_token_symbol.ok_or_else(|| BuildError::missing_field("base_token_symbol"))?,
             capability: self.capability,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
             correction_version: self.correction_version,
-            created_at_age_seconds: self
-                .created_at_age_seconds
-                .ok_or_else(|| BuildError::missing_field("created_at_age_seconds"))?,
-            created_at_timestamp: self
-                .created_at_timestamp
-                .ok_or_else(|| BuildError::missing_field("created_at_timestamp"))?,
-            created_at_timestamp_str: self
-                .created_at_timestamp_str
-                .ok_or_else(|| BuildError::missing_field("created_at_timestamp_str"))?,
+            created_at_age_seconds: self.created_at_age_seconds.ok_or_else(|| BuildError::missing_field("created_at_age_seconds"))?,
+            created_at_timestamp: self.created_at_timestamp.ok_or_else(|| BuildError::missing_field("created_at_timestamp"))?,
+            created_at_timestamp_str: self.created_at_timestamp_str.ok_or_else(|| BuildError::missing_field("created_at_timestamp_str"))?,
             execution_protocol: self.execution_protocol,
-            is_best_pair: self
-                .is_best_pair
-                .ok_or_else(|| BuildError::missing_field("is_best_pair"))?,
+            is_best_pair: self.is_best_pair.ok_or_else(|| BuildError::missing_field("is_best_pair"))?,
             launch_origin: self.launch_origin,
-            liquidity_native: self
-                .liquidity_native
-                .ok_or_else(|| BuildError::missing_field("liquidity_native"))?,
-            liquidity_native_str: self
-                .liquidity_native_str
-                .ok_or_else(|| BuildError::missing_field("liquidity_native_str"))?,
-            liquidity_usd: self
-                .liquidity_usd
-                .ok_or_else(|| BuildError::missing_field("liquidity_usd"))?,
-            liquidity_usd_str: self
-                .liquidity_usd_str
-                .ok_or_else(|| BuildError::missing_field("liquidity_usd_str"))?,
-            pair_address: self
-                .pair_address
-                .ok_or_else(|| BuildError::missing_field("pair_address"))?,
+            liquidity_native: self.liquidity_native.ok_or_else(|| BuildError::missing_field("liquidity_native"))?,
+            liquidity_native_str: self.liquidity_native_str.ok_or_else(|| BuildError::missing_field("liquidity_native_str"))?,
+            liquidity_usd: self.liquidity_usd.ok_or_else(|| BuildError::missing_field("liquidity_usd"))?,
+            liquidity_usd_str: self.liquidity_usd_str.ok_or_else(|| BuildError::missing_field("liquidity_usd_str"))?,
+            pair_address: self.pair_address.ok_or_else(|| BuildError::missing_field("pair_address"))?,
             pool_assessment: self.pool_assessment,
-            price_native: self
-                .price_native
-                .ok_or_else(|| BuildError::missing_field("price_native"))?,
-            price_native_str: self
-                .price_native_str
-                .ok_or_else(|| BuildError::missing_field("price_native_str"))?,
-            price_usd: self
-                .price_usd
-                .ok_or_else(|| BuildError::missing_field("price_usd"))?,
-            price_usd_str: self
-                .price_usd_str
-                .ok_or_else(|| BuildError::missing_field("price_usd_str"))?,
-            quote_token_address: self
-                .quote_token_address
-                .ok_or_else(|| BuildError::missing_field("quote_token_address"))?,
-            quote_token_decimals: self
-                .quote_token_decimals
-                .ok_or_else(|| BuildError::missing_field("quote_token_decimals"))?,
-            quote_token_symbol: self
-                .quote_token_symbol
-                .ok_or_else(|| BuildError::missing_field("quote_token_symbol"))?,
-            volume24h_usd: self
-                .volume24h_usd
-                .ok_or_else(|| BuildError::missing_field("volume24h_usd"))?,
-            volume24h_usd_str: self
-                .volume24h_usd_str
-                .ok_or_else(|| BuildError::missing_field("volume24h_usd_str"))?,
+            price_native: self.price_native.ok_or_else(|| BuildError::missing_field("price_native"))?,
+            price_native_str: self.price_native_str.ok_or_else(|| BuildError::missing_field("price_native_str"))?,
+            price_usd: self.price_usd.ok_or_else(|| BuildError::missing_field("price_usd"))?,
+            price_usd_str: self.price_usd_str.ok_or_else(|| BuildError::missing_field("price_usd_str"))?,
+            quote_token_address: self.quote_token_address.ok_or_else(|| BuildError::missing_field("quote_token_address"))?,
+            quote_token_decimals: self.quote_token_decimals.ok_or_else(|| BuildError::missing_field("quote_token_decimals"))?,
+            quote_token_symbol: self.quote_token_symbol.ok_or_else(|| BuildError::missing_field("quote_token_symbol"))?,
+            volume_24_h_usd: self.volume_24_h_usd.ok_or_else(|| BuildError::missing_field("volume_24_h_usd"))?,
+            volume_24_h_usd_str: self.volume_24_h_usd_str.ok_or_else(|| BuildError::missing_field("volume_24_h_usd_str"))?,
         })
     }
 }

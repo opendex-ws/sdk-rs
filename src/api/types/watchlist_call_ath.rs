@@ -116,33 +116,15 @@ impl WatchlistCallAthBuilder {
     /// - [`ath_price_usd_str`](WatchlistCallAthBuilder::ath_price_usd_str)
     pub fn build(self) -> Result<WatchlistCallAth, BuildError> {
         Ok(WatchlistCallAth {
-            ath_market_cap_native: self
-                .ath_market_cap_native
-                .ok_or_else(|| BuildError::missing_field("ath_market_cap_native"))?,
-            ath_market_cap_native_str: self
-                .ath_market_cap_native_str
-                .ok_or_else(|| BuildError::missing_field("ath_market_cap_native_str"))?,
-            ath_market_cap_usd: self
-                .ath_market_cap_usd
-                .ok_or_else(|| BuildError::missing_field("ath_market_cap_usd"))?,
-            ath_market_cap_usd_str: self
-                .ath_market_cap_usd_str
-                .ok_or_else(|| BuildError::missing_field("ath_market_cap_usd_str"))?,
-            ath_multiplier: self
-                .ath_multiplier
-                .ok_or_else(|| BuildError::missing_field("ath_multiplier"))?,
-            ath_price_native: self
-                .ath_price_native
-                .ok_or_else(|| BuildError::missing_field("ath_price_native"))?,
-            ath_price_native_str: self
-                .ath_price_native_str
-                .ok_or_else(|| BuildError::missing_field("ath_price_native_str"))?,
-            ath_price_usd: self
-                .ath_price_usd
-                .ok_or_else(|| BuildError::missing_field("ath_price_usd"))?,
-            ath_price_usd_str: self
-                .ath_price_usd_str
-                .ok_or_else(|| BuildError::missing_field("ath_price_usd_str"))?,
+            ath_market_cap_native: self.ath_market_cap_native.ok_or_else(|| BuildError::missing_field("ath_market_cap_native"))?,
+            ath_market_cap_native_str: self.ath_market_cap_native_str.ok_or_else(|| BuildError::missing_field("ath_market_cap_native_str"))?,
+            ath_market_cap_usd: self.ath_market_cap_usd.ok_or_else(|| BuildError::missing_field("ath_market_cap_usd"))?,
+            ath_market_cap_usd_str: self.ath_market_cap_usd_str.ok_or_else(|| BuildError::missing_field("ath_market_cap_usd_str"))?,
+            ath_multiplier: self.ath_multiplier.ok_or_else(|| BuildError::missing_field("ath_multiplier"))?,
+            ath_price_native: self.ath_price_native.ok_or_else(|| BuildError::missing_field("ath_price_native"))?,
+            ath_price_native_str: self.ath_price_native_str.ok_or_else(|| BuildError::missing_field("ath_price_native_str"))?,
+            ath_price_usd: self.ath_price_usd.ok_or_else(|| BuildError::missing_field("ath_price_usd"))?,
+            ath_price_usd_str: self.ath_price_usd_str.ok_or_else(|| BuildError::missing_field("ath_price_usd_str"))?,
         })
     }
 }

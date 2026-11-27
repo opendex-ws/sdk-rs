@@ -127,38 +127,18 @@ impl WsUserTransferBuilder {
     /// - [`usd_value`](WsUserTransferBuilder::usd_value)
     pub fn build(self) -> Result<WsUserTransfer, BuildError> {
         Ok(WsUserTransfer {
-            block_number: self
-                .block_number
-                .ok_or_else(|| BuildError::missing_field("block_number"))?,
-            chain_id: self
-                .chain_id
-                .ok_or_else(|| BuildError::missing_field("chain_id"))?,
-            created_at: self
-                .created_at
-                .ok_or_else(|| BuildError::missing_field("created_at"))?,
+            block_number: self.block_number.ok_or_else(|| BuildError::missing_field("block_number"))?,
+            chain_id: self.chain_id.ok_or_else(|| BuildError::missing_field("chain_id"))?,
+            created_at: self.created_at.ok_or_else(|| BuildError::missing_field("created_at"))?,
             from: self.from.ok_or_else(|| BuildError::missing_field("from"))?,
-            idempotency_key: self
-                .idempotency_key
-                .ok_or_else(|| BuildError::missing_field("idempotency_key"))?,
-            log_index: self
-                .log_index
-                .ok_or_else(|| BuildError::missing_field("log_index"))?,
-            processed_at: self
-                .processed_at
-                .ok_or_else(|| BuildError::missing_field("processed_at"))?,
+            idempotency_key: self.idempotency_key.ok_or_else(|| BuildError::missing_field("idempotency_key"))?,
+            log_index: self.log_index.ok_or_else(|| BuildError::missing_field("log_index"))?,
+            processed_at: self.processed_at.ok_or_else(|| BuildError::missing_field("processed_at"))?,
             to: self.to.ok_or_else(|| BuildError::missing_field("to"))?,
-            token_address: self
-                .token_address
-                .ok_or_else(|| BuildError::missing_field("token_address"))?,
-            token_raw_amount: self
-                .token_raw_amount
-                .ok_or_else(|| BuildError::missing_field("token_raw_amount"))?,
-            tx_hash: self
-                .tx_hash
-                .ok_or_else(|| BuildError::missing_field("tx_hash"))?,
-            usd_value: self
-                .usd_value
-                .ok_or_else(|| BuildError::missing_field("usd_value"))?,
+            token_address: self.token_address.ok_or_else(|| BuildError::missing_field("token_address"))?,
+            token_raw_amount: self.token_raw_amount.ok_or_else(|| BuildError::missing_field("token_raw_amount"))?,
+            tx_hash: self.tx_hash.ok_or_else(|| BuildError::missing_field("tx_hash"))?,
+            usd_value: self.usd_value.ok_or_else(|| BuildError::missing_field("usd_value"))?,
         })
     }
 }

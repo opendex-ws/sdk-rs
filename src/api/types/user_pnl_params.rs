@@ -28,9 +28,7 @@ impl UserPnlParamsBuilder {
     /// - [`range`](UserPnlParamsBuilder::range)
     pub fn build(self) -> Result<UserPnlParams, BuildError> {
         Ok(UserPnlParams {
-            range: self
-                .range
-                .ok_or_else(|| BuildError::missing_field("range"))?,
+            range: self.range.ok_or_else(|| BuildError::missing_field("range"))?,
         })
     }
 }

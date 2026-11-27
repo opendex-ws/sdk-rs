@@ -163,52 +163,22 @@ impl PolymarketWalletBuilder {
     /// - [`wallet`](PolymarketWalletBuilder::wallet)
     pub fn build(self) -> Result<PolymarketWallet, BuildError> {
         Ok(PolymarketWallet {
-            activation_state: self
-                .activation_state
-                .ok_or_else(|| BuildError::missing_field("activation_state"))?,
-            approved: self
-                .approved
-                .ok_or_else(|| BuildError::missing_field("approved"))?,
-            blocked: self
-                .blocked
-                .ok_or_else(|| BuildError::missing_field("blocked"))?,
-            buy_approved: self
-                .buy_approved
-                .ok_or_else(|| BuildError::missing_field("buy_approved"))?,
-            deployed: self
-                .deployed
-                .ok_or_else(|| BuildError::missing_field("deployed"))?,
-            deposit_wallet: self
-                .deposit_wallet
-                .ok_or_else(|| BuildError::missing_field("deposit_wallet"))?,
-            failed: self
-                .failed
-                .ok_or_else(|| BuildError::missing_field("failed"))?,
-            funder: self
-                .funder
-                .ok_or_else(|| BuildError::missing_field("funder"))?,
+            activation_state: self.activation_state.ok_or_else(|| BuildError::missing_field("activation_state"))?,
+            approved: self.approved.ok_or_else(|| BuildError::missing_field("approved"))?,
+            blocked: self.blocked.ok_or_else(|| BuildError::missing_field("blocked"))?,
+            buy_approved: self.buy_approved.ok_or_else(|| BuildError::missing_field("buy_approved"))?,
+            deployed: self.deployed.ok_or_else(|| BuildError::missing_field("deployed"))?,
+            deposit_wallet: self.deposit_wallet.ok_or_else(|| BuildError::missing_field("deposit_wallet"))?,
+            failed: self.failed.ok_or_else(|| BuildError::missing_field("failed"))?,
+            funder: self.funder.ok_or_else(|| BuildError::missing_field("funder"))?,
             legacy_wallet: self.legacy_wallet,
-            live_money_enabled: self
-                .live_money_enabled
-                .ok_or_else(|| BuildError::missing_field("live_money_enabled"))?,
-            org_id: self
-                .org_id
-                .ok_or_else(|| BuildError::missing_field("org_id"))?,
-            phase: self
-                .phase
-                .ok_or_else(|| BuildError::missing_field("phase"))?,
-            sell_approved: self
-                .sell_approved
-                .ok_or_else(|| BuildError::missing_field("sell_approved"))?,
-            trading_ready: self
-                .trading_ready
-                .ok_or_else(|| BuildError::missing_field("trading_ready"))?,
-            user_id: self
-                .user_id
-                .ok_or_else(|| BuildError::missing_field("user_id"))?,
-            wallet: self
-                .wallet
-                .ok_or_else(|| BuildError::missing_field("wallet"))?,
+            live_money_enabled: self.live_money_enabled.ok_or_else(|| BuildError::missing_field("live_money_enabled"))?,
+            org_id: self.org_id.ok_or_else(|| BuildError::missing_field("org_id"))?,
+            phase: self.phase.ok_or_else(|| BuildError::missing_field("phase"))?,
+            sell_approved: self.sell_approved.ok_or_else(|| BuildError::missing_field("sell_approved"))?,
+            trading_ready: self.trading_ready.ok_or_else(|| BuildError::missing_field("trading_ready"))?,
+            user_id: self.user_id.ok_or_else(|| BuildError::missing_field("user_id"))?,
+            wallet: self.wallet.ok_or_else(|| BuildError::missing_field("wallet"))?,
         })
     }
 }

@@ -48,15 +48,9 @@ impl CustomSignalSchemaResponseBuilder {
     /// - [`revision`](CustomSignalSchemaResponseBuilder::revision)
     pub fn build(self) -> Result<CustomSignalSchemaResponse, BuildError> {
         Ok(CustomSignalSchemaResponse {
-            fields: self
-                .fields
-                .ok_or_else(|| BuildError::missing_field("fields"))?,
-            json_schema: self
-                .json_schema
-                .ok_or_else(|| BuildError::missing_field("json_schema"))?,
-            revision: self
-                .revision
-                .ok_or_else(|| BuildError::missing_field("revision"))?,
+            fields: self.fields.ok_or_else(|| BuildError::missing_field("fields"))?,
+            json_schema: self.json_schema.ok_or_else(|| BuildError::missing_field("json_schema"))?,
+            revision: self.revision.ok_or_else(|| BuildError::missing_field("revision"))?,
         })
     }
 }

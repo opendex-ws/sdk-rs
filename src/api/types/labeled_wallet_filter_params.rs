@@ -1,7 +1,7 @@
 pub use crate::prelude::*;
 
 /// Subscribe params for the `wallets:feed` and `wallets:personal` topics.
-///
+/// 
 /// Every field is optional and narrows the stream.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct LabeledWalletFilterParams {

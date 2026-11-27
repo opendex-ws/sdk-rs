@@ -59,18 +59,10 @@ impl TraderOverviewBuilder {
     /// - [`time_range`](TraderOverviewBuilder::time_range)
     pub fn build(self) -> Result<TraderOverview, BuildError> {
         Ok(TraderOverview {
-            trader_snapshot_base_fields: self
-                .trader_snapshot_base_fields
-                .ok_or_else(|| BuildError::missing_field("trader_snapshot_base_fields"))?,
-            pnl_sparkline: self
-                .pnl_sparkline
-                .ok_or_else(|| BuildError::missing_field("pnl_sparkline"))?,
-            stats: self
-                .stats
-                .ok_or_else(|| BuildError::missing_field("stats"))?,
-            time_range: self
-                .time_range
-                .ok_or_else(|| BuildError::missing_field("time_range"))?,
+            trader_snapshot_base_fields: self.trader_snapshot_base_fields.ok_or_else(|| BuildError::missing_field("trader_snapshot_base_fields"))?,
+            pnl_sparkline: self.pnl_sparkline.ok_or_else(|| BuildError::missing_field("pnl_sparkline"))?,
+            stats: self.stats.ok_or_else(|| BuildError::missing_field("stats"))?,
+            time_range: self.time_range.ok_or_else(|| BuildError::missing_field("time_range"))?,
         })
     }
 }

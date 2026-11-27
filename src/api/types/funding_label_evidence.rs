@@ -66,21 +66,11 @@ impl FundingLabelEvidenceBuilder {
     /// - [`provider`](FundingLabelEvidenceBuilder::provider)
     pub fn build(self) -> Result<FundingLabelEvidence, BuildError> {
         Ok(FundingLabelEvidence {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
-            confidence: self
-                .confidence
-                .ok_or_else(|| BuildError::missing_field("confidence"))?,
-            entity_type: self
-                .entity_type
-                .ok_or_else(|| BuildError::missing_field("entity_type"))?,
-            label: self
-                .label
-                .ok_or_else(|| BuildError::missing_field("label"))?,
-            provider: self
-                .provider
-                .ok_or_else(|| BuildError::missing_field("provider"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
+            confidence: self.confidence.ok_or_else(|| BuildError::missing_field("confidence"))?,
+            entity_type: self.entity_type.ok_or_else(|| BuildError::missing_field("entity_type"))?,
+            label: self.label.ok_or_else(|| BuildError::missing_field("label"))?,
+            provider: self.provider.ok_or_else(|| BuildError::missing_field("provider"))?,
         })
     }
 }

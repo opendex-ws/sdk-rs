@@ -41,12 +41,8 @@ impl UserLeftChatSerdeBuilder {
     /// - [`phone_number`](UserLeftChatSerdeBuilder::phone_number)
     pub fn build(self) -> Result<UserLeftChatSerde, BuildError> {
         Ok(UserLeftChatSerde {
-            chat_id: self
-                .chat_id
-                .ok_or_else(|| BuildError::missing_field("chat_id"))?,
-            phone_number: self
-                .phone_number
-                .ok_or_else(|| BuildError::missing_field("phone_number"))?,
+            chat_id: self.chat_id.ok_or_else(|| BuildError::missing_field("chat_id"))?,
+            phone_number: self.phone_number.ok_or_else(|| BuildError::missing_field("phone_number"))?,
         })
     }
 }

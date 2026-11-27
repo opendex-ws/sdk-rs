@@ -229,60 +229,26 @@ impl ProfileResponseBuilder {
     /// - [`wins`](ProfileResponseBuilder::wins)
     pub fn build(self) -> Result<ProfileResponse, BuildError> {
         Ok(ProfileResponse {
-            affiliate_count: self
-                .affiliate_count
-                .ok_or_else(|| BuildError::missing_field("affiliate_count"))?,
-            daily_max_multipliers: self
-                .daily_max_multipliers
-                .ok_or_else(|| BuildError::missing_field("daily_max_multipliers"))?,
-            follower_count: self
-                .follower_count
-                .ok_or_else(|| BuildError::missing_field("follower_count"))?,
-            following_count: self
-                .following_count
-                .ok_or_else(|| BuildError::missing_field("following_count"))?,
-            has_username: self
-                .has_username
-                .ok_or_else(|| BuildError::missing_field("has_username"))?,
+            affiliate_count: self.affiliate_count.ok_or_else(|| BuildError::missing_field("affiliate_count"))?,
+            daily_max_multipliers: self.daily_max_multipliers.ok_or_else(|| BuildError::missing_field("daily_max_multipliers"))?,
+            follower_count: self.follower_count.ok_or_else(|| BuildError::missing_field("follower_count"))?,
+            following_count: self.following_count.ok_or_else(|| BuildError::missing_field("following_count"))?,
+            has_username: self.has_username.ok_or_else(|| BuildError::missing_field("has_username"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
-            is_followed_by: self
-                .is_followed_by
-                .ok_or_else(|| BuildError::missing_field("is_followed_by"))?,
-            is_following: self
-                .is_following
-                .ok_or_else(|| BuildError::missing_field("is_following"))?,
-            level: self
-                .level
-                .ok_or_else(|| BuildError::missing_field("level"))?,
-            losses: self
-                .losses
-                .ok_or_else(|| BuildError::missing_field("losses"))?,
+            is_followed_by: self.is_followed_by.ok_or_else(|| BuildError::missing_field("is_followed_by"))?,
+            is_following: self.is_following.ok_or_else(|| BuildError::missing_field("is_following"))?,
+            level: self.level.ok_or_else(|| BuildError::missing_field("level"))?,
+            losses: self.losses.ok_or_else(|| BuildError::missing_field("losses"))?,
             photo_id: self.photo_id,
-            profit_chart: self
-                .profit_chart
-                .ok_or_else(|| BuildError::missing_field("profit_chart"))?,
+            profit_chart: self.profit_chart.ok_or_else(|| BuildError::missing_field("profit_chart"))?,
             rank: self.rank.ok_or_else(|| BuildError::missing_field("rank"))?,
-            total_pnl_usd: self
-                .total_pnl_usd
-                .ok_or_else(|| BuildError::missing_field("total_pnl_usd"))?,
-            total_pnl_usd_str: self
-                .total_pnl_usd_str
-                .ok_or_else(|| BuildError::missing_field("total_pnl_usd_str"))?,
-            total_trades: self
-                .total_trades
-                .ok_or_else(|| BuildError::missing_field("total_trades"))?,
-            total_wagered_usd: self
-                .total_wagered_usd
-                .ok_or_else(|| BuildError::missing_field("total_wagered_usd"))?,
-            total_wagered_usd_str: self
-                .total_wagered_usd_str
-                .ok_or_else(|| BuildError::missing_field("total_wagered_usd_str"))?,
-            username: self
-                .username
-                .ok_or_else(|| BuildError::missing_field("username"))?,
-            win_rate_pct: self
-                .win_rate_pct
-                .ok_or_else(|| BuildError::missing_field("win_rate_pct"))?,
+            total_pnl_usd: self.total_pnl_usd.ok_or_else(|| BuildError::missing_field("total_pnl_usd"))?,
+            total_pnl_usd_str: self.total_pnl_usd_str.ok_or_else(|| BuildError::missing_field("total_pnl_usd_str"))?,
+            total_trades: self.total_trades.ok_or_else(|| BuildError::missing_field("total_trades"))?,
+            total_wagered_usd: self.total_wagered_usd.ok_or_else(|| BuildError::missing_field("total_wagered_usd"))?,
+            total_wagered_usd_str: self.total_wagered_usd_str.ok_or_else(|| BuildError::missing_field("total_wagered_usd_str"))?,
+            username: self.username.ok_or_else(|| BuildError::missing_field("username"))?,
+            win_rate_pct: self.win_rate_pct.ok_or_else(|| BuildError::missing_field("win_rate_pct"))?,
             wins: self.wins.ok_or_else(|| BuildError::missing_field("wins"))?,
         })
     }

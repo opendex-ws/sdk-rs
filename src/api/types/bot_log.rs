@@ -115,24 +115,14 @@ impl BotLogBuilder {
     /// - [`status`](BotLogBuilder::status)
     pub fn build(self) -> Result<BotLog, BuildError> {
         Ok(BotLog {
-            bot_id: self
-                .bot_id
-                .ok_or_else(|| BuildError::missing_field("bot_id"))?,
-            category: self
-                .category
-                .ok_or_else(|| BuildError::missing_field("category"))?,
+            bot_id: self.bot_id.ok_or_else(|| BuildError::missing_field("bot_id"))?,
+            category: self.category.ok_or_else(|| BuildError::missing_field("category"))?,
             chain: self.chain,
-            created_at: self
-                .created_at
-                .ok_or_else(|| BuildError::missing_field("created_at"))?,
+            created_at: self.created_at.ok_or_else(|| BuildError::missing_field("created_at"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
-            message: self
-                .message
-                .ok_or_else(|| BuildError::missing_field("message"))?,
+            message: self.message.ok_or_else(|| BuildError::missing_field("message"))?,
             source: self.source,
-            status: self
-                .status
-                .ok_or_else(|| BuildError::missing_field("status"))?,
+            status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
             token: self.token,
             trade_id: self.trade_id,
         })

@@ -48,12 +48,8 @@ impl TradeBaseTotalSoldBuilder {
     /// - [`usd`](TradeBaseTotalSoldBuilder::usd)
     pub fn build(self) -> Result<TradeBaseTotalSold, BuildError> {
         Ok(TradeBaseTotalSold {
-            native: self
-                .native
-                .ok_or_else(|| BuildError::missing_field("native"))?,
-            tokens: self
-                .tokens
-                .ok_or_else(|| BuildError::missing_field("tokens"))?,
+            native: self.native.ok_or_else(|| BuildError::missing_field("native"))?,
+            tokens: self.tokens.ok_or_else(|| BuildError::missing_field("tokens"))?,
             usd: self.usd.ok_or_else(|| BuildError::missing_field("usd"))?,
         })
     }

@@ -93,24 +93,14 @@ impl CustomSignalNumberListFieldBuilder {
     /// - [`r#type`](CustomSignalNumberListFieldBuilder::r#type)
     pub fn build(self) -> Result<CustomSignalNumberListField, BuildError> {
         Ok(CustomSignalNumberListField {
-            filterable: self
-                .filterable
-                .ok_or_else(|| BuildError::missing_field("filterable"))?,
-            integer_only: self
-                .integer_only
-                .ok_or_else(|| BuildError::missing_field("integer_only"))?,
-            item_type: self
-                .item_type
-                .ok_or_else(|| BuildError::missing_field("item_type"))?,
+            filterable: self.filterable.ok_or_else(|| BuildError::missing_field("filterable"))?,
+            integer_only: self.integer_only.ok_or_else(|| BuildError::missing_field("integer_only"))?,
+            item_type: self.item_type.ok_or_else(|| BuildError::missing_field("item_type"))?,
             key: self.key.ok_or_else(|| BuildError::missing_field("key"))?,
             max: self.max,
             min: self.min,
-            required: self
-                .required
-                .ok_or_else(|| BuildError::missing_field("required"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            required: self.required.ok_or_else(|| BuildError::missing_field("required"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

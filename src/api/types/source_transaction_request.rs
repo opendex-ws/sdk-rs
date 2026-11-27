@@ -30,9 +30,8 @@ impl SourceTransactionRequestBuilder {
     /// - [`signed_transaction`](SourceTransactionRequestBuilder::signed_transaction)
     pub fn build(self) -> Result<SourceTransactionRequest, BuildError> {
         Ok(SourceTransactionRequest {
-            signed_transaction: self
-                .signed_transaction
-                .ok_or_else(|| BuildError::missing_field("signed_transaction"))?,
+            signed_transaction: self.signed_transaction.ok_or_else(|| BuildError::missing_field("signed_transaction"))?,
         })
     }
 }
+

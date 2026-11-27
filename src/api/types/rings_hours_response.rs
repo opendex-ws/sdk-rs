@@ -28,9 +28,7 @@ impl RingsHoursResponseBuilder {
     /// - [`hours`](RingsHoursResponseBuilder::hours)
     pub fn build(self) -> Result<RingsHoursResponse, BuildError> {
         Ok(RingsHoursResponse {
-            hours: self
-                .hours
-                .ok_or_else(|| BuildError::missing_field("hours"))?,
+            hours: self.hours.ok_or_else(|| BuildError::missing_field("hours"))?,
         })
     }
 }

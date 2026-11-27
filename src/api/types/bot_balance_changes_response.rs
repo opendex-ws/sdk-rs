@@ -50,12 +50,8 @@ impl BotBalanceChangesResponseBuilder {
     /// - [`balance_changes`](BotBalanceChangesResponseBuilder::balance_changes)
     pub fn build(self) -> Result<BotBalanceChangesResponse, BuildError> {
         Ok(BotBalanceChangesResponse {
-            cursor_pagination_fields: self
-                .cursor_pagination_fields
-                .ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
-            balance_changes: self
-                .balance_changes
-                .ok_or_else(|| BuildError::missing_field("balance_changes"))?,
+            cursor_pagination_fields: self.cursor_pagination_fields.ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
+            balance_changes: self.balance_changes.ok_or_else(|| BuildError::missing_field("balance_changes"))?,
             total_count: self.total_count,
         })
     }

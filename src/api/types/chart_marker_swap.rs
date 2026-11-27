@@ -58,14 +58,10 @@ impl ChartMarkerSwapBuilder {
     /// - [`wallet_address`](ChartMarkerSwapBuilder::wallet_address)
     pub fn build(self) -> Result<ChartMarkerSwap, BuildError> {
         Ok(ChartMarkerSwap {
-            token_swap_record_fields: self
-                .token_swap_record_fields
-                .ok_or_else(|| BuildError::missing_field("token_swap_record_fields"))?,
+            token_swap_record_fields: self.token_swap_record_fields.ok_or_else(|| BuildError::missing_field("token_swap_record_fields"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             labels: self.labels,
-            wallet_address: self
-                .wallet_address
-                .ok_or_else(|| BuildError::missing_field("wallet_address"))?,
+            wallet_address: self.wallet_address.ok_or_else(|| BuildError::missing_field("wallet_address"))?,
         })
     }
 }

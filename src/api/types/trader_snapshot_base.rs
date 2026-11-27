@@ -131,23 +131,13 @@ impl TraderSnapshotBaseBuilder {
     /// - [`wallet_address`](TraderSnapshotBaseBuilder::wallet_address)
     pub fn build(self) -> Result<TraderSnapshotBase, BuildError> {
         Ok(TraderSnapshotBase {
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
             funding_source: self.funding_source,
             labels: self.labels,
-            latest_swap_age_seconds: self
-                .latest_swap_age_seconds
-                .ok_or_else(|| BuildError::missing_field("latest_swap_age_seconds"))?,
-            latest_swap_timestamp: self
-                .latest_swap_timestamp
-                .ok_or_else(|| BuildError::missing_field("latest_swap_timestamp"))?,
-            latest_swap_timestamp_str: self
-                .latest_swap_timestamp_str
-                .ok_or_else(|| BuildError::missing_field("latest_swap_timestamp_str"))?,
-            wallet_address: self
-                .wallet_address
-                .ok_or_else(|| BuildError::missing_field("wallet_address"))?,
+            latest_swap_age_seconds: self.latest_swap_age_seconds.ok_or_else(|| BuildError::missing_field("latest_swap_age_seconds"))?,
+            latest_swap_timestamp: self.latest_swap_timestamp.ok_or_else(|| BuildError::missing_field("latest_swap_timestamp"))?,
+            latest_swap_timestamp_str: self.latest_swap_timestamp_str.ok_or_else(|| BuildError::missing_field("latest_swap_timestamp_str"))?,
+            wallet_address: self.wallet_address.ok_or_else(|| BuildError::missing_field("wallet_address"))?,
             wallet_balance_native: self.wallet_balance_native,
             wallet_balance_native_str: self.wallet_balance_native_str,
             wallet_balance_usd: self.wallet_balance_usd,

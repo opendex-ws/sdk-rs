@@ -48,12 +48,8 @@ impl WalletLabelsResponseBuilder {
     /// - [`labels`](WalletLabelsResponseBuilder::labels)
     pub fn build(self) -> Result<WalletLabelsResponse, BuildError> {
         Ok(WalletLabelsResponse {
-            cursor_pagination_fields: self
-                .cursor_pagination_fields
-                .ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
-            labels: self
-                .labels
-                .ok_or_else(|| BuildError::missing_field("labels"))?,
+            cursor_pagination_fields: self.cursor_pagination_fields.ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
+            labels: self.labels.ok_or_else(|| BuildError::missing_field("labels"))?,
             total_count: self.total_count,
         })
     }

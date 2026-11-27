@@ -219,69 +219,29 @@ impl PolymarketPositionBuilder {
     /// - [`unrealized_pnl`](PolymarketPositionBuilder::unrealized_pnl)
     pub fn build(self) -> Result<PolymarketPosition, BuildError> {
         Ok(PolymarketPosition {
-            avg_price: self
-                .avg_price
-                .ok_or_else(|| BuildError::missing_field("avg_price"))?,
-            condition_id: self
-                .condition_id
-                .ok_or_else(|| BuildError::missing_field("condition_id"))?,
-            current_price: self
-                .current_price
-                .ok_or_else(|| BuildError::missing_field("current_price"))?,
-            current_size: self
-                .current_size
-                .ok_or_else(|| BuildError::missing_field("current_size"))?,
-            current_value: self
-                .current_value
-                .ok_or_else(|| BuildError::missing_field("current_value"))?,
+            avg_price: self.avg_price.ok_or_else(|| BuildError::missing_field("avg_price"))?,
+            condition_id: self.condition_id.ok_or_else(|| BuildError::missing_field("condition_id"))?,
+            current_price: self.current_price.ok_or_else(|| BuildError::missing_field("current_price"))?,
+            current_size: self.current_size.ok_or_else(|| BuildError::missing_field("current_size"))?,
+            current_value: self.current_value.ok_or_else(|| BuildError::missing_field("current_value"))?,
             end_date: self.end_date,
-            entry_cost_usdc: self
-                .entry_cost_usdc
-                .ok_or_else(|| BuildError::missing_field("entry_cost_usdc"))?,
-            event_slug: self
-                .event_slug
-                .ok_or_else(|| BuildError::missing_field("event_slug"))?,
+            entry_cost_usdc: self.entry_cost_usdc.ok_or_else(|| BuildError::missing_field("entry_cost_usdc"))?,
+            event_slug: self.event_slug.ok_or_else(|| BuildError::missing_field("event_slug"))?,
             icon: self.icon.ok_or_else(|| BuildError::missing_field("icon"))?,
-            mergeable: self
-                .mergeable
-                .ok_or_else(|| BuildError::missing_field("mergeable"))?,
-            negative_risk: self
-                .negative_risk
-                .ok_or_else(|| BuildError::missing_field("negative_risk"))?,
-            outcome: self
-                .outcome
-                .ok_or_else(|| BuildError::missing_field("outcome"))?,
-            outcome_index: self
-                .outcome_index
-                .ok_or_else(|| BuildError::missing_field("outcome_index"))?,
-            percent_pnl: self
-                .percent_pnl
-                .ok_or_else(|| BuildError::missing_field("percent_pnl"))?,
-            proxy_wallet: self
-                .proxy_wallet
-                .ok_or_else(|| BuildError::missing_field("proxy_wallet"))?,
-            realized_pnl: self
-                .realized_pnl
-                .ok_or_else(|| BuildError::missing_field("realized_pnl"))?,
-            redeemable: self
-                .redeemable
-                .ok_or_else(|| BuildError::missing_field("redeemable"))?,
+            mergeable: self.mergeable.ok_or_else(|| BuildError::missing_field("mergeable"))?,
+            negative_risk: self.negative_risk.ok_or_else(|| BuildError::missing_field("negative_risk"))?,
+            outcome: self.outcome.ok_or_else(|| BuildError::missing_field("outcome"))?,
+            outcome_index: self.outcome_index.ok_or_else(|| BuildError::missing_field("outcome_index"))?,
+            percent_pnl: self.percent_pnl.ok_or_else(|| BuildError::missing_field("percent_pnl"))?,
+            proxy_wallet: self.proxy_wallet.ok_or_else(|| BuildError::missing_field("proxy_wallet"))?,
+            realized_pnl: self.realized_pnl.ok_or_else(|| BuildError::missing_field("realized_pnl"))?,
+            redeemable: self.redeemable.ok_or_else(|| BuildError::missing_field("redeemable"))?,
             slug: self.slug.ok_or_else(|| BuildError::missing_field("slug"))?,
-            status: self
-                .status
-                .ok_or_else(|| BuildError::missing_field("status"))?,
-            title: self
-                .title
-                .ok_or_else(|| BuildError::missing_field("title"))?,
-            token_id: self
-                .token_id
-                .ok_or_else(|| BuildError::missing_field("token_id"))?,
-            total_pnl: self
-                .total_pnl
-                .ok_or_else(|| BuildError::missing_field("total_pnl"))?,
-            unrealized_pnl: self
-                .unrealized_pnl
-                .ok_or_else(|| BuildError::missing_field("unrealized_pnl"))?,
+            status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
+            title: self.title.ok_or_else(|| BuildError::missing_field("title"))?,
+            token_id: self.token_id.ok_or_else(|| BuildError::missing_field("token_id"))?,
+            total_pnl: self.total_pnl.ok_or_else(|| BuildError::missing_field("total_pnl"))?,
+            unrealized_pnl: self.unrealized_pnl.ok_or_else(|| BuildError::missing_field("unrealized_pnl"))?,
         })
     }
 }

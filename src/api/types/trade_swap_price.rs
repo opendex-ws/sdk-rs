@@ -41,9 +41,7 @@ impl TradeSwapPriceBuilder {
     /// - [`usd`](TradeSwapPriceBuilder::usd)
     pub fn build(self) -> Result<TradeSwapPrice, BuildError> {
         Ok(TradeSwapPrice {
-            native: self
-                .native
-                .ok_or_else(|| BuildError::missing_field("native"))?,
+            native: self.native.ok_or_else(|| BuildError::missing_field("native"))?,
             usd: self.usd.ok_or_else(|| BuildError::missing_field("usd"))?,
         })
     }

@@ -78,22 +78,12 @@ impl TradeSwapExecutionBuilder {
     /// - [`tx_hash`](TradeSwapExecutionBuilder::tx_hash)
     pub fn build(self) -> Result<TradeSwapExecution, BuildError> {
         Ok(TradeSwapExecution {
-            platform_info_fields: self
-                .platform_info_fields
-                .ok_or_else(|| BuildError::missing_field("platform_info_fields"))?,
-            age_seconds: self
-                .age_seconds
-                .ok_or_else(|| BuildError::missing_field("age_seconds"))?,
+            platform_info_fields: self.platform_info_fields.ok_or_else(|| BuildError::missing_field("platform_info_fields"))?,
+            age_seconds: self.age_seconds.ok_or_else(|| BuildError::missing_field("age_seconds"))?,
             fees: self.fees.ok_or_else(|| BuildError::missing_field("fees"))?,
-            timestamp: self
-                .timestamp
-                .ok_or_else(|| BuildError::missing_field("timestamp"))?,
-            timestamp_str: self
-                .timestamp_str
-                .ok_or_else(|| BuildError::missing_field("timestamp_str"))?,
-            tx_hash: self
-                .tx_hash
-                .ok_or_else(|| BuildError::missing_field("tx_hash"))?,
+            timestamp: self.timestamp.ok_or_else(|| BuildError::missing_field("timestamp"))?,
+            timestamp_str: self.timestamp_str.ok_or_else(|| BuildError::missing_field("timestamp_str"))?,
+            tx_hash: self.tx_hash.ok_or_else(|| BuildError::missing_field("tx_hash"))?,
         })
     }
 }

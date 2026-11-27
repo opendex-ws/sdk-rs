@@ -53,16 +53,10 @@ impl FlowBoardBuilder {
     /// - [`window`](FlowBoardBuilder::window)
     pub fn build(self) -> Result<FlowBoard, BuildError> {
         Ok(FlowBoard {
-            generated_at_ms: self
-                .generated_at_ms
-                .ok_or_else(|| BuildError::missing_field("generated_at_ms"))?,
+            generated_at_ms: self.generated_at_ms.ok_or_else(|| BuildError::missing_field("generated_at_ms"))?,
             rows: self.rows.ok_or_else(|| BuildError::missing_field("rows"))?,
-            stale: self
-                .stale
-                .ok_or_else(|| BuildError::missing_field("stale"))?,
-            window: self
-                .window
-                .ok_or_else(|| BuildError::missing_field("window"))?,
+            stale: self.stale.ok_or_else(|| BuildError::missing_field("stale"))?,
+            window: self.window.ok_or_else(|| BuildError::missing_field("window"))?,
         })
     }
 }

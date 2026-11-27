@@ -28,9 +28,7 @@ impl PendingSellOriginTypeBuilder {
     /// - [`r#type`](PendingSellOriginTypeBuilder::r#type)
     pub fn build(self) -> Result<PendingSellOriginType, BuildError> {
         Ok(PendingSellOriginType {
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

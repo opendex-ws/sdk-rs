@@ -48,15 +48,9 @@ impl TokenWatchlistFeedMetaBuilder {
     /// - [`chain`](TokenWatchlistFeedMetaBuilder::chain)
     pub fn build(self) -> Result<TokenWatchlistFeedMeta, BuildError> {
         Ok(TokenWatchlistFeedMeta {
-            watchlist_call_meta_base_fields: self
-                .watchlist_call_meta_base_fields
-                .ok_or_else(|| BuildError::missing_field("watchlist_call_meta_base_fields"))?,
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            watchlist_call_meta_base_fields: self.watchlist_call_meta_base_fields.ok_or_else(|| BuildError::missing_field("watchlist_call_meta_base_fields"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
         })
     }
 }

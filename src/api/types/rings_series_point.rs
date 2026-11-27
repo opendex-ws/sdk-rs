@@ -109,34 +109,16 @@ impl RingsSeriesPointBuilder {
     /// - [`usdc_pool`](RingsSeriesPointBuilder::usdc_pool)
     pub fn build(self) -> Result<RingsSeriesPoint, BuildError> {
         Ok(RingsSeriesPoint {
-            sol_in: self
-                .sol_in
-                .ok_or_else(|| BuildError::missing_field("sol_in"))?,
-            sol_out: self
-                .sol_out
-                .ok_or_else(|| BuildError::missing_field("sol_out"))?,
-            sol_pool: self
-                .sol_pool
-                .ok_or_else(|| BuildError::missing_field("sol_pool"))?,
+            sol_in: self.sol_in.ok_or_else(|| BuildError::missing_field("sol_in"))?,
+            sol_out: self.sol_out.ok_or_else(|| BuildError::missing_field("sol_out"))?,
+            sol_pool: self.sol_pool.ok_or_else(|| BuildError::missing_field("sol_pool"))?,
             t: self.t.ok_or_else(|| BuildError::missing_field("t"))?,
-            transfers_to_others: self
-                .transfers_to_others
-                .ok_or_else(|| BuildError::missing_field("transfers_to_others"))?,
-            transfers_to_self: self
-                .transfers_to_self
-                .ok_or_else(|| BuildError::missing_field("transfers_to_self"))?,
-            tx_people: self
-                .tx_people
-                .ok_or_else(|| BuildError::missing_field("tx_people"))?,
-            usdc_in: self
-                .usdc_in
-                .ok_or_else(|| BuildError::missing_field("usdc_in"))?,
-            usdc_out: self
-                .usdc_out
-                .ok_or_else(|| BuildError::missing_field("usdc_out"))?,
-            usdc_pool: self
-                .usdc_pool
-                .ok_or_else(|| BuildError::missing_field("usdc_pool"))?,
+            transfers_to_others: self.transfers_to_others.ok_or_else(|| BuildError::missing_field("transfers_to_others"))?,
+            transfers_to_self: self.transfers_to_self.ok_or_else(|| BuildError::missing_field("transfers_to_self"))?,
+            tx_people: self.tx_people.ok_or_else(|| BuildError::missing_field("tx_people"))?,
+            usdc_in: self.usdc_in.ok_or_else(|| BuildError::missing_field("usdc_in"))?,
+            usdc_out: self.usdc_out.ok_or_else(|| BuildError::missing_field("usdc_out"))?,
+            usdc_pool: self.usdc_pool.ok_or_else(|| BuildError::missing_field("usdc_pool"))?,
         })
     }
 }

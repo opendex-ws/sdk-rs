@@ -41,12 +41,8 @@ impl TradeTargetCommonBuilder {
     /// - [`trigger`](TradeTargetCommonBuilder::trigger)
     pub fn build(self) -> Result<TradeTargetCommon, BuildError> {
         Ok(TradeTargetCommon {
-            sell_pct: self
-                .sell_pct
-                .ok_or_else(|| BuildError::missing_field("sell_pct"))?,
-            trigger: self
-                .trigger
-                .ok_or_else(|| BuildError::missing_field("trigger"))?,
+            sell_pct: self.sell_pct.ok_or_else(|| BuildError::missing_field("sell_pct"))?,
+            trigger: self.trigger.ok_or_else(|| BuildError::missing_field("trigger"))?,
         })
     }
 }

@@ -111,15 +111,11 @@ impl TwitterReferenceBuilder {
             author_followers: self.author_followers,
             author_handle: self.author_handle,
             author_name: self.author_name,
-            media: self
-                .media
-                .ok_or_else(|| BuildError::missing_field("media"))?,
+            media: self.media.ok_or_else(|| BuildError::missing_field("media"))?,
             reference: self.reference,
             text: self.text,
             tweet_id: self.tweet_id,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

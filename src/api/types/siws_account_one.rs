@@ -40,9 +40,7 @@ impl SiwsAccountOneBuilder {
     pub fn build(self) -> Result<SiwsAccountOne, BuildError> {
         Ok(SiwsAccountOne {
             address: self.address,
-            public_key: self
-                .public_key
-                .ok_or_else(|| BuildError::missing_field("public_key"))?,
+            public_key: self.public_key.ok_or_else(|| BuildError::missing_field("public_key"))?,
         })
     }
 }

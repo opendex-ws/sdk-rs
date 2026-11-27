@@ -47,12 +47,8 @@ impl TradeBaseSwapsItemZeroBuilder {
     /// - [`side`](TradeBaseSwapsItemZeroBuilder::side)
     pub fn build(self) -> Result<TradeBaseSwapsItemZero, BuildError> {
         Ok(TradeBaseSwapsItemZero {
-            executed_trade_swap_row_fields: self
-                .executed_trade_swap_row_fields
-                .ok_or_else(|| BuildError::missing_field("executed_trade_swap_row_fields"))?,
-            strategy: self
-                .strategy
-                .ok_or_else(|| BuildError::missing_field("strategy"))?,
+            executed_trade_swap_row_fields: self.executed_trade_swap_row_fields.ok_or_else(|| BuildError::missing_field("executed_trade_swap_row_fields"))?,
+            strategy: self.strategy.ok_or_else(|| BuildError::missing_field("strategy"))?,
             side: self.side.ok_or_else(|| BuildError::missing_field("side"))?,
         })
     }

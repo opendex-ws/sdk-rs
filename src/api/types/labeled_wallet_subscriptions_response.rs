@@ -48,13 +48,9 @@ impl LabeledWalletSubscriptionsResponseBuilder {
     /// - [`wallets`](LabeledWalletSubscriptionsResponseBuilder::wallets)
     pub fn build(self) -> Result<LabeledWalletSubscriptionsResponse, BuildError> {
         Ok(LabeledWalletSubscriptionsResponse {
-            cursor_pagination_fields: self
-                .cursor_pagination_fields
-                .ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
+            cursor_pagination_fields: self.cursor_pagination_fields.ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
             total_count: self.total_count,
-            wallets: self
-                .wallets
-                .ok_or_else(|| BuildError::missing_field("wallets"))?,
+            wallets: self.wallets.ok_or_else(|| BuildError::missing_field("wallets"))?,
         })
     }
 }

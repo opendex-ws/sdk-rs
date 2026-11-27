@@ -55,12 +55,11 @@ impl HistoryDownloadsQueryRequestBuilder {
     /// - [`to`](HistoryDownloadsQueryRequestBuilder::to)
     pub fn build(self) -> Result<HistoryDownloadsQueryRequest, BuildError> {
         Ok(HistoryDownloadsQueryRequest {
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
             kind: self.kind.ok_or_else(|| BuildError::missing_field("kind"))?,
             from: self.from.ok_or_else(|| BuildError::missing_field("from"))?,
             to: self.to.ok_or_else(|| BuildError::missing_field("to"))?,
         })
     }
 }
+

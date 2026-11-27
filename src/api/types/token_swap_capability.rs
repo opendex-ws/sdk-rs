@@ -77,27 +77,13 @@ impl TokenSwapCapabilityBuilder {
     /// - [`simulatable`](TokenSwapCapabilityBuilder::simulatable)
     pub fn build(self) -> Result<TokenSwapCapability, BuildError> {
         Ok(TokenSwapCapability {
-            disabled: self
-                .disabled
-                .ok_or_else(|| BuildError::missing_field("disabled"))?,
-            displayable: self
-                .displayable
-                .ok_or_else(|| BuildError::missing_field("displayable"))?,
-            executable: self
-                .executable
-                .ok_or_else(|| BuildError::missing_field("executable"))?,
-            observed: self
-                .observed
-                .ok_or_else(|| BuildError::missing_field("observed"))?,
-            quotable: self
-                .quotable
-                .ok_or_else(|| BuildError::missing_field("quotable"))?,
-            reason: self
-                .reason
-                .ok_or_else(|| BuildError::missing_field("reason"))?,
-            simulatable: self
-                .simulatable
-                .ok_or_else(|| BuildError::missing_field("simulatable"))?,
+            disabled: self.disabled.ok_or_else(|| BuildError::missing_field("disabled"))?,
+            displayable: self.displayable.ok_or_else(|| BuildError::missing_field("displayable"))?,
+            executable: self.executable.ok_or_else(|| BuildError::missing_field("executable"))?,
+            observed: self.observed.ok_or_else(|| BuildError::missing_field("observed"))?,
+            quotable: self.quotable.ok_or_else(|| BuildError::missing_field("quotable"))?,
+            reason: self.reason.ok_or_else(|| BuildError::missing_field("reason"))?,
+            simulatable: self.simulatable.ok_or_else(|| BuildError::missing_field("simulatable"))?,
         })
     }
 }

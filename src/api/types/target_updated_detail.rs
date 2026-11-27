@@ -58,18 +58,10 @@ impl TargetUpdatedDetailBuilder {
     /// - [`target`](TargetUpdatedDetailBuilder::target)
     pub fn build(self) -> Result<TargetUpdatedDetail, BuildError> {
         Ok(TargetUpdatedDetail {
-            action: self
-                .action
-                .ok_or_else(|| BuildError::missing_field("action"))?,
-            applied_settings: self
-                .applied_settings
-                .ok_or_else(|| BuildError::missing_field("applied_settings"))?,
-            request: self
-                .request
-                .ok_or_else(|| BuildError::missing_field("request"))?,
-            target: self
-                .target
-                .ok_or_else(|| BuildError::missing_field("target"))?,
+            action: self.action.ok_or_else(|| BuildError::missing_field("action"))?,
+            applied_settings: self.applied_settings.ok_or_else(|| BuildError::missing_field("applied_settings"))?,
+            request: self.request.ok_or_else(|| BuildError::missing_field("request"))?,
+            target: self.target.ok_or_else(|| BuildError::missing_field("target"))?,
         })
     }
 }

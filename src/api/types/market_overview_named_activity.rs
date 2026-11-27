@@ -36,9 +36,7 @@ impl MarketOverviewNamedActivityBuilder {
     /// - [`id`](MarketOverviewNamedActivityBuilder::id)
     pub fn build(self) -> Result<MarketOverviewNamedActivity, BuildError> {
         Ok(MarketOverviewNamedActivity {
-            activity: self
-                .activity
-                .ok_or_else(|| BuildError::missing_field("activity"))?,
+            activity: self.activity.ok_or_else(|| BuildError::missing_field("activity"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
         })
     }

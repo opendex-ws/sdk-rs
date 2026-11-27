@@ -48,15 +48,9 @@ impl PolymarketCancelResponseBuilder {
     /// - [`upstream_cancel_body`](PolymarketCancelResponseBuilder::upstream_cancel_body)
     pub fn build(self) -> Result<PolymarketCancelResponse, BuildError> {
         Ok(PolymarketCancelResponse {
-            status: self
-                .status
-                .ok_or_else(|| BuildError::missing_field("status"))?,
-            upstream_cancel: self
-                .upstream_cancel
-                .ok_or_else(|| BuildError::missing_field("upstream_cancel"))?,
-            upstream_cancel_body: self
-                .upstream_cancel_body
-                .ok_or_else(|| BuildError::missing_field("upstream_cancel_body"))?,
+            status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
+            upstream_cancel: self.upstream_cancel.ok_or_else(|| BuildError::missing_field("upstream_cancel"))?,
+            upstream_cancel_body: self.upstream_cancel_body.ok_or_else(|| BuildError::missing_field("upstream_cancel_body"))?,
         })
     }
 }

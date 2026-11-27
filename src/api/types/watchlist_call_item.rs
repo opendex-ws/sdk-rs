@@ -58,12 +58,8 @@ impl WatchlistCallItemBuilder {
     /// - [`id`](WatchlistCallItemBuilder::id)
     pub fn build(self) -> Result<WatchlistCallItem, BuildError> {
         Ok(WatchlistCallItem {
-            watchlist_call_item_base_fields: self
-                .watchlist_call_item_base_fields
-                .ok_or_else(|| BuildError::missing_field("watchlist_call_item_base_fields"))?,
-            caller: self
-                .caller
-                .ok_or_else(|| BuildError::missing_field("caller"))?,
+            watchlist_call_item_base_fields: self.watchlist_call_item_base_fields.ok_or_else(|| BuildError::missing_field("watchlist_call_item_base_fields"))?,
+            caller: self.caller.ok_or_else(|| BuildError::missing_field("caller"))?,
             caller_meta: self.caller_meta,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
         })

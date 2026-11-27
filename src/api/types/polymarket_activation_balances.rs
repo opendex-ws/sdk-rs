@@ -58,13 +58,9 @@ impl PolymarketActivationBalancesBuilder {
     pub fn build(self) -> Result<PolymarketActivationBalances, BuildError> {
         Ok(PolymarketActivationBalances {
             clob_pusd_atomic: self.clob_pusd_atomic,
-            pol_wei: self
-                .pol_wei
-                .ok_or_else(|| BuildError::missing_field("pol_wei"))?,
+            pol_wei: self.pol_wei.ok_or_else(|| BuildError::missing_field("pol_wei"))?,
             pusd_atomic: self.pusd_atomic,
-            usdce_atomic: self
-                .usdce_atomic
-                .ok_or_else(|| BuildError::missing_field("usdce_atomic"))?,
+            usdce_atomic: self.usdce_atomic.ok_or_else(|| BuildError::missing_field("usdce_atomic"))?,
         })
     }
 }

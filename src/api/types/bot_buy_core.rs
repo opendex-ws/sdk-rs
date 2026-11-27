@@ -51,9 +51,7 @@ impl BotBuyCoreBuilder {
         Ok(BotBuyCore {
             amount: self.amount,
             buy_with: self.buy_with,
-            strategy: self
-                .strategy
-                .ok_or_else(|| BuildError::missing_field("strategy"))?,
+            strategy: self.strategy.ok_or_else(|| BuildError::missing_field("strategy"))?,
         })
     }
 }

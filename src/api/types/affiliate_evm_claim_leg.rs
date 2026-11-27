@@ -118,29 +118,15 @@ impl AffiliateEvmClaimLegBuilder {
     /// - [`token_address`](AffiliateEvmClaimLegBuilder::token_address)
     pub fn build(self) -> Result<AffiliateEvmClaimLeg, BuildError> {
         Ok(AffiliateEvmClaimLeg {
-            amount_atomic: self
-                .amount_atomic
-                .ok_or_else(|| BuildError::missing_field("amount_atomic"))?,
-            amount_display: self
-                .amount_display
-                .ok_or_else(|| BuildError::missing_field("amount_display"))?,
-            coupon_id: self
-                .coupon_id
-                .ok_or_else(|| BuildError::missing_field("coupon_id"))?,
-            coupon_status: self
-                .coupon_status
-                .ok_or_else(|| BuildError::missing_field("coupon_status"))?,
-            decimals: self
-                .decimals
-                .ok_or_else(|| BuildError::missing_field("decimals"))?,
+            amount_atomic: self.amount_atomic.ok_or_else(|| BuildError::missing_field("amount_atomic"))?,
+            amount_display: self.amount_display.ok_or_else(|| BuildError::missing_field("amount_display"))?,
+            coupon_id: self.coupon_id.ok_or_else(|| BuildError::missing_field("coupon_id"))?,
+            coupon_status: self.coupon_status.ok_or_else(|| BuildError::missing_field("coupon_status"))?,
+            decimals: self.decimals.ok_or_else(|| BuildError::missing_field("decimals"))?,
             explorer_url: self.explorer_url,
             failure_code: self.failure_code,
-            symbol: self
-                .symbol
-                .ok_or_else(|| BuildError::missing_field("symbol"))?,
-            token_address: self
-                .token_address
-                .ok_or_else(|| BuildError::missing_field("token_address"))?,
+            symbol: self.symbol.ok_or_else(|| BuildError::missing_field("symbol"))?,
+            token_address: self.token_address.ok_or_else(|| BuildError::missing_field("token_address"))?,
             transaction_signature: self.transaction_signature,
         })
     }

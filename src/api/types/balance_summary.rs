@@ -90,24 +90,14 @@ impl BalanceSummaryBuilder {
     /// - [`updated_at`](BalanceSummaryBuilder::updated_at)
     pub fn build(self) -> Result<BalanceSummary, BuildError> {
         Ok(BalanceSummary {
-            available: self
-                .available
-                .ok_or_else(|| BuildError::missing_field("available"))?,
-            available_atomic: self
-                .available_atomic
-                .ok_or_else(|| BuildError::missing_field("available_atomic"))?,
+            available: self.available.ok_or_else(|| BuildError::missing_field("available"))?,
+            available_atomic: self.available_atomic.ok_or_else(|| BuildError::missing_field("available_atomic"))?,
             blocking_operation_id: self.blocking_operation_id,
             blocking_operation_type: self.blocking_operation_type,
             error: self.error,
-            reserved_atomic: self
-                .reserved_atomic
-                .ok_or_else(|| BuildError::missing_field("reserved_atomic"))?,
-            total_atomic: self
-                .total_atomic
-                .ok_or_else(|| BuildError::missing_field("total_atomic"))?,
-            updated_at: self
-                .updated_at
-                .ok_or_else(|| BuildError::missing_field("updated_at"))?,
+            reserved_atomic: self.reserved_atomic.ok_or_else(|| BuildError::missing_field("reserved_atomic"))?,
+            total_atomic: self.total_atomic.ok_or_else(|| BuildError::missing_field("total_atomic"))?,
+            updated_at: self.updated_at.ok_or_else(|| BuildError::missing_field("updated_at"))?,
         })
     }
 }

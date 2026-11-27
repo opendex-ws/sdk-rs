@@ -37,12 +37,8 @@ impl BotSourceIdentityFourBuilder {
     /// - [`r#type`](BotSourceIdentityFourBuilder::r#type)
     pub fn build(self) -> Result<BotSourceIdentityFour, BuildError> {
         Ok(BotSourceIdentityFour {
-            wallet_source_identity_fields: self
-                .wallet_source_identity_fields
-                .ok_or_else(|| BuildError::missing_field("wallet_source_identity_fields"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            wallet_source_identity_fields: self.wallet_source_identity_fields.ok_or_else(|| BuildError::missing_field("wallet_source_identity_fields"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

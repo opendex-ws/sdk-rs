@@ -59,16 +59,10 @@ impl BuyCreatedDetailBuilder {
     /// - [`swap_ids`](BuyCreatedDetailBuilder::swap_ids)
     pub fn build(self) -> Result<BuyCreatedDetail, BuildError> {
         Ok(BuyCreatedDetail {
-            action: self
-                .action
-                .ok_or_else(|| BuildError::missing_field("action"))?,
+            action: self.action.ok_or_else(|| BuildError::missing_field("action"))?,
             applied_settings: self.applied_settings,
-            request: self
-                .request
-                .ok_or_else(|| BuildError::missing_field("request"))?,
-            swap_ids: self
-                .swap_ids
-                .ok_or_else(|| BuildError::missing_field("swap_ids"))?,
+            request: self.request.ok_or_else(|| BuildError::missing_field("request"))?,
+            swap_ids: self.swap_ids.ok_or_else(|| BuildError::missing_field("swap_ids"))?,
         })
     }
 }

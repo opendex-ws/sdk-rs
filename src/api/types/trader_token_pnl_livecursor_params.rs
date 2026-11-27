@@ -52,9 +52,7 @@ impl TraderTokenPnlLivecursorParamsBuilder {
         Ok(TraderTokenPnlLivecursorParams {
             end_cursor: self.end_cursor,
             status: self.status,
-            time_range: self
-                .time_range
-                .ok_or_else(|| BuildError::missing_field("time_range"))?,
+            time_range: self.time_range.ok_or_else(|| BuildError::missing_field("time_range"))?,
         })
     }
 }

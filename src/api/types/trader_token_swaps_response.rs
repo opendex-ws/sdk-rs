@@ -39,12 +39,8 @@ impl TraderTokenSwapsResponseBuilder {
     /// - [`swaps`](TraderTokenSwapsResponseBuilder::swaps)
     pub fn build(self) -> Result<TraderTokenSwapsResponse, BuildError> {
         Ok(TraderTokenSwapsResponse {
-            cursor_pagination_fields: self
-                .cursor_pagination_fields
-                .ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
-            swaps: self
-                .swaps
-                .ok_or_else(|| BuildError::missing_field("swaps"))?,
+            cursor_pagination_fields: self.cursor_pagination_fields.ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
+            swaps: self.swaps.ok_or_else(|| BuildError::missing_field("swaps"))?,
         })
     }
 }

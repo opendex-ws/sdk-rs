@@ -37,9 +37,7 @@ impl ChartMarkerFiveBuilder {
     /// - [`kind`](ChartMarkerFiveBuilder::kind)
     pub fn build(self) -> Result<ChartMarkerFive, BuildError> {
         Ok(ChartMarkerFive {
-            chart_marker_tweet_fields: self
-                .chart_marker_tweet_fields
-                .ok_or_else(|| BuildError::missing_field("chart_marker_tweet_fields"))?,
+            chart_marker_tweet_fields: self.chart_marker_tweet_fields.ok_or_else(|| BuildError::missing_field("chart_marker_tweet_fields"))?,
             kind: self.kind.ok_or_else(|| BuildError::missing_field("kind"))?,
         })
     }

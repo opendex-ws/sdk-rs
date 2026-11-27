@@ -31,9 +31,7 @@ impl ProfilePictureResponseBuilder {
     /// - [`photo_id`](ProfilePictureResponseBuilder::photo_id)
     pub fn build(self) -> Result<ProfilePictureResponse, BuildError> {
         Ok(ProfilePictureResponse {
-            photo_id: self
-                .photo_id
-                .ok_or_else(|| BuildError::missing_field("photo_id"))?,
+            photo_id: self.photo_id.ok_or_else(|| BuildError::missing_field("photo_id"))?,
         })
     }
 }

@@ -69,9 +69,7 @@ impl BotsResponseBuilder {
     /// - [`bots`](BotsResponseBuilder::bots)
     pub fn build(self) -> Result<BotsResponse, BuildError> {
         Ok(BotsResponse {
-            cursor_pagination_fields: self
-                .cursor_pagination_fields
-                .ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
+            cursor_pagination_fields: self.cursor_pagination_fields.ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
             bots: self.bots.ok_or_else(|| BuildError::missing_field("bots"))?,
             total_active_count: self.total_active_count,
             total_count: self.total_count,

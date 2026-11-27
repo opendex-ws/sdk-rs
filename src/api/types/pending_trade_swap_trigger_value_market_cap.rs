@@ -60,16 +60,10 @@ impl PendingTradeSwapTriggerValueMarketCapBuilder {
     /// - [`usd_str`](PendingTradeSwapTriggerValueMarketCapBuilder::usd_str)
     pub fn build(self) -> Result<PendingTradeSwapTriggerValueMarketCap, BuildError> {
         Ok(PendingTradeSwapTriggerValueMarketCap {
-            native: self
-                .native
-                .ok_or_else(|| BuildError::missing_field("native"))?,
-            native_str: self
-                .native_str
-                .ok_or_else(|| BuildError::missing_field("native_str"))?,
+            native: self.native.ok_or_else(|| BuildError::missing_field("native"))?,
+            native_str: self.native_str.ok_or_else(|| BuildError::missing_field("native_str"))?,
             usd: self.usd.ok_or_else(|| BuildError::missing_field("usd"))?,
-            usd_str: self
-                .usd_str
-                .ok_or_else(|| BuildError::missing_field("usd_str"))?,
+            usd_str: self.usd_str.ok_or_else(|| BuildError::missing_field("usd_str"))?,
         })
     }
 }

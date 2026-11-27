@@ -58,9 +58,7 @@ impl FundingFailureBuilder {
             code: self.code.ok_or_else(|| BuildError::missing_field("code"))?,
             reason: self.reason,
             retry_at: self.retry_at,
-            retryable: self
-                .retryable
-                .ok_or_else(|| BuildError::missing_field("retryable"))?,
+            retryable: self.retryable.ok_or_else(|| BuildError::missing_field("retryable"))?,
         })
     }
 }

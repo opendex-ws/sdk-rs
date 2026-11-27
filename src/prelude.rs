@@ -7,7 +7,6 @@
 pub use crate::config::ClientConfig;
 pub use crate::core::{HttpClient, RequestOptions};
 pub use crate::error::{ApiError, BuildError};
-pub use crate::sdk_error::{ErrorLayer, SdkError};
 
 // Main client and resource clients
 pub use crate::api::*;

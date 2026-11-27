@@ -105,30 +105,16 @@ impl FundingMachineBuilder {
     /// - [`venue`](FundingMachineBuilder::venue)
     pub fn build(self) -> Result<FundingMachine, BuildError> {
         Ok(FundingMachine {
-            active: self
-                .active
-                .ok_or_else(|| BuildError::missing_field("active"))?,
-            enabled: self
-                .enabled
-                .ok_or_else(|| BuildError::missing_field("enabled"))?,
+            active: self.active.ok_or_else(|| BuildError::missing_field("active"))?,
+            enabled: self.enabled.ok_or_else(|| BuildError::missing_field("enabled"))?,
             error: self.error,
             next_attempt_at: self.next_attempt_at,
-            provisioned: self
-                .provisioned
-                .ok_or_else(|| BuildError::missing_field("provisioned"))?,
+            provisioned: self.provisioned.ok_or_else(|| BuildError::missing_field("provisioned"))?,
             reason: self.reason,
-            recovery: self
-                .recovery
-                .ok_or_else(|| BuildError::missing_field("recovery"))?,
-            state: self
-                .state
-                .ok_or_else(|| BuildError::missing_field("state"))?,
-            terminal: self
-                .terminal
-                .ok_or_else(|| BuildError::missing_field("terminal"))?,
-            venue: self
-                .venue
-                .ok_or_else(|| BuildError::missing_field("venue"))?,
+            recovery: self.recovery.ok_or_else(|| BuildError::missing_field("recovery"))?,
+            state: self.state.ok_or_else(|| BuildError::missing_field("state"))?,
+            terminal: self.terminal.ok_or_else(|| BuildError::missing_field("terminal"))?,
+            venue: self.venue.ok_or_else(|| BuildError::missing_field("venue"))?,
         })
     }
 }

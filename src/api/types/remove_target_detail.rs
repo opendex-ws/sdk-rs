@@ -41,9 +41,7 @@ impl RemoveTargetDetailBuilder {
     pub fn build(self) -> Result<RemoveTargetDetail, BuildError> {
         Ok(RemoveTargetDetail {
             applied_settings: self.applied_settings,
-            request: self
-                .request
-                .ok_or_else(|| BuildError::missing_field("request"))?,
+            request: self.request.ok_or_else(|| BuildError::missing_field("request"))?,
         })
     }
 }

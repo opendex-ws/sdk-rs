@@ -71,21 +71,11 @@ impl AffiliateWithdrawalLegBuilder {
     /// - [`token_address`](AffiliateWithdrawalLegBuilder::token_address)
     pub fn build(self) -> Result<AffiliateWithdrawalLeg, BuildError> {
         Ok(AffiliateWithdrawalLeg {
-            amount_atomic: self
-                .amount_atomic
-                .ok_or_else(|| BuildError::missing_field("amount_atomic"))?,
-            amount_display: self
-                .amount_display
-                .ok_or_else(|| BuildError::missing_field("amount_display"))?,
-            coupon_id: self
-                .coupon_id
-                .ok_or_else(|| BuildError::missing_field("coupon_id"))?,
-            coupon_status: self
-                .coupon_status
-                .ok_or_else(|| BuildError::missing_field("coupon_status"))?,
-            token_address: self
-                .token_address
-                .ok_or_else(|| BuildError::missing_field("token_address"))?,
+            amount_atomic: self.amount_atomic.ok_or_else(|| BuildError::missing_field("amount_atomic"))?,
+            amount_display: self.amount_display.ok_or_else(|| BuildError::missing_field("amount_display"))?,
+            coupon_id: self.coupon_id.ok_or_else(|| BuildError::missing_field("coupon_id"))?,
+            coupon_status: self.coupon_status.ok_or_else(|| BuildError::missing_field("coupon_status"))?,
+            token_address: self.token_address.ok_or_else(|| BuildError::missing_field("token_address"))?,
         })
     }
 }

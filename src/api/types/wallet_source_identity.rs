@@ -49,15 +49,9 @@ impl WalletSourceIdentityBuilder {
     /// - [`wallet_address`](WalletSourceIdentityBuilder::wallet_address)
     pub fn build(self) -> Result<WalletSourceIdentity, BuildError> {
         Ok(WalletSourceIdentity {
-            watchlist_source_base_fields: self
-                .watchlist_source_base_fields
-                .ok_or_else(|| BuildError::missing_field("watchlist_source_base_fields"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            wallet_address: self
-                .wallet_address
-                .ok_or_else(|| BuildError::missing_field("wallet_address"))?,
+            watchlist_source_base_fields: self.watchlist_source_base_fields.ok_or_else(|| BuildError::missing_field("watchlist_source_base_fields"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            wallet_address: self.wallet_address.ok_or_else(|| BuildError::missing_field("wallet_address"))?,
         })
     }
 }

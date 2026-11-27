@@ -80,15 +80,9 @@ impl TradeTargetBuilder {
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             kind: self.kind.ok_or_else(|| BuildError::missing_field("kind"))?,
             mode: self.mode,
-            sell_pct: self
-                .sell_pct
-                .ok_or_else(|| BuildError::missing_field("sell_pct"))?,
-            status: self
-                .status
-                .ok_or_else(|| BuildError::missing_field("status"))?,
-            trigger: self
-                .trigger
-                .ok_or_else(|| BuildError::missing_field("trigger"))?,
+            sell_pct: self.sell_pct.ok_or_else(|| BuildError::missing_field("sell_pct"))?,
+            status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
+            trigger: self.trigger.ok_or_else(|| BuildError::missing_field("trigger"))?,
         })
     }
 }

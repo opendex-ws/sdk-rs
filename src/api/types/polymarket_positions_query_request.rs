@@ -53,3 +53,4 @@ impl PolymarketPositionsQueryRequestBuilder {
         })
     }
 }
+

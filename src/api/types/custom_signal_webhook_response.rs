@@ -59,15 +59,9 @@ impl CustomSignalWebhookResponseBuilder {
     /// - [`caller_id`](CustomSignalWebhookResponseBuilder::caller_id)
     pub fn build(self) -> Result<CustomSignalWebhookResponse, BuildError> {
         Ok(CustomSignalWebhookResponse {
-            accepted_at: self
-                .accepted_at
-                .ok_or_else(|| BuildError::missing_field("accepted_at"))?,
-            call_id: self
-                .call_id
-                .ok_or_else(|| BuildError::missing_field("call_id"))?,
-            caller_id: self
-                .caller_id
-                .ok_or_else(|| BuildError::missing_field("caller_id"))?,
+            accepted_at: self.accepted_at.ok_or_else(|| BuildError::missing_field("accepted_at"))?,
+            call_id: self.call_id.ok_or_else(|| BuildError::missing_field("call_id"))?,
+            caller_id: self.caller_id.ok_or_else(|| BuildError::missing_field("caller_id"))?,
             warnings: self.warnings,
         })
     }

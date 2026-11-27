@@ -30,9 +30,8 @@ impl TwitterSubscribeRequestBuilder {
     /// - [`author_id`](TwitterSubscribeRequestBuilder::author_id)
     pub fn build(self) -> Result<TwitterSubscribeRequest, BuildError> {
         Ok(TwitterSubscribeRequest {
-            author_id: self
-                .author_id
-                .ok_or_else(|| BuildError::missing_field("author_id"))?,
+            author_id: self.author_id.ok_or_else(|| BuildError::missing_field("author_id"))?,
         })
     }
 }
+

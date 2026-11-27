@@ -158,9 +158,7 @@ impl ScannerTrenchesSubscriptionParamsBuilder {
             end_cursor: self.end_cursor,
             holders: self.holders,
             market: self.market,
-            phase: self
-                .phase
-                .ok_or_else(|| BuildError::missing_field("phase"))?,
+            phase: self.phase.ok_or_else(|| BuildError::missing_field("phase"))?,
             scope: self.scope,
             security: self.security,
             socials: self.socials,

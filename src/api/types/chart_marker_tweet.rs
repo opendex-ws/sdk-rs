@@ -116,23 +116,15 @@ impl ChartMarkerTweetBuilder {
     /// - [`url`](ChartMarkerTweetBuilder::url)
     pub fn build(self) -> Result<ChartMarkerTweet, BuildError> {
         Ok(ChartMarkerTweet {
-            age_seconds: self
-                .age_seconds
-                .ok_or_else(|| BuildError::missing_field("age_seconds"))?,
+            age_seconds: self.age_seconds.ok_or_else(|| BuildError::missing_field("age_seconds"))?,
             followers: self.followers,
-            handle: self
-                .handle
-                .ok_or_else(|| BuildError::missing_field("handle"))?,
+            handle: self.handle.ok_or_else(|| BuildError::missing_field("handle"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             name: self.name,
             photo_id: self.photo_id,
             text: self.text.ok_or_else(|| BuildError::missing_field("text"))?,
-            timestamp: self
-                .timestamp
-                .ok_or_else(|| BuildError::missing_field("timestamp"))?,
-            timestamp_str: self
-                .timestamp_str
-                .ok_or_else(|| BuildError::missing_field("timestamp_str"))?,
+            timestamp: self.timestamp.ok_or_else(|| BuildError::missing_field("timestamp"))?,
+            timestamp_str: self.timestamp_str.ok_or_else(|| BuildError::missing_field("timestamp_str"))?,
             url: self.url.ok_or_else(|| BuildError::missing_field("url"))?,
         })
     }

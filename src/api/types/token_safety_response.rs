@@ -39,12 +39,8 @@ impl TokenSafetyResponseBuilder {
     /// - [`holders`](TokenSafetyResponseBuilder::holders)
     pub fn build(self) -> Result<TokenSafetyResponse, BuildError> {
         Ok(TokenSafetyResponse {
-            audit: self
-                .audit
-                .ok_or_else(|| BuildError::missing_field("audit"))?,
-            holders: self
-                .holders
-                .ok_or_else(|| BuildError::missing_field("holders"))?,
+            audit: self.audit.ok_or_else(|| BuildError::missing_field("audit"))?,
+            holders: self.holders.ok_or_else(|| BuildError::missing_field("holders"))?,
         })
     }
 }

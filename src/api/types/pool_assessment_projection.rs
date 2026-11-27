@@ -108,18 +108,12 @@ impl PoolAssessmentProjectionBuilder {
     pub fn build(self) -> Result<PoolAssessmentProjection, BuildError> {
         Ok(PoolAssessmentProjection {
             component: self.component,
-            hook_presence: self
-                .hook_presence
-                .ok_or_else(|| BuildError::missing_field("hook_presence"))?,
-            identity_verified: self
-                .identity_verified
-                .ok_or_else(|| BuildError::missing_field("identity_verified"))?,
+            hook_presence: self.hook_presence.ok_or_else(|| BuildError::missing_field("hook_presence"))?,
+            identity_verified: self.identity_verified.ok_or_else(|| BuildError::missing_field("identity_verified"))?,
             pool: self.pool.ok_or_else(|| BuildError::missing_field("pool"))?,
             reason: self.reason,
             review_source: self.review_source,
-            review_state: self
-                .review_state
-                .ok_or_else(|| BuildError::missing_field("review_state"))?,
+            review_state: self.review_state.ok_or_else(|| BuildError::missing_field("review_state"))?,
             review_version: self.review_version,
             reviewed_identity: self.reviewed_identity,
             stamp: self.stamp,

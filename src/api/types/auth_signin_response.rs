@@ -59,13 +59,9 @@ impl AuthSigninResponseBuilder {
     /// - [`token`](AuthSigninResponseBuilder::token)
     pub fn build(self) -> Result<AuthSigninResponse, BuildError> {
         Ok(AuthSigninResponse {
-            authed_wallets: self
-                .authed_wallets
-                .ok_or_else(|| BuildError::missing_field("authed_wallets"))?,
+            authed_wallets: self.authed_wallets.ok_or_else(|| BuildError::missing_field("authed_wallets"))?,
             signin_wallet: self.signin_wallet,
-            token: self
-                .token
-                .ok_or_else(|| BuildError::missing_field("token"))?,
+            token: self.token.ok_or_else(|| BuildError::missing_field("token"))?,
             waas: self.waas,
         })
     }

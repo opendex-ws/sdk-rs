@@ -67,19 +67,11 @@ impl TokenCandleMetaBuilder {
     /// - [`timeframe`](TokenCandleMetaBuilder::timeframe)
     pub fn build(self) -> Result<TokenCandleMeta, BuildError> {
         Ok(TokenCandleMeta {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
             mode: self.mode.ok_or_else(|| BuildError::missing_field("mode"))?,
-            pair_address: self
-                .pair_address
-                .ok_or_else(|| BuildError::missing_field("pair_address"))?,
-            timeframe: self
-                .timeframe
-                .ok_or_else(|| BuildError::missing_field("timeframe"))?,
+            pair_address: self.pair_address.ok_or_else(|| BuildError::missing_field("pair_address"))?,
+            timeframe: self.timeframe.ok_or_else(|| BuildError::missing_field("timeframe"))?,
         })
     }
 }

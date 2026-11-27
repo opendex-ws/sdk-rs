@@ -40,12 +40,8 @@ impl WatchlistSourceItemTwoSourceDetailsBuilder {
     /// - [`filter`](WatchlistSourceItemTwoSourceDetailsBuilder::filter)
     pub fn build(self) -> Result<WatchlistSourceItemTwoSourceDetails, BuildError> {
         Ok(WatchlistSourceItemTwoSourceDetails {
-            chat_type: self
-                .chat_type
-                .ok_or_else(|| BuildError::missing_field("chat_type"))?,
-            filter: self
-                .filter
-                .ok_or_else(|| BuildError::missing_field("filter"))?,
+            chat_type: self.chat_type.ok_or_else(|| BuildError::missing_field("chat_type"))?,
+            filter: self.filter.ok_or_else(|| BuildError::missing_field("filter"))?,
         })
     }
 }

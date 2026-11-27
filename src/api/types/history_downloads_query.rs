@@ -54,9 +54,7 @@ impl HistoryDownloadsQueryBuilder {
     /// - [`to`](HistoryDownloadsQueryBuilder::to)
     pub fn build(self) -> Result<HistoryDownloadsQuery, BuildError> {
         Ok(HistoryDownloadsQuery {
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
             from: self.from.ok_or_else(|| BuildError::missing_field("from"))?,
             kind: self.kind.ok_or_else(|| BuildError::missing_field("kind"))?,
             to: self.to.ok_or_else(|| BuildError::missing_field("to"))?,

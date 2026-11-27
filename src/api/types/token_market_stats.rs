@@ -39,12 +39,8 @@ impl TokenMarketStatsBuilder {
     /// - [`total`](TokenMarketStatsBuilder::total)
     pub fn build(self) -> Result<TokenMarketStats, BuildError> {
         Ok(TokenMarketStats {
-            timeframes: self
-                .timeframes
-                .ok_or_else(|| BuildError::missing_field("timeframes"))?,
-            total: self
-                .total
-                .ok_or_else(|| BuildError::missing_field("total"))?,
+            timeframes: self.timeframes.ok_or_else(|| BuildError::missing_field("timeframes"))?,
+            total: self.total.ok_or_else(|| BuildError::missing_field("total"))?,
         })
     }
 }

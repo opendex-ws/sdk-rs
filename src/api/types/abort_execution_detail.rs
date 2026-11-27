@@ -30,9 +30,7 @@ impl AbortExecutionDetailBuilder {
     /// - [`request`](AbortExecutionDetailBuilder::request)
     pub fn build(self) -> Result<AbortExecutionDetail, BuildError> {
         Ok(AbortExecutionDetail {
-            request: self
-                .request
-                .ok_or_else(|| BuildError::missing_field("request"))?,
+            request: self.request.ok_or_else(|| BuildError::missing_field("request"))?,
         })
     }
 }

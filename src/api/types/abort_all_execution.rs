@@ -48,15 +48,9 @@ impl AbortAllExecutionBuilder {
     /// - [`swap_ids`](AbortAllExecutionBuilder::swap_ids)
     pub fn build(self) -> Result<AbortAllExecution, BuildError> {
         Ok(AbortAllExecution {
-            action: self
-                .action
-                .ok_or_else(|| BuildError::missing_field("action"))?,
-            detail: self
-                .detail
-                .ok_or_else(|| BuildError::missing_field("detail"))?,
-            swap_ids: self
-                .swap_ids
-                .ok_or_else(|| BuildError::missing_field("swap_ids"))?,
+            action: self.action.ok_or_else(|| BuildError::missing_field("action"))?,
+            detail: self.detail.ok_or_else(|| BuildError::missing_field("detail"))?,
+            swap_ids: self.swap_ids.ok_or_else(|| BuildError::missing_field("swap_ids"))?,
         })
     }
 }

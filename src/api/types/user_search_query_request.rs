@@ -28,6 +28,9 @@ impl UserSearchQueryRequestBuilder {
 
     /// Consumes the builder and constructs a [`UserSearchQueryRequest`].
     pub fn build(self) -> Result<UserSearchQueryRequest, BuildError> {
-        Ok(UserSearchQueryRequest { query: self.query })
+        Ok(UserSearchQueryRequest {
+            query: self.query,
+        })
     }
 }
+

@@ -1,60 +1,31 @@
-use thiserror::Error;
+use thiserror::{Error};
 
 #[derive(Error, Debug)]
 pub enum ApiError {
     #[error("BadRequestError: Bad request - {{message}}")]
-    BadRequestError {
-        message: String,
-        field: Option<String>,
-        details: Option<String>,
-    },
+    BadRequestError { message: String, field: Option<String>, details: Option<String> },
     #[error("UnauthorizedError: Authentication failed - {{message}}")]
-    UnauthorizedError {
-        message: String,
-        auth_type: Option<String>,
-    },
+    UnauthorizedError { message: String, auth_type: Option<String> },
     #[error("UnsupportedMediaTypeError: {{message}}")]
     UnsupportedMediaTypeError { message: String },
     #[error("UnprocessableEntityError: Unprocessable entity - {{message}}")]
-    UnprocessableEntityError {
-        message: String,
-        field: Option<String>,
-        validation_error: Option<String>,
-    },
+    UnprocessableEntityError { message: String, field: Option<String>, validation_error: Option<String> },
     #[error("TooManyRequestsError: Rate limit exceeded - {{message}}")]
-    TooManyRequestsError {
-        message: String,
-        retry_after_seconds: Option<u64>,
-        limit_type: Option<String>,
-    },
+    TooManyRequestsError { message: String, retry_after_seconds: Option<u64>, limit_type: Option<String> },
     #[error("ForbiddenError: Access forbidden - {{message}}")]
-    ForbiddenError {
-        message: String,
-        resource: Option<String>,
-        required_permission: Option<String>,
-    },
+    ForbiddenError { message: String, resource: Option<String>, required_permission: Option<String> },
     #[error("NotFoundError: Resource not found - {{message}}")]
-    NotFoundError {
-        message: String,
-        resource_id: Option<String>,
-        resource_type: Option<String>,
-    },
+    NotFoundError { message: String, resource_id: Option<String>, resource_type: Option<String> },
     #[error("BadGatewayError: {{message}}")]
     BadGatewayError { message: String },
     #[error("ServiceUnavailableError: {{message}}")]
     ServiceUnavailableError { message: String },
     #[error("ConflictError: Conflict - {{message}}")]
-    ConflictError {
-        message: String,
-        conflict_type: Option<String>,
-    },
+    ConflictError { message: String, conflict_type: Option<String> },
     #[error("ContentTooLargeError: {{message}}")]
     ContentTooLargeError { message: String },
     #[error("InternalServerError: Internal server error - {{message}}")]
-    InternalServerError {
-        message: String,
-        error_id: Option<String>,
-    },
+    InternalServerError { message: String, error_id: Option<String> },
     #[error("NotImplementedError: {{message}}")]
     NotImplementedError { message: String },
     #[error("GatewayTimeoutError: {{message}}")]
@@ -83,321 +54,236 @@ pub enum ApiError {
 
 impl ApiError {
     pub fn from_response(status_code: u16, body: Option<&str>) -> Self {
-        match status_code {
-            400 => {
-                // Parse error body for BadRequestError;
-                if let Some(body_str) = body {
-                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
-                        return Self::BadRequestError {
-                            message: parsed
-                                .get("message")
-                                .and_then(|v| v.as_str())
-                                .unwrap_or("Unknown error")
-                                .to_string(),
-                            field: parsed
-                                .get("field")
-                                .and_then(|v| v.as_str().map(|s| s.to_string())),
-                            details: parsed
-                                .get("details")
-                                .and_then(|v| v.as_str().map(|s| s.to_string())),
-                        };
-                    }
+    match status_code {
+        400 => {
+            // Parse error body for BadRequestError;
+            if let Some(body_str) = body {
+                if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                    return Self::BadRequestError {
+                        message: parsed.get("message").and_then(|v| v.as_str()).unwrap_or("Unknown error").to_string(),
+                        field: parsed.get("field").and_then(|v| v.as_str().map(|s| s.to_string())),
+                        details: parsed.get("details").and_then(|v| v.as_str().map(|s| s.to_string()))
+                    };
                 }
-                return Self::BadRequestError {
-                    message: body.unwrap_or("Unknown error").to_string(),
-                    field: None,
-                    details: None,
-                };
             }
-            401 => {
-                // Parse error body for UnauthorizedError;
-                if let Some(body_str) = body {
-                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
-                        return Self::UnauthorizedError {
-                            message: parsed
-                                .get("message")
-                                .and_then(|v| v.as_str())
-                                .unwrap_or("Unknown error")
-                                .to_string(),
-                            auth_type: parsed
-                                .get("auth_type")
-                                .and_then(|v| v.as_str().map(|s| s.to_string())),
-                        };
-                    }
-                }
-                return Self::UnauthorizedError {
-                    message: body.unwrap_or("Unknown error").to_string(),
-                    auth_type: None,
-                };
-            }
-            415 => {
-                // Parse error body for UnsupportedMediaTypeError;
-                if let Some(body_str) = body {
-                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
-                        return Self::UnsupportedMediaTypeError {
-                            message: parsed
-                                .get("message")
-                                .and_then(|v| v.as_str())
-                                .unwrap_or("Unknown error")
-                                .to_string(),
-                        };
-                    }
-                }
-                return Self::UnsupportedMediaTypeError {
-                    message: body.unwrap_or("Unknown error").to_string(),
-                };
-            }
-            422 => {
-                // Parse error body for UnprocessableEntityError;
-                if let Some(body_str) = body {
-                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
-                        return Self::UnprocessableEntityError {
-                            message: parsed
-                                .get("message")
-                                .and_then(|v| v.as_str())
-                                .unwrap_or("Unknown error")
-                                .to_string(),
-                            field: parsed
-                                .get("field")
-                                .and_then(|v| v.as_str().map(|s| s.to_string())),
-                            validation_error: parsed
-                                .get("validation_error")
-                                .and_then(|v| v.as_str().map(|s| s.to_string())),
-                        };
-                    }
-                }
-                return Self::UnprocessableEntityError {
-                    message: body.unwrap_or("Unknown error").to_string(),
-                    field: None,
-                    validation_error: None,
-                };
-            }
-            429 => {
-                // Parse error body for TooManyRequestsError;
-                if let Some(body_str) = body {
-                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
-                        return Self::TooManyRequestsError {
-                            message: parsed
-                                .get("message")
-                                .and_then(|v| v.as_str())
-                                .unwrap_or("Unknown error")
-                                .to_string(),
-                            retry_after_seconds: parsed
-                                .get("retry_after_seconds")
-                                .and_then(|v| v.as_u64()),
-                            limit_type: parsed
-                                .get("limit_type")
-                                .and_then(|v| v.as_str().map(|s| s.to_string())),
-                        };
-                    }
-                }
-                return Self::TooManyRequestsError {
-                    message: body.unwrap_or("Unknown error").to_string(),
-                    retry_after_seconds: None,
-                    limit_type: None,
-                };
-            }
-            403 => {
-                // Parse error body for ForbiddenError;
-                if let Some(body_str) = body {
-                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
-                        return Self::ForbiddenError {
-                            message: parsed
-                                .get("message")
-                                .and_then(|v| v.as_str())
-                                .unwrap_or("Unknown error")
-                                .to_string(),
-                            resource: parsed
-                                .get("resource")
-                                .and_then(|v| v.as_str().map(|s| s.to_string())),
-                            required_permission: parsed
-                                .get("required_permission")
-                                .and_then(|v| v.as_str().map(|s| s.to_string())),
-                        };
-                    }
-                }
-                return Self::ForbiddenError {
-                    message: body.unwrap_or("Unknown error").to_string(),
-                    resource: None,
-                    required_permission: None,
-                };
-            }
-            404 => {
-                // Parse error body for NotFoundError;
-                if let Some(body_str) = body {
-                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
-                        return Self::NotFoundError {
-                            message: parsed
-                                .get("message")
-                                .and_then(|v| v.as_str())
-                                .unwrap_or("Unknown error")
-                                .to_string(),
-                            resource_id: parsed
-                                .get("resource_id")
-                                .and_then(|v| v.as_str().map(|s| s.to_string())),
-                            resource_type: parsed
-                                .get("resource_type")
-                                .and_then(|v| v.as_str().map(|s| s.to_string())),
-                        };
-                    }
-                }
-                return Self::NotFoundError {
-                    message: body.unwrap_or("Unknown error").to_string(),
-                    resource_id: None,
-                    resource_type: None,
-                };
-            }
-            502 => {
-                // Parse error body for BadGatewayError;
-                if let Some(body_str) = body {
-                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
-                        return Self::BadGatewayError {
-                            message: parsed
-                                .get("message")
-                                .and_then(|v| v.as_str())
-                                .unwrap_or("Unknown error")
-                                .to_string(),
-                        };
-                    }
-                }
-                return Self::BadGatewayError {
-                    message: body.unwrap_or("Unknown error").to_string(),
-                };
-            }
-            503 => {
-                // Parse error body for ServiceUnavailableError;
-                if let Some(body_str) = body {
-                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
-                        return Self::ServiceUnavailableError {
-                            message: parsed
-                                .get("message")
-                                .and_then(|v| v.as_str())
-                                .unwrap_or("Unknown error")
-                                .to_string(),
-                        };
-                    }
-                }
-                return Self::ServiceUnavailableError {
-                    message: body.unwrap_or("Unknown error").to_string(),
-                };
-            }
-            409 => {
-                // Parse error body for ConflictError;
-                if let Some(body_str) = body {
-                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
-                        return Self::ConflictError {
-                            message: parsed
-                                .get("message")
-                                .and_then(|v| v.as_str())
-                                .unwrap_or("Unknown error")
-                                .to_string(),
-                            conflict_type: parsed
-                                .get("conflict_type")
-                                .and_then(|v| v.as_str().map(|s| s.to_string())),
-                        };
-                    }
-                }
-                return Self::ConflictError {
-                    message: body.unwrap_or("Unknown error").to_string(),
-                    conflict_type: None,
-                };
-            }
-            413 => {
-                // Parse error body for ContentTooLargeError;
-                if let Some(body_str) = body {
-                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
-                        return Self::ContentTooLargeError {
-                            message: parsed
-                                .get("message")
-                                .and_then(|v| v.as_str())
-                                .unwrap_or("Unknown error")
-                                .to_string(),
-                        };
-                    }
-                }
-                return Self::ContentTooLargeError {
-                    message: body.unwrap_or("Unknown error").to_string(),
-                };
-            }
-            500 => {
-                // Parse error body for InternalServerError;
-                if let Some(body_str) = body {
-                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
-                        return Self::InternalServerError {
-                            message: parsed
-                                .get("message")
-                                .and_then(|v| v.as_str())
-                                .unwrap_or("Unknown error")
-                                .to_string(),
-                            error_id: parsed
-                                .get("error_id")
-                                .and_then(|v| v.as_str().map(|s| s.to_string())),
-                        };
-                    }
-                }
-                return Self::InternalServerError {
-                    message: body.unwrap_or("Unknown error").to_string(),
-                    error_id: None,
-                };
-            }
-            501 => {
-                // Parse error body for NotImplementedError;
-                if let Some(body_str) = body {
-                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
-                        return Self::NotImplementedError {
-                            message: parsed
-                                .get("message")
-                                .and_then(|v| v.as_str())
-                                .unwrap_or("Unknown error")
-                                .to_string(),
-                        };
-                    }
-                }
-                return Self::NotImplementedError {
-                    message: body.unwrap_or("Unknown error").to_string(),
-                };
-            }
-            504 => {
-                // Parse error body for GatewayTimeoutError;
-                if let Some(body_str) = body {
-                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
-                        return Self::GatewayTimeoutError {
-                            message: parsed
-                                .get("message")
-                                .and_then(|v| v.as_str())
-                                .unwrap_or("Unknown error")
-                                .to_string(),
-                        };
-                    }
-                }
-                return Self::GatewayTimeoutError {
-                    message: body.unwrap_or("Unknown error").to_string(),
-                };
-            }
-            412 => {
-                // Parse error body for PreconditionFailedError;
-                if let Some(body_str) = body {
-                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
-                        return Self::PreconditionFailedError {
-                            message: parsed
-                                .get("message")
-                                .and_then(|v| v.as_str())
-                                .unwrap_or("Unknown error")
-                                .to_string(),
-                        };
-                    }
-                }
-                return Self::PreconditionFailedError {
-                    message: body.unwrap_or("Unknown error").to_string(),
-                };
-            }
-            _ => Self::Http {
-                status: status_code,
+            return Self::BadRequestError {
                 message: body.unwrap_or("Unknown error").to_string(),
-            },
-        }
+                field: None,
+                details: None
+            };
+        },
+        401 => {
+            // Parse error body for UnauthorizedError;
+            if let Some(body_str) = body {
+                if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                    return Self::UnauthorizedError {
+                        message: parsed.get("message").and_then(|v| v.as_str()).unwrap_or("Unknown error").to_string(),
+                        auth_type: parsed.get("auth_type").and_then(|v| v.as_str().map(|s| s.to_string()))
+                    };
+                }
+            }
+            return Self::UnauthorizedError {
+                message: body.unwrap_or("Unknown error").to_string(),
+                auth_type: None
+            };
+        },
+        415 => {
+            // Parse error body for UnsupportedMediaTypeError;
+            if let Some(body_str) = body {
+                if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                    return Self::UnsupportedMediaTypeError {
+                        message: parsed.get("message").and_then(|v| v.as_str()).unwrap_or("Unknown error").to_string()
+                    };
+                }
+            }
+            return Self::UnsupportedMediaTypeError {
+                message: body.unwrap_or("Unknown error").to_string()
+            };
+        },
+        422 => {
+            // Parse error body for UnprocessableEntityError;
+            if let Some(body_str) = body {
+                if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                    return Self::UnprocessableEntityError {
+                        message: parsed.get("message").and_then(|v| v.as_str()).unwrap_or("Unknown error").to_string(),
+                        field: parsed.get("field").and_then(|v| v.as_str().map(|s| s.to_string())),
+                        validation_error: parsed.get("validation_error").and_then(|v| v.as_str().map(|s| s.to_string()))
+                    };
+                }
+            }
+            return Self::UnprocessableEntityError {
+                message: body.unwrap_or("Unknown error").to_string(),
+                field: None,
+                validation_error: None
+            };
+        },
+        429 => {
+            // Parse error body for TooManyRequestsError;
+            if let Some(body_str) = body {
+                if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                    return Self::TooManyRequestsError {
+                        message: parsed.get("message").and_then(|v| v.as_str()).unwrap_or("Unknown error").to_string(),
+                        retry_after_seconds: parsed.get("retry_after_seconds").and_then(|v| v.as_u64()),
+                        limit_type: parsed.get("limit_type").and_then(|v| v.as_str().map(|s| s.to_string()))
+                    };
+                }
+            }
+            return Self::TooManyRequestsError {
+                message: body.unwrap_or("Unknown error").to_string(),
+                retry_after_seconds: None,
+                limit_type: None
+            };
+        },
+        403 => {
+            // Parse error body for ForbiddenError;
+            if let Some(body_str) = body {
+                if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                    return Self::ForbiddenError {
+                        message: parsed.get("message").and_then(|v| v.as_str()).unwrap_or("Unknown error").to_string(),
+                        resource: parsed.get("resource").and_then(|v| v.as_str().map(|s| s.to_string())),
+                        required_permission: parsed.get("required_permission").and_then(|v| v.as_str().map(|s| s.to_string()))
+                    };
+                }
+            }
+            return Self::ForbiddenError {
+                message: body.unwrap_or("Unknown error").to_string(),
+                resource: None,
+                required_permission: None
+            };
+        },
+        404 => {
+            // Parse error body for NotFoundError;
+            if let Some(body_str) = body {
+                if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                    return Self::NotFoundError {
+                        message: parsed.get("message").and_then(|v| v.as_str()).unwrap_or("Unknown error").to_string(),
+                        resource_id: parsed.get("resource_id").and_then(|v| v.as_str().map(|s| s.to_string())),
+                        resource_type: parsed.get("resource_type").and_then(|v| v.as_str().map(|s| s.to_string()))
+                    };
+                }
+            }
+            return Self::NotFoundError {
+                message: body.unwrap_or("Unknown error").to_string(),
+                resource_id: None,
+                resource_type: None
+            };
+        },
+        502 => {
+            // Parse error body for BadGatewayError;
+            if let Some(body_str) = body {
+                if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                    return Self::BadGatewayError {
+                        message: parsed.get("message").and_then(|v| v.as_str()).unwrap_or("Unknown error").to_string()
+                    };
+                }
+            }
+            return Self::BadGatewayError {
+                message: body.unwrap_or("Unknown error").to_string()
+            };
+        },
+        503 => {
+            // Parse error body for ServiceUnavailableError;
+            if let Some(body_str) = body {
+                if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                    return Self::ServiceUnavailableError {
+                        message: parsed.get("message").and_then(|v| v.as_str()).unwrap_or("Unknown error").to_string()
+                    };
+                }
+            }
+            return Self::ServiceUnavailableError {
+                message: body.unwrap_or("Unknown error").to_string()
+            };
+        },
+        409 => {
+            // Parse error body for ConflictError;
+            if let Some(body_str) = body {
+                if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                    return Self::ConflictError {
+                        message: parsed.get("message").and_then(|v| v.as_str()).unwrap_or("Unknown error").to_string(),
+                        conflict_type: parsed.get("conflict_type").and_then(|v| v.as_str().map(|s| s.to_string()))
+                    };
+                }
+            }
+            return Self::ConflictError {
+                message: body.unwrap_or("Unknown error").to_string(),
+                conflict_type: None
+            };
+        },
+        413 => {
+            // Parse error body for ContentTooLargeError;
+            if let Some(body_str) = body {
+                if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                    return Self::ContentTooLargeError {
+                        message: parsed.get("message").and_then(|v| v.as_str()).unwrap_or("Unknown error").to_string()
+                    };
+                }
+            }
+            return Self::ContentTooLargeError {
+                message: body.unwrap_or("Unknown error").to_string()
+            };
+        },
+        500 => {
+            // Parse error body for InternalServerError;
+            if let Some(body_str) = body {
+                if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                    return Self::InternalServerError {
+                        message: parsed.get("message").and_then(|v| v.as_str()).unwrap_or("Unknown error").to_string(),
+                        error_id: parsed.get("error_id").and_then(|v| v.as_str().map(|s| s.to_string()))
+                    };
+                }
+            }
+            return Self::InternalServerError {
+                message: body.unwrap_or("Unknown error").to_string(),
+                error_id: None
+            };
+        },
+        501 => {
+            // Parse error body for NotImplementedError;
+            if let Some(body_str) = body {
+                if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                    return Self::NotImplementedError {
+                        message: parsed.get("message").and_then(|v| v.as_str()).unwrap_or("Unknown error").to_string()
+                    };
+                }
+            }
+            return Self::NotImplementedError {
+                message: body.unwrap_or("Unknown error").to_string()
+            };
+        },
+        504 => {
+            // Parse error body for GatewayTimeoutError;
+            if let Some(body_str) = body {
+                if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                    return Self::GatewayTimeoutError {
+                        message: parsed.get("message").and_then(|v| v.as_str()).unwrap_or("Unknown error").to_string()
+                    };
+                }
+            }
+            return Self::GatewayTimeoutError {
+                message: body.unwrap_or("Unknown error").to_string()
+            };
+        },
+        412 => {
+            // Parse error body for PreconditionFailedError;
+            if let Some(body_str) = body {
+                if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                    return Self::PreconditionFailedError {
+                        message: parsed.get("message").and_then(|v| v.as_str()).unwrap_or("Unknown error").to_string()
+                    };
+                }
+            }
+            return Self::PreconditionFailedError {
+                message: body.unwrap_or("Unknown error").to_string()
+            };
+        },
+        _ => Self::Http {
+            status: status_code,
+            message: body.unwrap_or("Unknown error").to_string()
+        },
     }
 }
+}
+
 
 /// Error returned when a required field was not set on a builder.
 #[derive(Debug)]

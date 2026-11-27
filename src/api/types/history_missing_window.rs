@@ -38,12 +38,8 @@ impl HistoryMissingWindowBuilder {
     /// - [`window_start`](HistoryMissingWindowBuilder::window_start)
     pub fn build(self) -> Result<HistoryMissingWindow, BuildError> {
         Ok(HistoryMissingWindow {
-            window_end: self
-                .window_end
-                .ok_or_else(|| BuildError::missing_field("window_end"))?,
-            window_start: self
-                .window_start
-                .ok_or_else(|| BuildError::missing_field("window_start"))?,
+            window_end: self.window_end.ok_or_else(|| BuildError::missing_field("window_end"))?,
+            window_start: self.window_start.ok_or_else(|| BuildError::missing_field("window_start"))?,
         })
     }
 }

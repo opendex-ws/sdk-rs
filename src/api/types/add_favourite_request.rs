@@ -39,12 +39,9 @@ impl AddFavouriteRequestBuilder {
     /// - [`token_address`](AddFavouriteRequestBuilder::token_address)
     pub fn build(self) -> Result<AddFavouriteRequest, BuildError> {
         Ok(AddFavouriteRequest {
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            token_address: self
-                .token_address
-                .ok_or_else(|| BuildError::missing_field("token_address"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            token_address: self.token_address.ok_or_else(|| BuildError::missing_field("token_address"))?,
         })
     }
 }
+

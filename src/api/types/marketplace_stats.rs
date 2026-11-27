@@ -130,17 +130,11 @@ impl MarketplaceStatsBuilder {
             creator_wagered_usd: self.creator_wagered_usd,
             creator_wagered_usd_str: self.creator_wagered_usd_str,
             metrics: self.metrics,
-            state: self
-                .state
-                .ok_or_else(|| BuildError::missing_field("state"))?,
-            stop_out: self
-                .stop_out
-                .ok_or_else(|| BuildError::missing_field("stop_out"))?,
+            state: self.state.ok_or_else(|| BuildError::missing_field("state"))?,
+            stop_out: self.stop_out.ok_or_else(|| BuildError::missing_field("stop_out"))?,
             total_volume_usd: self.total_volume_usd,
             total_volume_usd_str: self.total_volume_usd_str,
-            users: self
-                .users
-                .ok_or_else(|| BuildError::missing_field("users"))?,
+            users: self.users.ok_or_else(|| BuildError::missing_field("users"))?,
             volume_chart: self.volume_chart,
         })
     }

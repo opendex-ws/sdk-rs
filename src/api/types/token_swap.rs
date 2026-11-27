@@ -187,9 +187,7 @@ impl TokenSwapBuilder {
     /// - [`wallet_address`](TokenSwapBuilder::wallet_address)
     pub fn build(self) -> Result<TokenSwap, BuildError> {
         Ok(TokenSwap {
-            token_swap_record_fields: self
-                .token_swap_record_fields
-                .ok_or_else(|| BuildError::missing_field("token_swap_record_fields"))?,
+            token_swap_record_fields: self.token_swap_record_fields.ok_or_else(|| BuildError::missing_field("token_swap_record_fields"))?,
             bot_program: self.bot_program,
             capability: self.capability,
             correction_version: self.correction_version,
@@ -198,22 +196,14 @@ impl TokenSwapBuilder {
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             is_builder: self.is_builder,
             is_dev: self.is_dev,
-            is_outlier: self
-                .is_outlier
-                .ok_or_else(|| BuildError::missing_field("is_outlier"))?,
+            is_outlier: self.is_outlier.ok_or_else(|| BuildError::missing_field("is_outlier"))?,
             labels: self.labels,
             launch_origin: self.launch_origin,
-            pair_address: self
-                .pair_address
-                .ok_or_else(|| BuildError::missing_field("pair_address"))?,
-            platform_type: self
-                .platform_type
-                .ok_or_else(|| BuildError::missing_field("platform_type"))?,
+            pair_address: self.pair_address.ok_or_else(|| BuildError::missing_field("pair_address"))?,
+            platform_type: self.platform_type.ok_or_else(|| BuildError::missing_field("platform_type"))?,
             pool_assessment: self.pool_assessment,
             tx_place_percent: self.tx_place_percent,
-            wallet_address: self
-                .wallet_address
-                .ok_or_else(|| BuildError::missing_field("wallet_address"))?,
+            wallet_address: self.wallet_address.ok_or_else(|| BuildError::missing_field("wallet_address"))?,
         })
     }
 }

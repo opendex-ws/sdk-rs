@@ -99,12 +99,8 @@ impl WatchlistPageResponseBuilder {
         Ok(WatchlistPageResponse {
             feed: self.feed.ok_or_else(|| BuildError::missing_field("feed"))?,
             meta: self.meta.ok_or_else(|| BuildError::missing_field("meta"))?,
-            ranking: self
-                .ranking
-                .ok_or_else(|| BuildError::missing_field("ranking"))?,
-            sources: self
-                .sources
-                .ok_or_else(|| BuildError::missing_field("sources"))?,
+            ranking: self.ranking.ok_or_else(|| BuildError::missing_field("ranking"))?,
+            sources: self.sources.ok_or_else(|| BuildError::missing_field("sources"))?,
             tg_chat_senders: self.tg_chat_senders,
             tg_chat_topics: self.tg_chat_topics,
             tg_chats: self.tg_chats,

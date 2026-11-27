@@ -31,9 +31,8 @@ impl GetFilterFieldsQueryRequestBuilder {
     /// - [`field_keys`](GetFilterFieldsQueryRequestBuilder::field_keys)
     pub fn build(self) -> Result<GetFilterFieldsQueryRequest, BuildError> {
         Ok(GetFilterFieldsQueryRequest {
-            field_keys: self
-                .field_keys
-                .ok_or_else(|| BuildError::missing_field("field_keys"))?,
+            field_keys: self.field_keys.ok_or_else(|| BuildError::missing_field("field_keys"))?,
         })
     }
 }
+

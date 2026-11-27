@@ -46,15 +46,9 @@ impl WatchlistListTriggerSourceFourBuilder {
     /// - [`r#type`](WatchlistListTriggerSourceFourBuilder::r#type)
     pub fn build(self) -> Result<WatchlistListTriggerSourceFour, BuildError> {
         Ok(WatchlistListTriggerSourceFour {
-            thesis_source_identity_fields: self
-                .thesis_source_identity_fields
-                .ok_or_else(|| BuildError::missing_field("thesis_source_identity_fields"))?,
-            thesis_call_context_fields: self
-                .thesis_call_context_fields
-                .ok_or_else(|| BuildError::missing_field("thesis_call_context_fields"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            thesis_source_identity_fields: self.thesis_source_identity_fields.ok_or_else(|| BuildError::missing_field("thesis_source_identity_fields"))?,
+            thesis_call_context_fields: self.thesis_call_context_fields.ok_or_else(|| BuildError::missing_field("thesis_call_context_fields"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

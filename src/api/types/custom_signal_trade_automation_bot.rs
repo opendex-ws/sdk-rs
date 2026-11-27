@@ -47,12 +47,8 @@ impl CustomSignalTradeAutomationBotBuilder {
     pub fn build(self) -> Result<CustomSignalTradeAutomationBot, BuildError> {
         Ok(CustomSignalTradeAutomationBot {
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
-            is_enabled: self
-                .is_enabled
-                .ok_or_else(|| BuildError::missing_field("is_enabled"))?,
-            source: self
-                .source
-                .ok_or_else(|| BuildError::missing_field("source"))?,
+            is_enabled: self.is_enabled.ok_or_else(|| BuildError::missing_field("is_enabled"))?,
+            source: self.source.ok_or_else(|| BuildError::missing_field("source"))?,
         })
     }
 }

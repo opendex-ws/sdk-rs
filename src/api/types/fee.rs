@@ -45,12 +45,8 @@ impl FeeBuilder {
     /// - [`kind`](FeeBuilder::kind)
     pub fn build(self) -> Result<Fee, BuildError> {
         Ok(Fee {
-            amount_atomic: self
-                .amount_atomic
-                .ok_or_else(|| BuildError::missing_field("amount_atomic"))?,
-            asset: self
-                .asset
-                .ok_or_else(|| BuildError::missing_field("asset"))?,
+            amount_atomic: self.amount_atomic.ok_or_else(|| BuildError::missing_field("amount_atomic"))?,
+            asset: self.asset.ok_or_else(|| BuildError::missing_field("asset"))?,
             kind: self.kind.ok_or_else(|| BuildError::missing_field("kind"))?,
         })
     }

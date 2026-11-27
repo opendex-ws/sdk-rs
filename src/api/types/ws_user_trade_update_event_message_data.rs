@@ -36,12 +36,8 @@ impl WsUserTradeUpdateEventMessageDataBuilder {
     /// - [`trade`](WsUserTradeUpdateEventMessageDataBuilder::trade)
     pub fn build(self) -> Result<WsUserTradeUpdateEventMessageData, BuildError> {
         Ok(WsUserTradeUpdateEventMessageData {
-            detail: self
-                .detail
-                .ok_or_else(|| BuildError::missing_field("detail"))?,
-            trade: self
-                .trade
-                .ok_or_else(|| BuildError::missing_field("trade"))?,
+            detail: self.detail.ok_or_else(|| BuildError::missing_field("detail"))?,
+            trade: self.trade.ok_or_else(|| BuildError::missing_field("trade"))?,
         })
     }
 }

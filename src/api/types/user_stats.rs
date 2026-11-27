@@ -40,12 +40,8 @@ impl UserStatsBuilder {
     /// - [`recent_swaps`](UserStatsBuilder::recent_swaps)
     pub fn build(self) -> Result<UserStats, BuildError> {
         Ok(UserStats {
-            chains: self
-                .chains
-                .ok_or_else(|| BuildError::missing_field("chains"))?,
-            recent_swaps: self
-                .recent_swaps
-                .ok_or_else(|| BuildError::missing_field("recent_swaps"))?,
+            chains: self.chains.ok_or_else(|| BuildError::missing_field("chains"))?,
+            recent_swaps: self.recent_swaps.ok_or_else(|| BuildError::missing_field("recent_swaps"))?,
         })
     }
 }

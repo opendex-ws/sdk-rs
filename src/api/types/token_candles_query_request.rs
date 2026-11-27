@@ -66,9 +66,7 @@ impl TokenCandlesQueryRequestBuilder {
     /// - [`timeframe`](TokenCandlesQueryRequestBuilder::timeframe)
     pub fn build(self) -> Result<TokenCandlesQueryRequest, BuildError> {
         Ok(TokenCandlesQueryRequest {
-            timeframe: self
-                .timeframe
-                .ok_or_else(|| BuildError::missing_field("timeframe"))?,
+            timeframe: self.timeframe.ok_or_else(|| BuildError::missing_field("timeframe"))?,
             mode: self.mode,
             from: self.from,
             to: self.to,
@@ -76,3 +74,4 @@ impl TokenCandlesQueryRequestBuilder {
         })
     }
 }
+

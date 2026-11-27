@@ -119,25 +119,15 @@ impl AffiliateWithdrawalSummaryResponseBuilder {
     /// - [`usdc`](AffiliateWithdrawalSummaryResponseBuilder::usdc)
     pub fn build(self) -> Result<AffiliateWithdrawalSummaryResponse, BuildError> {
         Ok(AffiliateWithdrawalSummaryResponse {
-            available_lamports: self
-                .available_lamports
-                .ok_or_else(|| BuildError::missing_field("available_lamports"))?,
+            available_lamports: self.available_lamports.ok_or_else(|| BuildError::missing_field("available_lamports"))?,
             chains: self.chains,
             explorer_url: self.explorer_url,
-            has_enough_sol: self
-                .has_enough_sol
-                .ok_or_else(|| BuildError::missing_field("has_enough_sol"))?,
+            has_enough_sol: self.has_enough_sol.ok_or_else(|| BuildError::missing_field("has_enough_sol"))?,
             pending_idempotency_key: self.pending_idempotency_key,
-            recipient: self
-                .recipient
-                .ok_or_else(|| BuildError::missing_field("recipient"))?,
-            required_lamports: self
-                .required_lamports
-                .ok_or_else(|| BuildError::missing_field("required_lamports"))?,
+            recipient: self.recipient.ok_or_else(|| BuildError::missing_field("recipient"))?,
+            required_lamports: self.required_lamports.ok_or_else(|| BuildError::missing_field("required_lamports"))?,
             sol: self.sol.ok_or_else(|| BuildError::missing_field("sol"))?,
-            status: self
-                .status
-                .ok_or_else(|| BuildError::missing_field("status"))?,
+            status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
             transaction_signature: self.transaction_signature,
             usdc: self.usdc.ok_or_else(|| BuildError::missing_field("usdc"))?,
         })

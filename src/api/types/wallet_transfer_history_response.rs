@@ -87,25 +87,13 @@ impl WalletTransferHistoryResponseBuilder {
     /// - [`wallet_address`](WalletTransferHistoryResponseBuilder::wallet_address)
     pub fn build(self) -> Result<WalletTransferHistoryResponse, BuildError> {
         Ok(WalletTransferHistoryResponse {
-            cursor_pagination_fields: self
-                .cursor_pagination_fields
-                .ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            cursor_pagination_fields: self.cursor_pagination_fields.ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
             committed_through: self.committed_through,
-            coverage_start: self
-                .coverage_start
-                .ok_or_else(|| BuildError::missing_field("coverage_start"))?,
-            items: self
-                .items
-                .ok_or_else(|| BuildError::missing_field("items"))?,
-            retention_days: self
-                .retention_days
-                .ok_or_else(|| BuildError::missing_field("retention_days"))?,
-            wallet_address: self
-                .wallet_address
-                .ok_or_else(|| BuildError::missing_field("wallet_address"))?,
+            coverage_start: self.coverage_start.ok_or_else(|| BuildError::missing_field("coverage_start"))?,
+            items: self.items.ok_or_else(|| BuildError::missing_field("items"))?,
+            retention_days: self.retention_days.ok_or_else(|| BuildError::missing_field("retention_days"))?,
+            wallet_address: self.wallet_address.ok_or_else(|| BuildError::missing_field("wallet_address"))?,
         })
     }
 }

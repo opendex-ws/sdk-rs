@@ -30,9 +30,7 @@ impl LabeledWalletFeedResponseBuilder {
     /// - [`swaps`](LabeledWalletFeedResponseBuilder::swaps)
     pub fn build(self) -> Result<LabeledWalletFeedResponse, BuildError> {
         Ok(LabeledWalletFeedResponse {
-            swaps: self
-                .swaps
-                .ok_or_else(|| BuildError::missing_field("swaps"))?,
+            swaps: self.swaps.ok_or_else(|| BuildError::missing_field("swaps"))?,
         })
     }
 }

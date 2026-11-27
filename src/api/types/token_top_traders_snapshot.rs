@@ -30,9 +30,7 @@ impl TokenTopTradersSnapshotBuilder {
     /// - [`traders`](TokenTopTradersSnapshotBuilder::traders)
     pub fn build(self) -> Result<TokenTopTradersSnapshot, BuildError> {
         Ok(TokenTopTradersSnapshot {
-            traders: self
-                .traders
-                .ok_or_else(|| BuildError::missing_field("traders"))?,
+            traders: self.traders.ok_or_else(|| BuildError::missing_field("traders"))?,
         })
     }
 }

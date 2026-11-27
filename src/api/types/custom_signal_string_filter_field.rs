@@ -46,13 +46,9 @@ impl CustomSignalStringFilterFieldBuilder {
     /// - [`r#type`](CustomSignalStringFilterFieldBuilder::r#type)
     pub fn build(self) -> Result<CustomSignalStringFilterField, BuildError> {
         Ok(CustomSignalStringFilterField {
-            ever_optional: self
-                .ever_optional
-                .ok_or_else(|| BuildError::missing_field("ever_optional"))?,
+            ever_optional: self.ever_optional.ok_or_else(|| BuildError::missing_field("ever_optional"))?,
             key: self.key.ok_or_else(|| BuildError::missing_field("key"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

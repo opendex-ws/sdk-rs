@@ -41,12 +41,8 @@ impl TokenCandleUpdatePriceFormatBuilder {
     /// - [`precision`](TokenCandleUpdatePriceFormatBuilder::precision)
     pub fn build(self) -> Result<TokenCandleUpdatePriceFormat, BuildError> {
         Ok(TokenCandleUpdatePriceFormat {
-            min_move: self
-                .min_move
-                .ok_or_else(|| BuildError::missing_field("min_move"))?,
-            precision: self
-                .precision
-                .ok_or_else(|| BuildError::missing_field("precision"))?,
+            min_move: self.min_move.ok_or_else(|| BuildError::missing_field("min_move"))?,
+            precision: self.precision.ok_or_else(|| BuildError::missing_field("precision"))?,
         })
     }
 }

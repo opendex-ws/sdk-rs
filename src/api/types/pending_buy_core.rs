@@ -49,15 +49,9 @@ impl PendingBuyCoreBuilder {
     /// - [`strategy`](PendingBuyCoreBuilder::strategy)
     pub fn build(self) -> Result<PendingBuyCore, BuildError> {
         Ok(PendingBuyCore {
-            amount: self
-                .amount
-                .ok_or_else(|| BuildError::missing_field("amount"))?,
-            buy_with: self
-                .buy_with
-                .ok_or_else(|| BuildError::missing_field("buy_with"))?,
-            strategy: self
-                .strategy
-                .ok_or_else(|| BuildError::missing_field("strategy"))?,
+            amount: self.amount.ok_or_else(|| BuildError::missing_field("amount"))?,
+            buy_with: self.buy_with.ok_or_else(|| BuildError::missing_field("buy_with"))?,
+            strategy: self.strategy.ok_or_else(|| BuildError::missing_field("strategy"))?,
         })
     }
 }

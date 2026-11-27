@@ -156,36 +156,18 @@ impl TradeQuoteResponseBuilder {
     /// - [`side`](TradeQuoteResponseBuilder::side)
     pub fn build(self) -> Result<TradeQuoteResponse, BuildError> {
         Ok(TradeQuoteResponse {
-            amount_in: self
-                .amount_in
-                .ok_or_else(|| BuildError::missing_field("amount_in"))?,
-            amount_in_str: self
-                .amount_in_str
-                .ok_or_else(|| BuildError::missing_field("amount_in_str"))?,
-            expected_out: self
-                .expected_out
-                .ok_or_else(|| BuildError::missing_field("expected_out"))?,
-            expected_out_str: self
-                .expected_out_str
-                .ok_or_else(|| BuildError::missing_field("expected_out_str"))?,
-            input_token: self
-                .input_token
-                .ok_or_else(|| BuildError::missing_field("input_token"))?,
+            amount_in: self.amount_in.ok_or_else(|| BuildError::missing_field("amount_in"))?,
+            amount_in_str: self.amount_in_str.ok_or_else(|| BuildError::missing_field("amount_in_str"))?,
+            expected_out: self.expected_out.ok_or_else(|| BuildError::missing_field("expected_out"))?,
+            expected_out_str: self.expected_out_str.ok_or_else(|| BuildError::missing_field("expected_out_str"))?,
+            input_token: self.input_token.ok_or_else(|| BuildError::missing_field("input_token"))?,
             legs: self.legs.ok_or_else(|| BuildError::missing_field("legs"))?,
             min_amount_out: self.min_amount_out,
             min_amount_out_str: self.min_amount_out_str,
-            output_token: self
-                .output_token
-                .ok_or_else(|| BuildError::missing_field("output_token"))?,
-            pair_address: self
-                .pair_address
-                .ok_or_else(|| BuildError::missing_field("pair_address"))?,
-            platform_fee: self
-                .platform_fee
-                .ok_or_else(|| BuildError::missing_field("platform_fee"))?,
-            price_impact_pct: self
-                .price_impact_pct
-                .ok_or_else(|| BuildError::missing_field("price_impact_pct"))?,
+            output_token: self.output_token.ok_or_else(|| BuildError::missing_field("output_token"))?,
+            pair_address: self.pair_address.ok_or_else(|| BuildError::missing_field("pair_address"))?,
+            platform_fee: self.platform_fee.ok_or_else(|| BuildError::missing_field("platform_fee"))?,
+            price_impact_pct: self.price_impact_pct.ok_or_else(|| BuildError::missing_field("price_impact_pct"))?,
             side: self.side.ok_or_else(|| BuildError::missing_field("side"))?,
         })
     }

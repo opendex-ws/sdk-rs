@@ -121,40 +121,18 @@ impl PolymarketActivationBuilder {
     /// - [`state`](PolymarketActivationBuilder::state)
     pub fn build(self) -> Result<PolymarketActivation, BuildError> {
         Ok(PolymarketActivation {
-            allowances: self
-                .allowances
-                .ok_or_else(|| BuildError::missing_field("allowances"))?,
-            balances: self
-                .balances
-                .ok_or_else(|| BuildError::missing_field("balances"))?,
-            blocked: self
-                .blocked
-                .ok_or_else(|| BuildError::missing_field("blocked"))?,
-            deployed: self
-                .deployed
-                .ok_or_else(|| BuildError::missing_field("deployed"))?,
-            deposit_wallet: self
-                .deposit_wallet
-                .ok_or_else(|| BuildError::missing_field("deposit_wallet"))?,
-            exchange: self
-                .exchange
-                .ok_or_else(|| BuildError::missing_field("exchange"))?,
-            failed: self
-                .failed
-                .ok_or_else(|| BuildError::missing_field("failed"))?,
-            funder: self
-                .funder
-                .ok_or_else(|| BuildError::missing_field("funder"))?,
+            allowances: self.allowances.ok_or_else(|| BuildError::missing_field("allowances"))?,
+            balances: self.balances.ok_or_else(|| BuildError::missing_field("balances"))?,
+            blocked: self.blocked.ok_or_else(|| BuildError::missing_field("blocked"))?,
+            deployed: self.deployed.ok_or_else(|| BuildError::missing_field("deployed"))?,
+            deposit_wallet: self.deposit_wallet.ok_or_else(|| BuildError::missing_field("deposit_wallet"))?,
+            exchange: self.exchange.ok_or_else(|| BuildError::missing_field("exchange"))?,
+            failed: self.failed.ok_or_else(|| BuildError::missing_field("failed"))?,
+            funder: self.funder.ok_or_else(|| BuildError::missing_field("funder"))?,
             legacy_wallet: self.legacy_wallet,
-            phase: self
-                .phase
-                .ok_or_else(|| BuildError::missing_field("phase"))?,
-            ready: self
-                .ready
-                .ok_or_else(|| BuildError::missing_field("ready"))?,
-            state: self
-                .state
-                .ok_or_else(|| BuildError::missing_field("state"))?,
+            phase: self.phase.ok_or_else(|| BuildError::missing_field("phase"))?,
+            ready: self.ready.ok_or_else(|| BuildError::missing_field("ready"))?,
+            state: self.state.ok_or_else(|| BuildError::missing_field("state"))?,
         })
     }
 }

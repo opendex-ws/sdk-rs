@@ -79,13 +79,9 @@ impl TradeQuoteLegBuilder {
     pub fn build(self) -> Result<TradeQuoteLeg, BuildError> {
         Ok(TradeQuoteLeg {
             input_symbol: self.input_symbol,
-            input_token: self
-                .input_token
-                .ok_or_else(|| BuildError::missing_field("input_token"))?,
+            input_token: self.input_token.ok_or_else(|| BuildError::missing_field("input_token"))?,
             output_symbol: self.output_symbol,
-            output_token: self
-                .output_token
-                .ok_or_else(|| BuildError::missing_field("output_token"))?,
+            output_token: self.output_token.ok_or_else(|| BuildError::missing_field("output_token"))?,
             pool: self.pool.ok_or_else(|| BuildError::missing_field("pool"))?,
             venue: self.venue,
         })

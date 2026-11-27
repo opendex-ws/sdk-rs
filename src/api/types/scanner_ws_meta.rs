@@ -50,9 +50,7 @@ impl ScannerWsMetaBuilder {
     /// - [`end_cursor`](ScannerWsMetaBuilder::end_cursor)
     pub fn build(self) -> Result<ScannerWsMeta, BuildError> {
         Ok(ScannerWsMeta {
-            end_cursor: self
-                .end_cursor
-                .ok_or_else(|| BuildError::missing_field("end_cursor"))?,
+            end_cursor: self.end_cursor.ok_or_else(|| BuildError::missing_field("end_cursor"))?,
             view: self.view,
             window_id: self.window_id,
         })

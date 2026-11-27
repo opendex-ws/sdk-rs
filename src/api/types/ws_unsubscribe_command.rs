@@ -51,12 +51,8 @@ impl WsUnsubscribeCommandBuilder {
     pub fn build(self) -> Result<WsUnsubscribeCommand, BuildError> {
         Ok(WsUnsubscribeCommand {
             request_id: self.request_id,
-            sub_id: self
-                .sub_id
-                .ok_or_else(|| BuildError::missing_field("sub_id"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            sub_id: self.sub_id.ok_or_else(|| BuildError::missing_field("sub_id"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

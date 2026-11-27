@@ -58,13 +58,9 @@ impl WsBroadcastBotsTradesEventBuilder {
     pub fn build(self) -> Result<WsBroadcastBotsTradesEvent, BuildError> {
         Ok(WsBroadcastBotsTradesEvent {
             data: self.data.ok_or_else(|| BuildError::missing_field("data"))?,
-            event: self
-                .event
-                .ok_or_else(|| BuildError::missing_field("event"))?,
+            event: self.event.ok_or_else(|| BuildError::missing_field("event"))?,
             meta: self.meta.ok_or_else(|| BuildError::missing_field("meta"))?,
-            topic: self
-                .topic
-                .ok_or_else(|| BuildError::missing_field("topic"))?,
+            topic: self.topic.ok_or_else(|| BuildError::missing_field("topic"))?,
         })
     }
 }

@@ -29,9 +29,8 @@ impl SetUsernameRequestBuilder {
     /// - [`username`](SetUsernameRequestBuilder::username)
     pub fn build(self) -> Result<SetUsernameRequest, BuildError> {
         Ok(SetUsernameRequest {
-            username: self
-                .username
-                .ok_or_else(|| BuildError::missing_field("username"))?,
+            username: self.username.ok_or_else(|| BuildError::missing_field("username"))?,
         })
     }
 }
+

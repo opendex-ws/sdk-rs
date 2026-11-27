@@ -41,12 +41,8 @@ impl WaasWalletDtoBuilder {
     /// - [`public_key`](WaasWalletDtoBuilder::public_key)
     pub fn build(self) -> Result<WaasWalletDto, BuildError> {
         Ok(WaasWalletDto {
-            chain_id: self
-                .chain_id
-                .ok_or_else(|| BuildError::missing_field("chain_id"))?,
-            public_key: self
-                .public_key
-                .ok_or_else(|| BuildError::missing_field("public_key"))?,
+            chain_id: self.chain_id.ok_or_else(|| BuildError::missing_field("chain_id"))?,
+            public_key: self.public_key.ok_or_else(|| BuildError::missing_field("public_key"))?,
         })
     }
 }

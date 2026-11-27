@@ -58,11 +58,10 @@ impl ProfilesSearchQueryRequestBuilder {
     pub fn build(self) -> Result<ProfilesSearchQueryRequest, BuildError> {
         Ok(ProfilesSearchQueryRequest {
             q: self.q.ok_or_else(|| BuildError::missing_field("q"))?,
-            sources: self
-                .sources
-                .ok_or_else(|| BuildError::missing_field("sources"))?,
+            sources: self.sources.ok_or_else(|| BuildError::missing_field("sources"))?,
             chain: self.chain,
             cursor: self.cursor,
         })
     }
 }
+

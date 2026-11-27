@@ -9,6 +9,9 @@ pub struct RingsSizesQueryRequest {
     pub to: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub asset: Option<RingSizeAsset>,
+    #[serde(rename = "hideBots")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hide_bots: Option<bool>,
 }
 
 impl RingsSizesQueryRequest {
@@ -23,6 +26,7 @@ pub struct RingsSizesQueryRequestBuilder {
     from: Option<String>,
     to: Option<String>,
     asset: Option<RingSizeAsset>,
+    hide_bots: Option<bool>,
 }
 
 impl RingsSizesQueryRequestBuilder {
@@ -41,12 +45,19 @@ impl RingsSizesQueryRequestBuilder {
         self
     }
 
+    pub fn hide_bots(mut self, value: bool) -> Self {
+        self.hide_bots = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`RingsSizesQueryRequest`].
     pub fn build(self) -> Result<RingsSizesQueryRequest, BuildError> {
         Ok(RingsSizesQueryRequest {
             from: self.from,
             to: self.to,
             asset: self.asset,
+            hide_bots: self.hide_bots,
         })
     }
 }
+

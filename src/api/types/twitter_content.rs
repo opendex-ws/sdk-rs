@@ -39,9 +39,7 @@ impl TwitterContentBuilder {
     /// - [`media`](TwitterContentBuilder::media)
     pub fn build(self) -> Result<TwitterContent, BuildError> {
         Ok(TwitterContent {
-            media: self
-                .media
-                .ok_or_else(|| BuildError::missing_field("media"))?,
+            media: self.media.ok_or_else(|| BuildError::missing_field("media"))?,
             text: self.text,
         })
     }

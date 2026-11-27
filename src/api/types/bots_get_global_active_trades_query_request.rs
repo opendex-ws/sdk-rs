@@ -64,3 +64,4 @@ impl BotsGetGlobalActiveTradesQueryRequestBuilder {
         })
     }
 }
+

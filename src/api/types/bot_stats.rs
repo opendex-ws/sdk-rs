@@ -92,24 +92,12 @@ impl BotStatsBuilder {
     /// - [`wins`](BotStatsBuilder::wins)
     pub fn build(self) -> Result<BotStats, BuildError> {
         Ok(BotStats {
-            bought_usd: self
-                .bought_usd
-                .ok_or_else(|| BuildError::missing_field("bought_usd"))?,
-            fees_usd: self
-                .fees_usd
-                .ok_or_else(|| BuildError::missing_field("fees_usd"))?,
-            losses: self
-                .losses
-                .ok_or_else(|| BuildError::missing_field("losses"))?,
-            profit_usd: self
-                .profit_usd
-                .ok_or_else(|| BuildError::missing_field("profit_usd"))?,
-            sold_usd: self
-                .sold_usd
-                .ok_or_else(|| BuildError::missing_field("sold_usd"))?,
-            trades: self
-                .trades
-                .ok_or_else(|| BuildError::missing_field("trades"))?,
+            bought_usd: self.bought_usd.ok_or_else(|| BuildError::missing_field("bought_usd"))?,
+            fees_usd: self.fees_usd.ok_or_else(|| BuildError::missing_field("fees_usd"))?,
+            losses: self.losses.ok_or_else(|| BuildError::missing_field("losses"))?,
+            profit_usd: self.profit_usd.ok_or_else(|| BuildError::missing_field("profit_usd"))?,
+            sold_usd: self.sold_usd.ok_or_else(|| BuildError::missing_field("sold_usd"))?,
+            trades: self.trades.ok_or_else(|| BuildError::missing_field("trades"))?,
             wins: self.wins.ok_or_else(|| BuildError::missing_field("wins"))?,
         })
     }

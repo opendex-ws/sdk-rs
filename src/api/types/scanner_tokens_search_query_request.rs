@@ -71,9 +71,8 @@ impl ScannerTokensSearchQueryRequestBuilder {
             chain: self.chain,
             time_frame: self.time_frame,
             cursor: self.cursor,
-            lookup: self
-                .lookup
-                .ok_or_else(|| BuildError::missing_field("lookup"))?,
+            lookup: self.lookup.ok_or_else(|| BuildError::missing_field("lookup"))?,
         })
     }
 }
+

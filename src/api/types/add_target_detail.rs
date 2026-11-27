@@ -50,12 +50,8 @@ impl AddTargetDetailBuilder {
     pub fn build(self) -> Result<AddTargetDetail, BuildError> {
         Ok(AddTargetDetail {
             applied_settings: self.applied_settings,
-            request: self
-                .request
-                .ok_or_else(|| BuildError::missing_field("request"))?,
-            target: self
-                .target
-                .ok_or_else(|| BuildError::missing_field("target"))?,
+            request: self.request.ok_or_else(|| BuildError::missing_field("request"))?,
+            target: self.target.ok_or_else(|| BuildError::missing_field("target"))?,
         })
     }
 }

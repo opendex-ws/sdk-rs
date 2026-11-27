@@ -49,13 +49,9 @@ impl PresetBuyTradeRequestBuilder {
     /// - [`preset`](PresetBuyTradeRequestBuilder::preset)
     pub fn build(self) -> Result<PresetBuyTradeRequest, BuildError> {
         Ok(PresetBuyTradeRequest {
-            buy_core_partial_fields: self
-                .buy_core_partial_fields
-                .ok_or_else(|| BuildError::missing_field("buy_core_partial_fields"))?,
+            buy_core_partial_fields: self.buy_core_partial_fields.ok_or_else(|| BuildError::missing_field("buy_core_partial_fields"))?,
             pair_address: self.pair_address,
-            preset: self
-                .preset
-                .ok_or_else(|| BuildError::missing_field("preset"))?,
+            preset: self.preset.ok_or_else(|| BuildError::missing_field("preset"))?,
         })
     }
 }

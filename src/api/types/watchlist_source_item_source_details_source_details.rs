@@ -41,9 +41,7 @@ impl WatchlistSourceItemSourceDetailsSourceDetailsBuilder {
     pub fn build(self) -> Result<WatchlistSourceItemSourceDetailsSourceDetails, BuildError> {
         Ok(WatchlistSourceItemSourceDetailsSourceDetails {
             sources: self.sources,
-            token_filter: self
-                .token_filter
-                .ok_or_else(|| BuildError::missing_field("token_filter"))?,
+            token_filter: self.token_filter.ok_or_else(|| BuildError::missing_field("token_filter"))?,
         })
     }
 }

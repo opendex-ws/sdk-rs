@@ -37,16 +37,10 @@ impl WsBroadcastTradeSellSubmittedUserTradeUpdateEventDataBuilder {
     /// This method will fail if any of the following fields are not set:
     /// - [`detail`](WsBroadcastTradeSellSubmittedUserTradeUpdateEventDataBuilder::detail)
     /// - [`trade`](WsBroadcastTradeSellSubmittedUserTradeUpdateEventDataBuilder::trade)
-    pub fn build(
-        self,
-    ) -> Result<WsBroadcastTradeSellSubmittedUserTradeUpdateEventData, BuildError> {
+    pub fn build(self) -> Result<WsBroadcastTradeSellSubmittedUserTradeUpdateEventData, BuildError> {
         Ok(WsBroadcastTradeSellSubmittedUserTradeUpdateEventData {
-            detail: self
-                .detail
-                .ok_or_else(|| BuildError::missing_field("detail"))?,
-            trade: self
-                .trade
-                .ok_or_else(|| BuildError::missing_field("trade"))?,
+            detail: self.detail.ok_or_else(|| BuildError::missing_field("detail"))?,
+            trade: self.trade.ok_or_else(|| BuildError::missing_field("trade"))?,
         })
     }
 }

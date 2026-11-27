@@ -92,24 +92,12 @@ impl SolSwapQuickConfirmDetailBuilder {
     pub fn build(self) -> Result<SolSwapQuickConfirmDetail, BuildError> {
         Ok(SolSwapQuickConfirmDetail {
             fee: self.fee.ok_or_else(|| BuildError::missing_field("fee"))?,
-            message_type: self
-                .message_type
-                .ok_or_else(|| BuildError::missing_field("message_type"))?,
-            received: self
-                .received
-                .ok_or_else(|| BuildError::missing_field("received"))?,
-            slot_address: self
-                .slot_address
-                .ok_or_else(|| BuildError::missing_field("slot_address"))?,
-            spent: self
-                .spent
-                .ok_or_else(|| BuildError::missing_field("spent"))?,
-            swap_type: self
-                .swap_type
-                .ok_or_else(|| BuildError::missing_field("swap_type"))?,
-            token_address: self
-                .token_address
-                .ok_or_else(|| BuildError::missing_field("token_address"))?,
+            message_type: self.message_type.ok_or_else(|| BuildError::missing_field("message_type"))?,
+            received: self.received.ok_or_else(|| BuildError::missing_field("received"))?,
+            slot_address: self.slot_address.ok_or_else(|| BuildError::missing_field("slot_address"))?,
+            spent: self.spent.ok_or_else(|| BuildError::missing_field("spent"))?,
+            swap_type: self.swap_type.ok_or_else(|| BuildError::missing_field("swap_type"))?,
+            token_address: self.token_address.ok_or_else(|| BuildError::missing_field("token_address"))?,
         })
     }
 }

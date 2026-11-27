@@ -18,6 +18,9 @@ pub struct RingFeedRow {
     pub mint: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub receiver: Option<RingReceiver>,
+    /// Wallet that paid the transaction fee when it is not the owner (a relayer). Absent when the owner paid.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub relayer: Option<String>,
     pub slot: i64,
     pub tx: String,
     #[serde(rename = "usdValue")]
@@ -45,6 +48,7 @@ pub struct RingFeedRowBuilder {
     kind: Option<RingFeedRowKind>,
     mint: Option<String>,
     receiver: Option<RingReceiver>,
+    relayer: Option<String>,
     slot: Option<i64>,
     tx: Option<String>,
     usd_value: Option<f64>,
@@ -97,6 +101,11 @@ impl RingFeedRowBuilder {
         self
     }
 
+    pub fn relayer(mut self, value: impl Into<String>) -> Self {
+        self.relayer = Some(value.into());
+        self
+    }
+
     pub fn slot(mut self, value: i64) -> Self {
         self.slot = Some(value);
         self
@@ -130,26 +139,19 @@ impl RingFeedRowBuilder {
     pub fn build(self) -> Result<RingFeedRow, BuildError> {
         Ok(RingFeedRow {
             amount: self.amount,
-            block_time: self
-                .block_time
-                .ok_or_else(|| BuildError::missing_field("block_time"))?,
+            block_time: self.block_time.ok_or_else(|| BuildError::missing_field("block_time"))?,
             decimals: self.decimals,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
-            is_bot: self
-                .is_bot
-                .ok_or_else(|| BuildError::missing_field("is_bot"))?,
-            ix_kind: self
-                .ix_kind
-                .ok_or_else(|| BuildError::missing_field("ix_kind"))?,
+            is_bot: self.is_bot.ok_or_else(|| BuildError::missing_field("is_bot"))?,
+            ix_kind: self.ix_kind.ok_or_else(|| BuildError::missing_field("ix_kind"))?,
             kind: self.kind.ok_or_else(|| BuildError::missing_field("kind"))?,
             mint: self.mint,
             receiver: self.receiver,
+            relayer: self.relayer,
             slot: self.slot.ok_or_else(|| BuildError::missing_field("slot"))?,
             tx: self.tx.ok_or_else(|| BuildError::missing_field("tx"))?,
             usd_value: self.usd_value,
-            wallet: self
-                .wallet
-                .ok_or_else(|| BuildError::missing_field("wallet"))?,
+            wallet: self.wallet.ok_or_else(|| BuildError::missing_field("wallet"))?,
         })
     }
 }

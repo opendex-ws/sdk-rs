@@ -37,9 +37,7 @@ impl ChartMarkerThreeBuilder {
     /// - [`kind`](ChartMarkerThreeBuilder::kind)
     pub fn build(self) -> Result<ChartMarkerThree, BuildError> {
         Ok(ChartMarkerThree {
-            watchlist_call_item_fields: self
-                .watchlist_call_item_fields
-                .ok_or_else(|| BuildError::missing_field("watchlist_call_item_fields"))?,
+            watchlist_call_item_fields: self.watchlist_call_item_fields.ok_or_else(|| BuildError::missing_field("watchlist_call_item_fields"))?,
             kind: self.kind.ok_or_else(|| BuildError::missing_field("kind"))?,
         })
     }

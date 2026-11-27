@@ -71,20 +71,12 @@ impl MarketplaceFeedItemBuilder {
     /// - [`title`](MarketplaceFeedItemBuilder::title)
     pub fn build(self) -> Result<MarketplaceFeedItem, BuildError> {
         Ok(MarketplaceFeedItem {
-            call_details: self
-                .call_details
-                .ok_or_else(|| BuildError::missing_field("call_details"))?,
+            call_details: self.call_details.ok_or_else(|| BuildError::missing_field("call_details"))?,
             caller: self.caller,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
-            list_id: self
-                .list_id
-                .ok_or_else(|| BuildError::missing_field("list_id"))?,
-            redacted: self
-                .redacted
-                .ok_or_else(|| BuildError::missing_field("redacted"))?,
-            title: self
-                .title
-                .ok_or_else(|| BuildError::missing_field("title"))?,
+            list_id: self.list_id.ok_or_else(|| BuildError::missing_field("list_id"))?,
+            redacted: self.redacted.ok_or_else(|| BuildError::missing_field("redacted"))?,
+            title: self.title.ok_or_else(|| BuildError::missing_field("title"))?,
         })
     }
 }

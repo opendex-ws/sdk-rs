@@ -65,9 +65,7 @@ impl ComponentIdentityBuilder {
     /// - [`address`](ComponentIdentityBuilder::address)
     pub fn build(self) -> Result<ComponentIdentity, BuildError> {
         Ok(ComponentIdentity {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
             code_hash: self.code_hash,
             config_hash: self.config_hash,
             implementation: self.implementation,

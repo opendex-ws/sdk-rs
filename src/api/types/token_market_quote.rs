@@ -262,75 +262,29 @@ impl TokenMarketQuoteBuilder {
     /// - [`total_supply_str`](TokenMarketQuoteBuilder::total_supply_str)
     pub fn build(self) -> Result<TokenMarketQuote, BuildError> {
         Ok(TokenMarketQuote {
-            token_market_valuation_fields: self
-                .token_market_valuation_fields
-                .ok_or_else(|| BuildError::missing_field("token_market_valuation_fields"))?,
-            fully_diluted_value: self
-                .fully_diluted_value
-                .ok_or_else(|| BuildError::missing_field("fully_diluted_value"))?,
-            fully_diluted_value_str: self
-                .fully_diluted_value_str
-                .ok_or_else(|| BuildError::missing_field("fully_diluted_value_str"))?,
-            liquidity_change_pct: self
-                .liquidity_change_pct
-                .ok_or_else(|| BuildError::missing_field("liquidity_change_pct"))?,
-            liquidity_initial_native: self
-                .liquidity_initial_native
-                .ok_or_else(|| BuildError::missing_field("liquidity_initial_native"))?,
-            liquidity_initial_native_str: self
-                .liquidity_initial_native_str
-                .ok_or_else(|| BuildError::missing_field("liquidity_initial_native_str"))?,
-            liquidity_initial_usd: self
-                .liquidity_initial_usd
-                .ok_or_else(|| BuildError::missing_field("liquidity_initial_usd"))?,
-            liquidity_initial_usd_str: self
-                .liquidity_initial_usd_str
-                .ok_or_else(|| BuildError::missing_field("liquidity_initial_usd_str"))?,
-            liquidity_native: self
-                .liquidity_native
-                .ok_or_else(|| BuildError::missing_field("liquidity_native"))?,
-            liquidity_native_str: self
-                .liquidity_native_str
-                .ok_or_else(|| BuildError::missing_field("liquidity_native_str"))?,
-            liquidity_usd: self
-                .liquidity_usd
-                .ok_or_else(|| BuildError::missing_field("liquidity_usd"))?,
-            liquidity_usd_str: self
-                .liquidity_usd_str
-                .ok_or_else(|| BuildError::missing_field("liquidity_usd_str"))?,
-            market_cap_change_pct: self
-                .market_cap_change_pct
-                .ok_or_else(|| BuildError::missing_field("market_cap_change_pct"))?,
-            market_cap_initial_native: self
-                .market_cap_initial_native
-                .ok_or_else(|| BuildError::missing_field("market_cap_initial_native"))?,
-            market_cap_initial_native_str: self
-                .market_cap_initial_native_str
-                .ok_or_else(|| BuildError::missing_field("market_cap_initial_native_str"))?,
-            market_cap_initial_usd: self
-                .market_cap_initial_usd
-                .ok_or_else(|| BuildError::missing_field("market_cap_initial_usd"))?,
-            market_cap_initial_usd_str: self
-                .market_cap_initial_usd_str
-                .ok_or_else(|| BuildError::missing_field("market_cap_initial_usd_str"))?,
-            pooled_quote_token: self
-                .pooled_quote_token
-                .ok_or_else(|| BuildError::missing_field("pooled_quote_token"))?,
-            pooled_quote_token_str: self
-                .pooled_quote_token_str
-                .ok_or_else(|| BuildError::missing_field("pooled_quote_token_str"))?,
-            pooled_token: self
-                .pooled_token
-                .ok_or_else(|| BuildError::missing_field("pooled_token"))?,
-            pooled_token_str: self
-                .pooled_token_str
-                .ok_or_else(|| BuildError::missing_field("pooled_token_str"))?,
-            total_supply: self
-                .total_supply
-                .ok_or_else(|| BuildError::missing_field("total_supply"))?,
-            total_supply_str: self
-                .total_supply_str
-                .ok_or_else(|| BuildError::missing_field("total_supply_str"))?,
+            token_market_valuation_fields: self.token_market_valuation_fields.ok_or_else(|| BuildError::missing_field("token_market_valuation_fields"))?,
+            fully_diluted_value: self.fully_diluted_value.ok_or_else(|| BuildError::missing_field("fully_diluted_value"))?,
+            fully_diluted_value_str: self.fully_diluted_value_str.ok_or_else(|| BuildError::missing_field("fully_diluted_value_str"))?,
+            liquidity_change_pct: self.liquidity_change_pct.ok_or_else(|| BuildError::missing_field("liquidity_change_pct"))?,
+            liquidity_initial_native: self.liquidity_initial_native.ok_or_else(|| BuildError::missing_field("liquidity_initial_native"))?,
+            liquidity_initial_native_str: self.liquidity_initial_native_str.ok_or_else(|| BuildError::missing_field("liquidity_initial_native_str"))?,
+            liquidity_initial_usd: self.liquidity_initial_usd.ok_or_else(|| BuildError::missing_field("liquidity_initial_usd"))?,
+            liquidity_initial_usd_str: self.liquidity_initial_usd_str.ok_or_else(|| BuildError::missing_field("liquidity_initial_usd_str"))?,
+            liquidity_native: self.liquidity_native.ok_or_else(|| BuildError::missing_field("liquidity_native"))?,
+            liquidity_native_str: self.liquidity_native_str.ok_or_else(|| BuildError::missing_field("liquidity_native_str"))?,
+            liquidity_usd: self.liquidity_usd.ok_or_else(|| BuildError::missing_field("liquidity_usd"))?,
+            liquidity_usd_str: self.liquidity_usd_str.ok_or_else(|| BuildError::missing_field("liquidity_usd_str"))?,
+            market_cap_change_pct: self.market_cap_change_pct.ok_or_else(|| BuildError::missing_field("market_cap_change_pct"))?,
+            market_cap_initial_native: self.market_cap_initial_native.ok_or_else(|| BuildError::missing_field("market_cap_initial_native"))?,
+            market_cap_initial_native_str: self.market_cap_initial_native_str.ok_or_else(|| BuildError::missing_field("market_cap_initial_native_str"))?,
+            market_cap_initial_usd: self.market_cap_initial_usd.ok_or_else(|| BuildError::missing_field("market_cap_initial_usd"))?,
+            market_cap_initial_usd_str: self.market_cap_initial_usd_str.ok_or_else(|| BuildError::missing_field("market_cap_initial_usd_str"))?,
+            pooled_quote_token: self.pooled_quote_token.ok_or_else(|| BuildError::missing_field("pooled_quote_token"))?,
+            pooled_quote_token_str: self.pooled_quote_token_str.ok_or_else(|| BuildError::missing_field("pooled_quote_token_str"))?,
+            pooled_token: self.pooled_token.ok_or_else(|| BuildError::missing_field("pooled_token"))?,
+            pooled_token_str: self.pooled_token_str.ok_or_else(|| BuildError::missing_field("pooled_token_str"))?,
+            total_supply: self.total_supply.ok_or_else(|| BuildError::missing_field("total_supply"))?,
+            total_supply_str: self.total_supply_str.ok_or_else(|| BuildError::missing_field("total_supply_str"))?,
         })
     }
 }

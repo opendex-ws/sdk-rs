@@ -45,15 +45,9 @@ impl WatchlistSourceItemFiveBuilder {
     /// - [`automation`](WatchlistSourceItemFiveBuilder::automation)
     pub fn build(self) -> Result<WatchlistSourceItemFive, BuildError> {
         Ok(WatchlistSourceItemFive {
-            thesis_source_identity_fields: self
-                .thesis_source_identity_fields
-                .ok_or_else(|| BuildError::missing_field("thesis_source_identity_fields"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
-            automation: self
-                .automation
-                .ok_or_else(|| BuildError::missing_field("automation"))?,
+            thesis_source_identity_fields: self.thesis_source_identity_fields.ok_or_else(|| BuildError::missing_field("thesis_source_identity_fields"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
+            automation: self.automation.ok_or_else(|| BuildError::missing_field("automation"))?,
         })
     }
 }

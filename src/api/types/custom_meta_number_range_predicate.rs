@@ -45,13 +45,9 @@ impl CustomMetaNumberRangePredicateBuilder {
     /// - [`value`](CustomMetaNumberRangePredicateBuilder::value)
     pub fn build(self) -> Result<CustomMetaNumberRangePredicate, BuildError> {
         Ok(CustomMetaNumberRangePredicate {
-            field: self
-                .field
-                .ok_or_else(|| BuildError::missing_field("field"))?,
+            field: self.field.ok_or_else(|| BuildError::missing_field("field"))?,
             op: self.op.ok_or_else(|| BuildError::missing_field("op"))?,
-            value: self
-                .value
-                .ok_or_else(|| BuildError::missing_field("value"))?,
+            value: self.value.ok_or_else(|| BuildError::missing_field("value"))?,
         })
     }
 }

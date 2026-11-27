@@ -39,9 +39,7 @@ impl PolymarketTradesPageBuilder {
     pub fn build(self) -> Result<PolymarketTradesPage, BuildError> {
         Ok(PolymarketTradesPage {
             next_cursor: self.next_cursor,
-            trades: self
-                .trades
-                .ok_or_else(|| BuildError::missing_field("trades"))?,
+            trades: self.trades.ok_or_else(|| BuildError::missing_field("trades"))?,
         })
     }
 }

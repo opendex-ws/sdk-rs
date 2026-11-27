@@ -39,12 +39,8 @@ impl TokenCallsResponseBuilder {
     /// - [`calls`](TokenCallsResponseBuilder::calls)
     pub fn build(self) -> Result<TokenCallsResponse, BuildError> {
         Ok(TokenCallsResponse {
-            cursor_pagination_fields: self
-                .cursor_pagination_fields
-                .ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
-            calls: self
-                .calls
-                .ok_or_else(|| BuildError::missing_field("calls"))?,
+            cursor_pagination_fields: self.cursor_pagination_fields.ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
+            calls: self.calls.ok_or_else(|| BuildError::missing_field("calls"))?,
         })
     }
 }

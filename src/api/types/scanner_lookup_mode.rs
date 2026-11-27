@@ -31,9 +31,7 @@ impl ScannerLookupModeBuilder {
     /// - [`lookup`](ScannerLookupModeBuilder::lookup)
     pub fn build(self) -> Result<ScannerLookupMode, BuildError> {
         Ok(ScannerLookupMode {
-            lookup: self
-                .lookup
-                .ok_or_else(|| BuildError::missing_field("lookup"))?,
+            lookup: self.lookup.ok_or_else(|| BuildError::missing_field("lookup"))?,
         })
     }
 }

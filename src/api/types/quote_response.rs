@@ -23,7 +23,8 @@ pub struct QuoteResponse {
     pub request_id: String,
     pub submit: SubmitAction,
     pub version: i64,
-    pub withdraw3: Withdraw3Action,
+    #[serde(rename = "withdraw3")]
+    pub withdraw_3: Withdraw3Action,
 }
 
 impl QuoteResponse {
@@ -47,7 +48,7 @@ pub struct QuoteResponseBuilder {
     request_id: Option<String>,
     submit: Option<SubmitAction>,
     version: Option<i64>,
-    withdraw3: Option<Withdraw3Action>,
+    withdraw_3: Option<Withdraw3Action>,
 }
 
 impl QuoteResponseBuilder {
@@ -111,8 +112,8 @@ impl QuoteResponseBuilder {
         self
     }
 
-    pub fn withdraw3(mut self, value: Withdraw3Action) -> Self {
-        self.withdraw3 = Some(value);
+    pub fn withdraw_3(mut self, value: Withdraw3Action) -> Self {
+        self.withdraw_3 = Some(value);
         self
     }
 
@@ -129,44 +130,22 @@ impl QuoteResponseBuilder {
     /// - [`request_id`](QuoteResponseBuilder::request_id)
     /// - [`submit`](QuoteResponseBuilder::submit)
     /// - [`version`](QuoteResponseBuilder::version)
-    /// - [`withdraw3`](QuoteResponseBuilder::withdraw3)
+    /// - [`withdraw_3`](QuoteResponseBuilder::withdraw_3)
     pub fn build(self) -> Result<QuoteResponse, BuildError> {
         Ok(QuoteResponse {
-            amount: self
-                .amount
-                .ok_or_else(|| BuildError::missing_field("amount"))?,
-            amount_atomic: self
-                .amount_atomic
-                .ok_or_else(|| BuildError::missing_field("amount_atomic"))?,
-            destination_address: self
-                .destination_address
-                .ok_or_else(|| BuildError::missing_field("destination_address"))?,
-            expected_credit_atomic: self
-                .expected_credit_atomic
-                .ok_or_else(|| BuildError::missing_field("expected_credit_atomic"))?,
-            expires_at: self
-                .expires_at
-                .ok_or_else(|| BuildError::missing_field("expires_at"))?,
+            amount: self.amount.ok_or_else(|| BuildError::missing_field("amount"))?,
+            amount_atomic: self.amount_atomic.ok_or_else(|| BuildError::missing_field("amount_atomic"))?,
+            destination_address: self.destination_address.ok_or_else(|| BuildError::missing_field("destination_address"))?,
+            expected_credit_atomic: self.expected_credit_atomic.ok_or_else(|| BuildError::missing_field("expected_credit_atomic"))?,
+            expires_at: self.expires_at.ok_or_else(|| BuildError::missing_field("expires_at"))?,
             fees: self.fees.ok_or_else(|| BuildError::missing_field("fees"))?,
-            minimum_credit_atomic: self
-                .minimum_credit_atomic
-                .ok_or_else(|| BuildError::missing_field("minimum_credit_atomic"))?,
-            operation_id: self
-                .operation_id
-                .ok_or_else(|| BuildError::missing_field("operation_id"))?,
+            minimum_credit_atomic: self.minimum_credit_atomic.ok_or_else(|| BuildError::missing_field("minimum_credit_atomic"))?,
+            operation_id: self.operation_id.ok_or_else(|| BuildError::missing_field("operation_id"))?,
             owner_approval: self.owner_approval,
-            request_id: self
-                .request_id
-                .ok_or_else(|| BuildError::missing_field("request_id"))?,
-            submit: self
-                .submit
-                .ok_or_else(|| BuildError::missing_field("submit"))?,
-            version: self
-                .version
-                .ok_or_else(|| BuildError::missing_field("version"))?,
-            withdraw3: self
-                .withdraw3
-                .ok_or_else(|| BuildError::missing_field("withdraw3"))?,
+            request_id: self.request_id.ok_or_else(|| BuildError::missing_field("request_id"))?,
+            submit: self.submit.ok_or_else(|| BuildError::missing_field("submit"))?,
+            version: self.version.ok_or_else(|| BuildError::missing_field("version"))?,
+            withdraw_3: self.withdraw_3.ok_or_else(|| BuildError::missing_field("withdraw_3"))?,
         })
     }
 }

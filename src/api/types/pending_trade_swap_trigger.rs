@@ -4,19 +4,21 @@ pub use crate::prelude::*;
 #[serde(tag = "status")]
 #[non_exhaustive]
 pub enum PendingTradeSwapTrigger {
-    #[serde(rename = "AVAILABLE")]
-    #[non_exhaustive]
-    Available { value: PendingTradeSwapTriggerValue },
+        #[serde(rename = "AVAILABLE")]
+        #[non_exhaustive]
+        Available {
+            value: PendingTradeSwapTriggerValue,
+        },
 
-    #[serde(rename = "UNAVAILABLE")]
-    #[non_exhaustive]
-    Unavailable {},
+        #[serde(rename = "UNAVAILABLE")]
+        #[non_exhaustive]
+        Unavailable {},
 
-    /// Catch-all variant for unrecognized discriminant values.
-    /// If the server sends a discriminant not recognized by the current SDK
-    /// version, the raw payload is captured here so callers can still inspect it.
-    #[serde(untagged)]
-    __Unknown(serde_json::Value),
+        /// Catch-all variant for unrecognized discriminant values.
+        /// If the server sends a discriminant not recognized by the current SDK
+        /// version, the raw payload is captured here so callers can still inspect it.
+        #[serde(untagged)]
+        __Unknown(serde_json::Value),
 }
 
 impl PendingTradeSwapTrigger {

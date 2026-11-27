@@ -68,15 +68,11 @@ impl TokenMarketPumpfunFeeSharingBuilder {
     /// - [`shareholders`](TokenMarketPumpfunFeeSharingBuilder::shareholders)
     pub fn build(self) -> Result<TokenMarketPumpfunFeeSharing, BuildError> {
         Ok(TokenMarketPumpfunFeeSharing {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
             admin: self.admin,
             admin_revoked: self.admin_revoked,
             mint: self.mint,
-            shareholders: self
-                .shareholders
-                .ok_or_else(|| BuildError::missing_field("shareholders"))?,
+            shareholders: self.shareholders.ok_or_else(|| BuildError::missing_field("shareholders"))?,
         })
     }
 }

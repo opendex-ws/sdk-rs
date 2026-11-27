@@ -31,9 +31,8 @@ impl PolymarketFundingOperationQueryRequestBuilder {
     /// - [`operation_id`](PolymarketFundingOperationQueryRequestBuilder::operation_id)
     pub fn build(self) -> Result<PolymarketFundingOperationQueryRequest, BuildError> {
         Ok(PolymarketFundingOperationQueryRequest {
-            operation_id: self
-                .operation_id
-                .ok_or_else(|| BuildError::missing_field("operation_id"))?,
+            operation_id: self.operation_id.ok_or_else(|| BuildError::missing_field("operation_id"))?,
         })
     }
 }
+

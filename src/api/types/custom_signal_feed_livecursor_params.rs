@@ -34,10 +34,7 @@ pub struct CustomSignalFeedLivecursorParamsBuilder {
 }
 
 impl CustomSignalFeedLivecursorParamsBuilder {
-    pub fn custom_signal_watchlist_filters_core_fields(
-        mut self,
-        value: CustomSignalWatchlistFiltersCore,
-    ) -> Self {
+    pub fn custom_signal_watchlist_filters_core_fields(mut self, value: CustomSignalWatchlistFiltersCore) -> Self {
         self.custom_signal_watchlist_filters_core_fields = Some(value);
         self
     }
@@ -62,11 +59,7 @@ impl CustomSignalFeedLivecursorParamsBuilder {
     /// - [`custom_signal_watchlist_filters_core_fields`](CustomSignalFeedLivecursorParamsBuilder::custom_signal_watchlist_filters_core_fields)
     pub fn build(self) -> Result<CustomSignalFeedLivecursorParams, BuildError> {
         Ok(CustomSignalFeedLivecursorParams {
-            custom_signal_watchlist_filters_core_fields: self
-                .custom_signal_watchlist_filters_core_fields
-                .ok_or_else(|| {
-                    BuildError::missing_field("custom_signal_watchlist_filters_core_fields")
-                })?,
+            custom_signal_watchlist_filters_core_fields: self.custom_signal_watchlist_filters_core_fields.ok_or_else(|| BuildError::missing_field("custom_signal_watchlist_filters_core_fields"))?,
             end_cursor: self.end_cursor,
             meta_filter: self.meta_filter,
             start_cursor: self.start_cursor,

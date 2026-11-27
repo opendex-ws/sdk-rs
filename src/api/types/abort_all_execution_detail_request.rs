@@ -30,9 +30,7 @@ impl AbortAllExecutionDetailRequestBuilder {
     /// - [`trade_id`](AbortAllExecutionDetailRequestBuilder::trade_id)
     pub fn build(self) -> Result<AbortAllExecutionDetailRequest, BuildError> {
         Ok(AbortAllExecutionDetailRequest {
-            trade_id: self
-                .trade_id
-                .ok_or_else(|| BuildError::missing_field("trade_id"))?,
+            trade_id: self.trade_id.ok_or_else(|| BuildError::missing_field("trade_id"))?,
         })
     }
 }

@@ -98,30 +98,14 @@ impl ActiveTradeBuilder {
     /// - [`status`](ActiveTradeBuilder::status)
     pub fn build(self) -> Result<ActiveTrade, BuildError> {
         Ok(ActiveTrade {
-            trade_base_fields: self
-                .trade_base_fields
-                .ok_or_else(|| BuildError::missing_field("trade_base_fields"))?,
-            active_targets: self
-                .active_targets
-                .ok_or_else(|| BuildError::missing_field("active_targets"))?,
-            current_mcap: self
-                .current_mcap
-                .ok_or_else(|| BuildError::missing_field("current_mcap"))?,
-            current_price: self
-                .current_price
-                .ok_or_else(|| BuildError::missing_field("current_price"))?,
-            current_value: self
-                .current_value
-                .ok_or_else(|| BuildError::missing_field("current_value"))?,
-            pending_swaps: self
-                .pending_swaps
-                .ok_or_else(|| BuildError::missing_field("pending_swaps"))?,
-            settings: self
-                .settings
-                .ok_or_else(|| BuildError::missing_field("settings"))?,
-            status: self
-                .status
-                .ok_or_else(|| BuildError::missing_field("status"))?,
+            trade_base_fields: self.trade_base_fields.ok_or_else(|| BuildError::missing_field("trade_base_fields"))?,
+            active_targets: self.active_targets.ok_or_else(|| BuildError::missing_field("active_targets"))?,
+            current_mcap: self.current_mcap.ok_or_else(|| BuildError::missing_field("current_mcap"))?,
+            current_price: self.current_price.ok_or_else(|| BuildError::missing_field("current_price"))?,
+            current_value: self.current_value.ok_or_else(|| BuildError::missing_field("current_value"))?,
+            pending_swaps: self.pending_swaps.ok_or_else(|| BuildError::missing_field("pending_swaps"))?,
+            settings: self.settings.ok_or_else(|| BuildError::missing_field("settings"))?,
+            status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
         })
     }
 }

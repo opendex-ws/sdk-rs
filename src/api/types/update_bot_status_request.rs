@@ -29,9 +29,8 @@ impl UpdateBotStatusRequestBuilder {
     /// - [`status`](UpdateBotStatusRequestBuilder::status)
     pub fn build(self) -> Result<UpdateBotStatusRequest, BuildError> {
         Ok(UpdateBotStatusRequest {
-            status: self
-                .status
-                .ok_or_else(|| BuildError::missing_field("status"))?,
+            status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
         })
     }
 }
+

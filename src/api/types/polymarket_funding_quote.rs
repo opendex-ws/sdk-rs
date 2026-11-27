@@ -128,26 +128,16 @@ impl PolymarketFundingQuoteBuilder {
     pub fn build(self) -> Result<PolymarketFundingQuote, BuildError> {
         Ok(PolymarketFundingQuote {
             deposit_address: self.deposit_address,
-            destination_amount_atomic: self
-                .destination_amount_atomic
-                .ok_or_else(|| BuildError::missing_field("destination_amount_atomic"))?,
+            destination_amount_atomic: self.destination_amount_atomic.ok_or_else(|| BuildError::missing_field("destination_amount_atomic"))?,
             expected_credit_atomic: self.expected_credit_atomic,
-            expires_at: self
-                .expires_at
-                .ok_or_else(|| BuildError::missing_field("expires_at"))?,
+            expires_at: self.expires_at.ok_or_else(|| BuildError::missing_field("expires_at"))?,
             fees: self.fees.ok_or_else(|| BuildError::missing_field("fees"))?,
             maximum_spend_atomic: self.maximum_spend_atomic,
             minimum_credit_atomic: self.minimum_credit_atomic,
-            operation_id: self
-                .operation_id
-                .ok_or_else(|| BuildError::missing_field("operation_id"))?,
-            quote: self
-                .quote
-                .ok_or_else(|| BuildError::missing_field("quote"))?,
+            operation_id: self.operation_id.ok_or_else(|| BuildError::missing_field("operation_id"))?,
+            quote: self.quote.ok_or_else(|| BuildError::missing_field("quote"))?,
             source_address: self.source_address,
-            source_amount_atomic: self
-                .source_amount_atomic
-                .ok_or_else(|| BuildError::missing_field("source_amount_atomic"))?,
+            source_amount_atomic: self.source_amount_atomic.ok_or_else(|| BuildError::missing_field("source_amount_atomic"))?,
         })
     }
 }

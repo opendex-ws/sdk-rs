@@ -30,9 +30,7 @@ impl TgLoginStartResponseBuilder {
     /// - [`message`](TgLoginStartResponseBuilder::message)
     pub fn build(self) -> Result<TgLoginStartResponse, BuildError> {
         Ok(TgLoginStartResponse {
-            message: self
-                .message
-                .ok_or_else(|| BuildError::missing_field("message"))?,
+            message: self.message.ok_or_else(|| BuildError::missing_field("message"))?,
         })
     }
 }

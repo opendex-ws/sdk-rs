@@ -65,14 +65,10 @@ impl TokenMarketPumpfunFeeShareholderBuilder {
     /// - [`share_bps`](TokenMarketPumpfunFeeShareholderBuilder::share_bps)
     pub fn build(self) -> Result<TokenMarketPumpfunFeeShareholder, BuildError> {
         Ok(TokenMarketPumpfunFeeShareholder {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
             donation: self.donation,
             kind: self.kind,
-            share_bps: self
-                .share_bps
-                .ok_or_else(|| BuildError::missing_field("share_bps"))?,
+            share_bps: self.share_bps.ok_or_else(|| BuildError::missing_field("share_bps"))?,
             social: self.social,
         })
     }

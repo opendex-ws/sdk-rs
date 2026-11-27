@@ -60,18 +60,10 @@ impl MarketplaceVolumePointBuilder {
     /// - [`volume_usd_str`](MarketplaceVolumePointBuilder::volume_usd_str)
     pub fn build(self) -> Result<MarketplaceVolumePoint, BuildError> {
         Ok(MarketplaceVolumePoint {
-            timestamp: self
-                .timestamp
-                .ok_or_else(|| BuildError::missing_field("timestamp"))?,
-            timestamp_str: self
-                .timestamp_str
-                .ok_or_else(|| BuildError::missing_field("timestamp_str"))?,
-            volume_usd: self
-                .volume_usd
-                .ok_or_else(|| BuildError::missing_field("volume_usd"))?,
-            volume_usd_str: self
-                .volume_usd_str
-                .ok_or_else(|| BuildError::missing_field("volume_usd_str"))?,
+            timestamp: self.timestamp.ok_or_else(|| BuildError::missing_field("timestamp"))?,
+            timestamp_str: self.timestamp_str.ok_or_else(|| BuildError::missing_field("timestamp_str"))?,
+            volume_usd: self.volume_usd.ok_or_else(|| BuildError::missing_field("volume_usd"))?,
+            volume_usd_str: self.volume_usd_str.ok_or_else(|| BuildError::missing_field("volume_usd_str"))?,
         })
     }
 }

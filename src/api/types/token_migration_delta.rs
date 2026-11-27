@@ -66,10 +66,7 @@ impl TokenMigrationDeltaBuilder {
         self
     }
 
-    pub fn migrated_to_platform_type(
-        mut self,
-        value: TokenMigrationDeltaMigratedToPlatformType,
-    ) -> Self {
+    pub fn migrated_to_platform_type(mut self, value: TokenMigrationDeltaMigratedToPlatformType) -> Self {
         self.migrated_to_platform_type = Some(value);
         self
     }
@@ -93,23 +90,13 @@ impl TokenMigrationDeltaBuilder {
     /// - [`token_address`](TokenMigrationDeltaBuilder::token_address)
     pub fn build(self) -> Result<TokenMigrationDelta, BuildError> {
         Ok(TokenMigrationDelta {
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            migrated_to_pair_address: self
-                .migrated_to_pair_address
-                .ok_or_else(|| BuildError::missing_field("migrated_to_pair_address"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            migrated_to_pair_address: self.migrated_to_pair_address.ok_or_else(|| BuildError::missing_field("migrated_to_pair_address"))?,
             migrated_to_platform_address: self.migrated_to_platform_address,
             migrated_to_platform_name: self.migrated_to_platform_name,
-            migrated_to_platform_type: self
-                .migrated_to_platform_type
-                .ok_or_else(|| BuildError::missing_field("migrated_to_platform_type"))?,
-            pair_address: self
-                .pair_address
-                .ok_or_else(|| BuildError::missing_field("pair_address"))?,
-            token_address: self
-                .token_address
-                .ok_or_else(|| BuildError::missing_field("token_address"))?,
+            migrated_to_platform_type: self.migrated_to_platform_type.ok_or_else(|| BuildError::missing_field("migrated_to_platform_type"))?,
+            pair_address: self.pair_address.ok_or_else(|| BuildError::missing_field("pair_address"))?,
+            token_address: self.token_address.ok_or_else(|| BuildError::missing_field("token_address"))?,
         })
     }
 }

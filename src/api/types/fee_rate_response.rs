@@ -65,18 +65,10 @@ impl FeeRateResponseBuilder {
     /// - [`system_fee_rate`](FeeRateResponseBuilder::system_fee_rate)
     pub fn build(self) -> Result<FeeRateResponse, BuildError> {
         Ok(FeeRateResponse {
-            affiliate_rate: self
-                .affiliate_rate
-                .ok_or_else(|| BuildError::missing_field("affiliate_rate"))?,
-            cashback_available: self
-                .cashback_available
-                .ok_or_else(|| BuildError::missing_field("cashback_available"))?,
-            cashback_rate: self
-                .cashback_rate
-                .ok_or_else(|| BuildError::missing_field("cashback_rate"))?,
-            system_fee_rate: self
-                .system_fee_rate
-                .ok_or_else(|| BuildError::missing_field("system_fee_rate"))?,
+            affiliate_rate: self.affiliate_rate.ok_or_else(|| BuildError::missing_field("affiliate_rate"))?,
+            cashback_available: self.cashback_available.ok_or_else(|| BuildError::missing_field("cashback_available"))?,
+            cashback_rate: self.cashback_rate.ok_or_else(|| BuildError::missing_field("cashback_rate"))?,
+            system_fee_rate: self.system_fee_rate.ok_or_else(|| BuildError::missing_field("system_fee_rate"))?,
         })
     }
 }

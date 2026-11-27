@@ -59,18 +59,10 @@ impl ThesisSourceIdentityBuilder {
     /// - [`wallet_address`](ThesisSourceIdentityBuilder::wallet_address)
     pub fn build(self) -> Result<ThesisSourceIdentity, BuildError> {
         Ok(ThesisSourceIdentity {
-            watchlist_source_base_fields: self
-                .watchlist_source_base_fields
-                .ok_or_else(|| BuildError::missing_field("watchlist_source_base_fields"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            source: self
-                .source
-                .ok_or_else(|| BuildError::missing_field("source"))?,
-            wallet_address: self
-                .wallet_address
-                .ok_or_else(|| BuildError::missing_field("wallet_address"))?,
+            watchlist_source_base_fields: self.watchlist_source_base_fields.ok_or_else(|| BuildError::missing_field("watchlist_source_base_fields"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            source: self.source.ok_or_else(|| BuildError::missing_field("source"))?,
+            wallet_address: self.wallet_address.ok_or_else(|| BuildError::missing_field("wallet_address"))?,
         })
     }
 }

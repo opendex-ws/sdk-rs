@@ -52,9 +52,7 @@ impl CreateListSourceRequestBuilder {
         Ok(CreateListSourceRequest {
             image_data: self.image_data,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
-            token_filter: self
-                .token_filter
-                .ok_or_else(|| BuildError::missing_field("token_filter"))?,
+            token_filter: self.token_filter.ok_or_else(|| BuildError::missing_field("token_filter"))?,
         })
     }
 }

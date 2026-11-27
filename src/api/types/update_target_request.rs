@@ -40,12 +40,8 @@ impl UpdateTargetRequestBuilder {
     /// - [`target_id`](UpdateTargetRequestBuilder::target_id)
     pub fn build(self) -> Result<UpdateTargetRequest, BuildError> {
         Ok(UpdateTargetRequest {
-            target: self
-                .target
-                .ok_or_else(|| BuildError::missing_field("target"))?,
-            target_id: self
-                .target_id
-                .ok_or_else(|| BuildError::missing_field("target_id"))?,
+            target: self.target.ok_or_else(|| BuildError::missing_field("target"))?,
+            target_id: self.target_id.ok_or_else(|| BuildError::missing_field("target_id"))?,
         })
     }
 }

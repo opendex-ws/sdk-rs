@@ -50,9 +50,7 @@ impl ScannerQueryModeBuilder {
     pub fn build(self) -> Result<ScannerQueryMode, BuildError> {
         Ok(ScannerQueryMode {
             chain: self.chain,
-            query: self
-                .query
-                .ok_or_else(|| BuildError::missing_field("query"))?,
+            query: self.query.ok_or_else(|| BuildError::missing_field("query"))?,
             time_frame: self.time_frame,
         })
     }

@@ -99,26 +99,14 @@ impl ManagedTransferResponseBuilder {
     /// - [`sponsor_fee_atomic`](ManagedTransferResponseBuilder::sponsor_fee_atomic)
     pub fn build(self) -> Result<ManagedTransferResponse, BuildError> {
         Ok(ManagedTransferResponse {
-            creates_destination_account: self
-                .creates_destination_account
-                .ok_or_else(|| BuildError::missing_field("creates_destination_account"))?,
-            dry_run: self
-                .dry_run
-                .ok_or_else(|| BuildError::missing_field("dry_run"))?,
-            fee_payer: self
-                .fee_payer
-                .ok_or_else(|| BuildError::missing_field("fee_payer"))?,
-            funding_mode: self
-                .funding_mode
-                .ok_or_else(|| BuildError::missing_field("funding_mode"))?,
+            creates_destination_account: self.creates_destination_account.ok_or_else(|| BuildError::missing_field("creates_destination_account"))?,
+            dry_run: self.dry_run.ok_or_else(|| BuildError::missing_field("dry_run"))?,
+            fee_payer: self.fee_payer.ok_or_else(|| BuildError::missing_field("fee_payer"))?,
+            funding_mode: self.funding_mode.ok_or_else(|| BuildError::missing_field("funding_mode"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             signature: self.signature,
-            source_address: self
-                .source_address
-                .ok_or_else(|| BuildError::missing_field("source_address"))?,
-            sponsor_fee_atomic: self
-                .sponsor_fee_atomic
-                .ok_or_else(|| BuildError::missing_field("sponsor_fee_atomic"))?,
+            source_address: self.source_address.ok_or_else(|| BuildError::missing_field("source_address"))?,
+            sponsor_fee_atomic: self.sponsor_fee_atomic.ok_or_else(|| BuildError::missing_field("sponsor_fee_atomic"))?,
             status: self.status,
         })
     }

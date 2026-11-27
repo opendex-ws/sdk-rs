@@ -39,9 +39,7 @@ impl BotCreationConfigBuilder {
     /// - [`chain_configs`](BotCreationConfigBuilder::chain_configs)
     pub fn build(self) -> Result<BotCreationConfig, BuildError> {
         Ok(BotCreationConfig {
-            chain_configs: self
-                .chain_configs
-                .ok_or_else(|| BuildError::missing_field("chain_configs"))?,
+            chain_configs: self.chain_configs.ok_or_else(|| BuildError::missing_field("chain_configs"))?,
             limits: self.limits,
         })
     }

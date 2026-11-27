@@ -64,12 +64,8 @@ impl NativePriceValueBuilder {
     /// - [`price_usd_str`](NativePriceValueBuilder::price_usd_str)
     pub fn build(self) -> Result<NativePriceValue, BuildError> {
         Ok(NativePriceValue {
-            price_usd: self
-                .price_usd
-                .ok_or_else(|| BuildError::missing_field("price_usd"))?,
-            price_usd_str: self
-                .price_usd_str
-                .ok_or_else(|| BuildError::missing_field("price_usd_str"))?,
+            price_usd: self.price_usd.ok_or_else(|| BuildError::missing_field("price_usd"))?,
+            price_usd_str: self.price_usd_str.ok_or_else(|| BuildError::missing_field("price_usd_str"))?,
             source_generation: self.source_generation,
             source_timestamp_ms: self.source_timestamp_ms,
         })

@@ -91,9 +91,7 @@ impl TokenSocialDataBuilder {
             banner_url: self.banner_url,
             community: self.community,
             dev: self.dev,
-            links: self
-                .links
-                .ok_or_else(|| BuildError::missing_field("links"))?,
+            links: self.links.ok_or_else(|| BuildError::missing_field("links"))?,
             profile: self.profile,
             twitter_communities: self.twitter_communities,
         })

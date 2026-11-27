@@ -58,12 +58,8 @@ impl ErrorResponseBuilder {
     pub fn build(self) -> Result<ErrorResponse, BuildError> {
         Ok(ErrorResponse {
             code: self.code,
-            error: self
-                .error
-                .ok_or_else(|| BuildError::missing_field("error"))?,
-            message: self
-                .message
-                .ok_or_else(|| BuildError::missing_field("message"))?,
+            error: self.error.ok_or_else(|| BuildError::missing_field("error"))?,
+            message: self.message.ok_or_else(|| BuildError::missing_field("message"))?,
             retryable: self.retryable,
         })
     }

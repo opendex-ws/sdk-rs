@@ -56,16 +56,10 @@ impl CustomSignalEnumFilterFieldBuilder {
     /// - [`r#type`](CustomSignalEnumFilterFieldBuilder::r#type)
     pub fn build(self) -> Result<CustomSignalEnumFilterField, BuildError> {
         Ok(CustomSignalEnumFilterField {
-            ever_optional: self
-                .ever_optional
-                .ok_or_else(|| BuildError::missing_field("ever_optional"))?,
+            ever_optional: self.ever_optional.ok_or_else(|| BuildError::missing_field("ever_optional"))?,
             key: self.key.ok_or_else(|| BuildError::missing_field("key"))?,
-            known_enum_options: self
-                .known_enum_options
-                .ok_or_else(|| BuildError::missing_field("known_enum_options"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            known_enum_options: self.known_enum_options.ok_or_else(|| BuildError::missing_field("known_enum_options"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

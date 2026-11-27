@@ -30,9 +30,7 @@ impl ListCallContextBuilder {
     /// - [`trigger`](ListCallContextBuilder::trigger)
     pub fn build(self) -> Result<ListCallContext, BuildError> {
         Ok(ListCallContext {
-            trigger: self
-                .trigger
-                .ok_or_else(|| BuildError::missing_field("trigger"))?,
+            trigger: self.trigger.ok_or_else(|| BuildError::missing_field("trigger"))?,
         })
     }
 }

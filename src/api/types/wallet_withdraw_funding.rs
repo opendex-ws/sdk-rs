@@ -80,20 +80,12 @@ impl WalletWithdrawFundingBuilder {
     /// - [`requires_setup`](WalletWithdrawFundingBuilder::requires_setup)
     pub fn build(self) -> Result<WalletWithdrawFunding, BuildError> {
         Ok(WalletWithdrawFunding {
-            expires_at: self
-                .expires_at
-                .ok_or_else(|| BuildError::missing_field("expires_at"))?,
-            fee_amount_base_units: self
-                .fee_amount_base_units
-                .ok_or_else(|| BuildError::missing_field("fee_amount_base_units"))?,
+            expires_at: self.expires_at.ok_or_else(|| BuildError::missing_field("expires_at"))?,
+            fee_amount_base_units: self.fee_amount_base_units.ok_or_else(|| BuildError::missing_field("fee_amount_base_units"))?,
             fee_token_address: self.fee_token_address,
             mode: self.mode.ok_or_else(|| BuildError::missing_field("mode"))?,
-            recipient_amount_base_units: self
-                .recipient_amount_base_units
-                .ok_or_else(|| BuildError::missing_field("recipient_amount_base_units"))?,
-            requires_setup: self
-                .requires_setup
-                .ok_or_else(|| BuildError::missing_field("requires_setup"))?,
+            recipient_amount_base_units: self.recipient_amount_base_units.ok_or_else(|| BuildError::missing_field("recipient_amount_base_units"))?,
+            requires_setup: self.requires_setup.ok_or_else(|| BuildError::missing_field("requires_setup"))?,
         })
     }
 }

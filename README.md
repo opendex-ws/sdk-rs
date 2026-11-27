@@ -19,7 +19,7 @@ let client = ApiClient::new(ClientConfig {
     token: Some(token),
     ..Default::default()
 })?;
-client.auth_v2.auth_refresh(None).await?;
+client.auth_v_2.auth_refresh(None).await?;
 ```
 
 The generated REST client includes `auth_v2`, typed resources, and cursor pagination
@@ -51,7 +51,7 @@ let prepared = sdk
     .await?;
 let confirmed = sdk
     .rest
-    .user_v2
+    .user_v_2
     .confirm_wallet_withdrawal(
         &opendex::api::types::WalletWithdrawConfirmRequest {
             transaction_to_sign: prepared.transaction_to_sign,

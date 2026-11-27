@@ -128,9 +128,7 @@ impl Serialize for WsEventType {
             Self::TradeQuote => serializer.serialize_str("TRADE_QUOTE"),
             Self::UserFavourites => serializer.serialize_str("USER_FAVOURITES"),
             Self::ReferralCode => serializer.serialize_str("REFERRAL_CODE"),
-            Self::ReferralCommissionsSummary => {
-                serializer.serialize_str("REFERRAL_COMMISSIONS_SUMMARY")
-            }
+            Self::ReferralCommissionsSummary => serializer.serialize_str("REFERRAL_COMMISSIONS_SUMMARY"),
             Self::RewardsClaimedConfirmed => serializer.serialize_str("REWARDS_CLAIMED_CONFIRMED"),
             Self::UserTgStatus => serializer.serialize_str("USER_TG_STATUS"),
             Self::WatchlistTgChats => serializer.serialize_str("WATCHLIST_TG_CHATS"),

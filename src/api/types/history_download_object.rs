@@ -4,7 +4,8 @@ pub use crate::prelude::*;
 pub struct HistoryDownloadObject {
     #[serde(rename = "rowCount")]
     pub row_count: i64,
-    pub sha256: String,
+    #[serde(rename = "sha256")]
+    pub sha_256: String,
     /// HTTPS GET. Send no Authorization header. Stops working at `expiresAt`.
     pub url: String,
     #[serde(rename = "windowEnd")]
@@ -23,7 +24,7 @@ impl HistoryDownloadObject {
 #[non_exhaustive]
 pub struct HistoryDownloadObjectBuilder {
     row_count: Option<i64>,
-    sha256: Option<String>,
+    sha_256: Option<String>,
     url: Option<String>,
     window_end: Option<i64>,
     window_start: Option<i64>,
@@ -35,8 +36,8 @@ impl HistoryDownloadObjectBuilder {
         self
     }
 
-    pub fn sha256(mut self, value: impl Into<String>) -> Self {
-        self.sha256 = Some(value.into());
+    pub fn sha_256(mut self, value: impl Into<String>) -> Self {
+        self.sha_256 = Some(value.into());
         self
     }
 
@@ -58,25 +59,17 @@ impl HistoryDownloadObjectBuilder {
     /// Consumes the builder and constructs a [`HistoryDownloadObject`].
     /// This method will fail if any of the following fields are not set:
     /// - [`row_count`](HistoryDownloadObjectBuilder::row_count)
-    /// - [`sha256`](HistoryDownloadObjectBuilder::sha256)
+    /// - [`sha_256`](HistoryDownloadObjectBuilder::sha_256)
     /// - [`url`](HistoryDownloadObjectBuilder::url)
     /// - [`window_end`](HistoryDownloadObjectBuilder::window_end)
     /// - [`window_start`](HistoryDownloadObjectBuilder::window_start)
     pub fn build(self) -> Result<HistoryDownloadObject, BuildError> {
         Ok(HistoryDownloadObject {
-            row_count: self
-                .row_count
-                .ok_or_else(|| BuildError::missing_field("row_count"))?,
-            sha256: self
-                .sha256
-                .ok_or_else(|| BuildError::missing_field("sha256"))?,
+            row_count: self.row_count.ok_or_else(|| BuildError::missing_field("row_count"))?,
+            sha_256: self.sha_256.ok_or_else(|| BuildError::missing_field("sha_256"))?,
             url: self.url.ok_or_else(|| BuildError::missing_field("url"))?,
-            window_end: self
-                .window_end
-                .ok_or_else(|| BuildError::missing_field("window_end"))?,
-            window_start: self
-                .window_start
-                .ok_or_else(|| BuildError::missing_field("window_start"))?,
+            window_end: self.window_end.ok_or_else(|| BuildError::missing_field("window_end"))?,
+            window_start: self.window_start.ok_or_else(|| BuildError::missing_field("window_start"))?,
         })
     }
 }

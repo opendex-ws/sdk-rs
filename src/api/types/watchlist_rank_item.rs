@@ -47,15 +47,9 @@ impl WatchlistRankItemBuilder {
     /// - [`source`](WatchlistRankItemBuilder::source)
     pub fn build(self) -> Result<WatchlistRankItem, BuildError> {
         Ok(WatchlistRankItem {
-            watchlist_rank_item_base_fields: self
-                .watchlist_rank_item_base_fields
-                .ok_or_else(|| BuildError::missing_field("watchlist_rank_item_base_fields"))?,
-            automation: self
-                .automation
-                .ok_or_else(|| BuildError::missing_field("automation"))?,
-            source: self
-                .source
-                .ok_or_else(|| BuildError::missing_field("source"))?,
+            watchlist_rank_item_base_fields: self.watchlist_rank_item_base_fields.ok_or_else(|| BuildError::missing_field("watchlist_rank_item_base_fields"))?,
+            automation: self.automation.ok_or_else(|| BuildError::missing_field("automation"))?,
+            source: self.source.ok_or_else(|| BuildError::missing_field("source"))?,
         })
     }
 }

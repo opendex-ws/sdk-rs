@@ -10,6 +10,9 @@ pub struct RingsLinksQueryRequest {
     #[serde(rename = "minLabel")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub min_label: Option<RingLinkLabel>,
+    #[serde(rename = "hideBots")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hide_bots: Option<bool>,
 }
 
 impl RingsLinksQueryRequest {
@@ -24,6 +27,7 @@ pub struct RingsLinksQueryRequestBuilder {
     from: Option<String>,
     to: Option<String>,
     min_label: Option<RingLinkLabel>,
+    hide_bots: Option<bool>,
 }
 
 impl RingsLinksQueryRequestBuilder {
@@ -42,12 +46,19 @@ impl RingsLinksQueryRequestBuilder {
         self
     }
 
+    pub fn hide_bots(mut self, value: bool) -> Self {
+        self.hide_bots = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`RingsLinksQueryRequest`].
     pub fn build(self) -> Result<RingsLinksQueryRequest, BuildError> {
         Ok(RingsLinksQueryRequest {
             from: self.from,
             to: self.to,
             min_label: self.min_label,
+            hide_bots: self.hide_bots,
         })
     }
 }
+

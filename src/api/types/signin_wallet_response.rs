@@ -41,12 +41,8 @@ impl SigninWalletResponseBuilder {
     /// - [`wallet_address`](SigninWalletResponseBuilder::wallet_address)
     pub fn build(self) -> Result<SigninWalletResponse, BuildError> {
         Ok(SigninWalletResponse {
-            chain_id: self
-                .chain_id
-                .ok_or_else(|| BuildError::missing_field("chain_id"))?,
-            wallet_address: self
-                .wallet_address
-                .ok_or_else(|| BuildError::missing_field("wallet_address"))?,
+            chain_id: self.chain_id.ok_or_else(|| BuildError::missing_field("chain_id"))?,
+            wallet_address: self.wallet_address.ok_or_else(|| BuildError::missing_field("wallet_address"))?,
         })
     }
 }

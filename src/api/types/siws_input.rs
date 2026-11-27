@@ -134,20 +134,12 @@ impl SiwsInputBuilder {
     /// - [`nonce`](SiwsInputBuilder::nonce)
     pub fn build(self) -> Result<SiwsInput, BuildError> {
         Ok(SiwsInput {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
-            chain_id: self
-                .chain_id
-                .ok_or_else(|| BuildError::missing_field("chain_id"))?,
-            domain: self
-                .domain
-                .ok_or_else(|| BuildError::missing_field("domain"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
+            chain_id: self.chain_id.ok_or_else(|| BuildError::missing_field("chain_id"))?,
+            domain: self.domain.ok_or_else(|| BuildError::missing_field("domain"))?,
             expiration_time: self.expiration_time,
             issued_at: self.issued_at,
-            nonce: self
-                .nonce
-                .ok_or_else(|| BuildError::missing_field("nonce"))?,
+            nonce: self.nonce.ok_or_else(|| BuildError::missing_field("nonce"))?,
             not_before: self.not_before,
             request_id: self.request_id,
             resources: self.resources,

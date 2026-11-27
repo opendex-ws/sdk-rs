@@ -63,18 +63,10 @@ impl TradeFeeEstimateResponseBuilder {
     /// - [`gas_fee_usd_str`](TradeFeeEstimateResponseBuilder::gas_fee_usd_str)
     pub fn build(self) -> Result<TradeFeeEstimateResponse, BuildError> {
         Ok(TradeFeeEstimateResponse {
-            gas_fee_native: self
-                .gas_fee_native
-                .ok_or_else(|| BuildError::missing_field("gas_fee_native"))?,
-            gas_fee_native_str: self
-                .gas_fee_native_str
-                .ok_or_else(|| BuildError::missing_field("gas_fee_native_str"))?,
-            gas_fee_usd: self
-                .gas_fee_usd
-                .ok_or_else(|| BuildError::missing_field("gas_fee_usd"))?,
-            gas_fee_usd_str: self
-                .gas_fee_usd_str
-                .ok_or_else(|| BuildError::missing_field("gas_fee_usd_str"))?,
+            gas_fee_native: self.gas_fee_native.ok_or_else(|| BuildError::missing_field("gas_fee_native"))?,
+            gas_fee_native_str: self.gas_fee_native_str.ok_or_else(|| BuildError::missing_field("gas_fee_native_str"))?,
+            gas_fee_usd: self.gas_fee_usd.ok_or_else(|| BuildError::missing_field("gas_fee_usd"))?,
+            gas_fee_usd_str: self.gas_fee_usd_str.ok_or_else(|| BuildError::missing_field("gas_fee_usd_str"))?,
         })
     }
 }

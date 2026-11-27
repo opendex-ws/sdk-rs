@@ -28,9 +28,7 @@ impl CustomSignalGeneratedAddressSchemaBuilder {
     /// - [`r#type`](CustomSignalGeneratedAddressSchemaBuilder::r#type)
     pub fn build(self) -> Result<CustomSignalGeneratedAddressSchema, BuildError> {
         Ok(CustomSignalGeneratedAddressSchema {
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

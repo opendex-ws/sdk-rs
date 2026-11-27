@@ -40,12 +40,8 @@ impl WalletAssetUpdateBuilder {
     /// - [`block_number`](WalletAssetUpdateBuilder::block_number)
     pub fn build(self) -> Result<WalletAssetUpdate, BuildError> {
         Ok(WalletAssetUpdate {
-            wallet_asset_fields: self
-                .wallet_asset_fields
-                .ok_or_else(|| BuildError::missing_field("wallet_asset_fields"))?,
-            block_number: self
-                .block_number
-                .ok_or_else(|| BuildError::missing_field("block_number"))?,
+            wallet_asset_fields: self.wallet_asset_fields.ok_or_else(|| BuildError::missing_field("wallet_asset_fields"))?,
+            block_number: self.block_number.ok_or_else(|| BuildError::missing_field("block_number"))?,
         })
     }
 }

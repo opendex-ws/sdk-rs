@@ -34,10 +34,7 @@ impl WsBroadcastTradeAbortConfirmedUserTradesUpdateEventBuilder {
         self
     }
 
-    pub fn event(
-        mut self,
-        value: WsBroadcastTradeAbortConfirmedUserTradesUpdateEventEvent,
-    ) -> Self {
+    pub fn event(mut self, value: WsBroadcastTradeAbortConfirmedUserTradesUpdateEventEvent) -> Self {
         self.event = Some(value);
         self
     }
@@ -61,13 +58,9 @@ impl WsBroadcastTradeAbortConfirmedUserTradesUpdateEventBuilder {
     pub fn build(self) -> Result<WsBroadcastTradeAbortConfirmedUserTradesUpdateEvent, BuildError> {
         Ok(WsBroadcastTradeAbortConfirmedUserTradesUpdateEvent {
             data: self.data.ok_or_else(|| BuildError::missing_field("data"))?,
-            event: self
-                .event
-                .ok_or_else(|| BuildError::missing_field("event"))?,
+            event: self.event.ok_or_else(|| BuildError::missing_field("event"))?,
             meta: self.meta.ok_or_else(|| BuildError::missing_field("meta"))?,
-            topic: self
-                .topic
-                .ok_or_else(|| BuildError::missing_field("topic"))?,
+            topic: self.topic.ok_or_else(|| BuildError::missing_field("topic"))?,
         })
     }
 }

@@ -65,15 +65,11 @@ impl SourceThesisEntryBuilder {
     /// - [`wallet_address`](SourceThesisEntryBuilder::wallet_address)
     pub fn build(self) -> Result<SourceThesisEntry, BuildError> {
         Ok(SourceThesisEntry {
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
             photo_id: self.photo_id,
-            wallet_address: self
-                .wallet_address
-                .ok_or_else(|| BuildError::missing_field("wallet_address"))?,
+            wallet_address: self.wallet_address.ok_or_else(|| BuildError::missing_field("wallet_address"))?,
         })
     }
 }

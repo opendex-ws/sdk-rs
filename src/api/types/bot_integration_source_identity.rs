@@ -46,12 +46,8 @@ impl BotIntegrationSourceIdentityBuilder {
     pub fn build(self) -> Result<BotIntegrationSourceIdentity, BuildError> {
         Ok(BotIntegrationSourceIdentity {
             caller: self.caller,
-            integration: self
-                .integration
-                .ok_or_else(|| BuildError::missing_field("integration"))?,
-            meta_filter: self
-                .meta_filter
-                .ok_or_else(|| BuildError::missing_field("meta_filter"))?,
+            integration: self.integration.ok_or_else(|| BuildError::missing_field("integration"))?,
+            meta_filter: self.meta_filter.ok_or_else(|| BuildError::missing_field("meta_filter"))?,
         })
     }
 }

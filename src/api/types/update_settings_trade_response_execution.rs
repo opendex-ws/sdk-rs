@@ -38,12 +38,8 @@ impl UpdateSettingsTradeResponseExecutionBuilder {
     /// - [`detail`](UpdateSettingsTradeResponseExecutionBuilder::detail)
     pub fn build(self) -> Result<UpdateSettingsTradeResponseExecution, BuildError> {
         Ok(UpdateSettingsTradeResponseExecution {
-            action: self
-                .action
-                .ok_or_else(|| BuildError::missing_field("action"))?,
-            detail: self
-                .detail
-                .ok_or_else(|| BuildError::missing_field("detail"))?,
+            action: self.action.ok_or_else(|| BuildError::missing_field("action"))?,
+            detail: self.detail.ok_or_else(|| BuildError::missing_field("detail"))?,
         })
     }
 }

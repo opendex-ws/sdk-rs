@@ -133,43 +133,19 @@ impl RingsLinkRowBuilder {
     /// - [`withdraw_wallet`](RingsLinkRowBuilder::withdraw_wallet)
     pub fn build(self) -> Result<RingsLinkRow, BuildError> {
         Ok(RingsLinkRow {
-            decimals: self
-                .decimals
-                .ok_or_else(|| BuildError::missing_field("decimals"))?,
-            deposit_amount: self
-                .deposit_amount
-                .ok_or_else(|| BuildError::missing_field("deposit_amount"))?,
-            deposit_id: self
-                .deposit_id
-                .ok_or_else(|| BuildError::missing_field("deposit_id"))?,
-            deposit_time: self
-                .deposit_time
-                .ok_or_else(|| BuildError::missing_field("deposit_time"))?,
-            deposit_wallet: self
-                .deposit_wallet
-                .ok_or_else(|| BuildError::missing_field("deposit_wallet"))?,
-            gap_seconds: self
-                .gap_seconds
-                .ok_or_else(|| BuildError::missing_field("gap_seconds"))?,
-            label: self
-                .label
-                .ok_or_else(|| BuildError::missing_field("label"))?,
+            decimals: self.decimals.ok_or_else(|| BuildError::missing_field("decimals"))?,
+            deposit_amount: self.deposit_amount.ok_or_else(|| BuildError::missing_field("deposit_amount"))?,
+            deposit_id: self.deposit_id.ok_or_else(|| BuildError::missing_field("deposit_id"))?,
+            deposit_time: self.deposit_time.ok_or_else(|| BuildError::missing_field("deposit_time"))?,
+            deposit_wallet: self.deposit_wallet.ok_or_else(|| BuildError::missing_field("deposit_wallet"))?,
+            gap_seconds: self.gap_seconds.ok_or_else(|| BuildError::missing_field("gap_seconds"))?,
+            label: self.label.ok_or_else(|| BuildError::missing_field("label"))?,
             mint: self.mint,
-            reasons: self
-                .reasons
-                .ok_or_else(|| BuildError::missing_field("reasons"))?,
-            withdraw_amount: self
-                .withdraw_amount
-                .ok_or_else(|| BuildError::missing_field("withdraw_amount"))?,
-            withdraw_id: self
-                .withdraw_id
-                .ok_or_else(|| BuildError::missing_field("withdraw_id"))?,
-            withdraw_time: self
-                .withdraw_time
-                .ok_or_else(|| BuildError::missing_field("withdraw_time"))?,
-            withdraw_wallet: self
-                .withdraw_wallet
-                .ok_or_else(|| BuildError::missing_field("withdraw_wallet"))?,
+            reasons: self.reasons.ok_or_else(|| BuildError::missing_field("reasons"))?,
+            withdraw_amount: self.withdraw_amount.ok_or_else(|| BuildError::missing_field("withdraw_amount"))?,
+            withdraw_id: self.withdraw_id.ok_or_else(|| BuildError::missing_field("withdraw_id"))?,
+            withdraw_time: self.withdraw_time.ok_or_else(|| BuildError::missing_field("withdraw_time"))?,
+            withdraw_wallet: self.withdraw_wallet.ok_or_else(|| BuildError::missing_field("withdraw_wallet"))?,
         })
     }
 }

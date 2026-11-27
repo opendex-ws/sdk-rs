@@ -37,9 +37,7 @@ impl FundingMachineErrorBuilder {
     pub fn build(self) -> Result<FundingMachineError, BuildError> {
         Ok(FundingMachineError {
             code: self.code.ok_or_else(|| BuildError::missing_field("code"))?,
-            retryable: self
-                .retryable
-                .ok_or_else(|| BuildError::missing_field("retryable"))?,
+            retryable: self.retryable.ok_or_else(|| BuildError::missing_field("retryable"))?,
         })
     }
 }

@@ -69,9 +69,7 @@ impl TokenCandlesQueryBuilder {
             count: self.count,
             from: self.from,
             mode: self.mode,
-            timeframe: self
-                .timeframe
-                .ok_or_else(|| BuildError::missing_field("timeframe"))?,
+            timeframe: self.timeframe.ok_or_else(|| BuildError::missing_field("timeframe"))?,
             to: self.to,
         })
     }

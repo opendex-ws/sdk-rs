@@ -87,23 +87,13 @@ impl ProfileIdentityBuilder {
     /// - [`verified`](ProfileIdentityBuilder::verified)
     pub fn build(self) -> Result<ProfileIdentity, BuildError> {
         Ok(ProfileIdentity {
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            confidence: self
-                .confidence
-                .ok_or_else(|| BuildError::missing_field("confidence"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            confidence: self.confidence.ok_or_else(|| BuildError::missing_field("confidence"))?,
             display_name: self.display_name,
-            handle: self
-                .handle
-                .ok_or_else(|| BuildError::missing_field("handle"))?,
+            handle: self.handle.ok_or_else(|| BuildError::missing_field("handle"))?,
             photo_id: self.photo_id,
-            source: self
-                .source
-                .ok_or_else(|| BuildError::missing_field("source"))?,
-            verified: self
-                .verified
-                .ok_or_else(|| BuildError::missing_field("verified"))?,
+            source: self.source.ok_or_else(|| BuildError::missing_field("source"))?,
+            verified: self.verified.ok_or_else(|| BuildError::missing_field("verified"))?,
         })
     }
 }

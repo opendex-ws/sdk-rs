@@ -44,15 +44,9 @@ impl RingsReceiverRowBuilder {
     /// - [`wallet`](RingsReceiverRowBuilder::wallet)
     pub fn build(self) -> Result<RingsReceiverRow, BuildError> {
         Ok(RingsReceiverRow {
-            senders: self
-                .senders
-                .ok_or_else(|| BuildError::missing_field("senders"))?,
-            transfers: self
-                .transfers
-                .ok_or_else(|| BuildError::missing_field("transfers"))?,
-            wallet: self
-                .wallet
-                .ok_or_else(|| BuildError::missing_field("wallet"))?,
+            senders: self.senders.ok_or_else(|| BuildError::missing_field("senders"))?,
+            transfers: self.transfers.ok_or_else(|| BuildError::missing_field("transfers"))?,
+            wallet: self.wallet.ok_or_else(|| BuildError::missing_field("wallet"))?,
         })
     }
 }

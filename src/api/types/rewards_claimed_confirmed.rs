@@ -106,33 +106,15 @@ impl RewardsClaimedConfirmedBuilder {
     /// - [`token`](RewardsClaimedConfirmedBuilder::token)
     pub fn build(self) -> Result<RewardsClaimedConfirmed, BuildError> {
         Ok(RewardsClaimedConfirmed {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
-            amount: self
-                .amount
-                .ok_or_else(|| BuildError::missing_field("amount"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            coupon_hash: self
-                .coupon_hash
-                .ok_or_else(|| BuildError::missing_field("coupon_hash"))?,
-            deadline: self
-                .deadline
-                .ok_or_else(|| BuildError::missing_field("deadline"))?,
-            recovery_id: self
-                .recovery_id
-                .ok_or_else(|| BuildError::missing_field("recovery_id"))?,
-            reward_type: self
-                .reward_type
-                .ok_or_else(|| BuildError::missing_field("reward_type"))?,
-            signature: self
-                .signature
-                .ok_or_else(|| BuildError::missing_field("signature"))?,
-            token: self
-                .token
-                .ok_or_else(|| BuildError::missing_field("token"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
+            amount: self.amount.ok_or_else(|| BuildError::missing_field("amount"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            coupon_hash: self.coupon_hash.ok_or_else(|| BuildError::missing_field("coupon_hash"))?,
+            deadline: self.deadline.ok_or_else(|| BuildError::missing_field("deadline"))?,
+            recovery_id: self.recovery_id.ok_or_else(|| BuildError::missing_field("recovery_id"))?,
+            reward_type: self.reward_type.ok_or_else(|| BuildError::missing_field("reward_type"))?,
+            signature: self.signature.ok_or_else(|| BuildError::missing_field("signature"))?,
+            token: self.token.ok_or_else(|| BuildError::missing_field("token"))?,
         })
     }
 }

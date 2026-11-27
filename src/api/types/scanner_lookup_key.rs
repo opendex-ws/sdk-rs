@@ -40,12 +40,8 @@ impl ScannerLookupKeyBuilder {
     /// - [`token_or_pair_address`](ScannerLookupKeyBuilder::token_or_pair_address)
     pub fn build(self) -> Result<ScannerLookupKey, BuildError> {
         Ok(ScannerLookupKey {
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            token_or_pair_address: self
-                .token_or_pair_address
-                .ok_or_else(|| BuildError::missing_field("token_or_pair_address"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            token_or_pair_address: self.token_or_pair_address.ok_or_else(|| BuildError::missing_field("token_or_pair_address"))?,
         })
     }
 }

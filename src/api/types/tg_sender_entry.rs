@@ -41,12 +41,8 @@ impl TgSenderEntryBuilder {
     /// - [`sender_name`](TgSenderEntryBuilder::sender_name)
     pub fn build(self) -> Result<TgSenderEntry, BuildError> {
         Ok(TgSenderEntry {
-            sender_id: self
-                .sender_id
-                .ok_or_else(|| BuildError::missing_field("sender_id"))?,
-            sender_name: self
-                .sender_name
-                .ok_or_else(|| BuildError::missing_field("sender_name"))?,
+            sender_id: self.sender_id.ok_or_else(|| BuildError::missing_field("sender_id"))?,
+            sender_name: self.sender_name.ok_or_else(|| BuildError::missing_field("sender_name"))?,
         })
     }
 }

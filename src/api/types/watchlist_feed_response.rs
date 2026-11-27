@@ -39,12 +39,8 @@ impl WatchlistFeedResponseBuilder {
     /// - [`items`](WatchlistFeedResponseBuilder::items)
     pub fn build(self) -> Result<WatchlistFeedResponse, BuildError> {
         Ok(WatchlistFeedResponse {
-            cursor_pagination_fields: self
-                .cursor_pagination_fields
-                .ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
-            items: self
-                .items
-                .ok_or_else(|| BuildError::missing_field("items"))?,
+            cursor_pagination_fields: self.cursor_pagination_fields.ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
+            items: self.items.ok_or_else(|| BuildError::missing_field("items"))?,
         })
     }
 }

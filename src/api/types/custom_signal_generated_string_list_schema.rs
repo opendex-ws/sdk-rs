@@ -54,18 +54,10 @@ impl CustomSignalGeneratedStringListSchemaBuilder {
     /// - [`items`](CustomSignalGeneratedStringListSchemaBuilder::items)
     pub fn build(self) -> Result<CustomSignalGeneratedStringListSchema, BuildError> {
         Ok(CustomSignalGeneratedStringListSchema {
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
-            max_items: self
-                .max_items
-                .ok_or_else(|| BuildError::missing_field("max_items"))?,
-            unique_items: self
-                .unique_items
-                .ok_or_else(|| BuildError::missing_field("unique_items"))?,
-            items: self
-                .items
-                .ok_or_else(|| BuildError::missing_field("items"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
+            max_items: self.max_items.ok_or_else(|| BuildError::missing_field("max_items"))?,
+            unique_items: self.unique_items.ok_or_else(|| BuildError::missing_field("unique_items"))?,
+            items: self.items.ok_or_else(|| BuildError::missing_field("items"))?,
         })
     }
 }

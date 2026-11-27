@@ -74,24 +74,12 @@ impl EvidenceStampBuilder {
     /// - [`transaction_hash`](EvidenceStampBuilder::transaction_hash)
     pub fn build(self) -> Result<EvidenceStamp, BuildError> {
         Ok(EvidenceStamp {
-            block_hash: self
-                .block_hash
-                .ok_or_else(|| BuildError::missing_field("block_hash"))?,
-            block_number: self
-                .block_number
-                .ok_or_else(|| BuildError::missing_field("block_number"))?,
-            event_time: self
-                .event_time
-                .ok_or_else(|| BuildError::missing_field("event_time"))?,
-            log_index: self
-                .log_index
-                .ok_or_else(|| BuildError::missing_field("log_index"))?,
-            observed_at: self
-                .observed_at
-                .ok_or_else(|| BuildError::missing_field("observed_at"))?,
-            transaction_hash: self
-                .transaction_hash
-                .ok_or_else(|| BuildError::missing_field("transaction_hash"))?,
+            block_hash: self.block_hash.ok_or_else(|| BuildError::missing_field("block_hash"))?,
+            block_number: self.block_number.ok_or_else(|| BuildError::missing_field("block_number"))?,
+            event_time: self.event_time.ok_or_else(|| BuildError::missing_field("event_time"))?,
+            log_index: self.log_index.ok_or_else(|| BuildError::missing_field("log_index"))?,
+            observed_at: self.observed_at.ok_or_else(|| BuildError::missing_field("observed_at"))?,
+            transaction_hash: self.transaction_hash.ok_or_else(|| BuildError::missing_field("transaction_hash"))?,
         })
     }
 }

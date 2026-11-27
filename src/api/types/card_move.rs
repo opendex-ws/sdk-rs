@@ -54,16 +54,10 @@ impl CardMoveBuilder {
     /// - [`token`](CardMoveBuilder::token)
     pub fn build(self) -> Result<CardMove, BuildError> {
         Ok(CardMove {
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            net_usd: self
-                .net_usd
-                .ok_or_else(|| BuildError::missing_field("net_usd"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            net_usd: self.net_usd.ok_or_else(|| BuildError::missing_field("net_usd"))?,
             rank: self.rank,
-            token: self
-                .token
-                .ok_or_else(|| BuildError::missing_field("token"))?,
+            token: self.token.ok_or_else(|| BuildError::missing_field("token"))?,
         })
     }
 }

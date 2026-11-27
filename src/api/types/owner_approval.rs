@@ -45,13 +45,9 @@ impl OwnerApprovalBuilder {
     /// - [`valid_until`](OwnerApprovalBuilder::valid_until)
     pub fn build(self) -> Result<OwnerApproval, BuildError> {
         Ok(OwnerApproval {
-            message: self
-                .message
-                .ok_or_else(|| BuildError::missing_field("message"))?,
+            message: self.message.ok_or_else(|| BuildError::missing_field("message"))?,
             ts: self.ts.ok_or_else(|| BuildError::missing_field("ts"))?,
-            valid_until: self
-                .valid_until
-                .ok_or_else(|| BuildError::missing_field("valid_until"))?,
+            valid_until: self.valid_until.ok_or_else(|| BuildError::missing_field("valid_until"))?,
         })
     }
 }

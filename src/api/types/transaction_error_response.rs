@@ -150,29 +150,17 @@ impl TransactionErrorResponseBuilder {
     pub fn build(self) -> Result<TransactionErrorResponse, BuildError> {
         Ok(TransactionErrorResponse {
             caller_name: self.caller_name,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
             copy_wallet_name: self.copy_wallet_name,
-            created_at: self
-                .created_at
-                .ok_or_else(|| BuildError::missing_field("created_at"))?,
-            error: self
-                .error
-                .ok_or_else(|| BuildError::missing_field("error"))?,
+            created_at: self.created_at.ok_or_else(|| BuildError::missing_field("created_at"))?,
+            error: self.error.ok_or_else(|| BuildError::missing_field("error"))?,
             side: self.side.ok_or_else(|| BuildError::missing_field("side"))?,
             source_type: self.source_type,
-            swap_id: self
-                .swap_id
-                .ok_or_else(|| BuildError::missing_field("swap_id"))?,
-            token_address: self
-                .token_address
-                .ok_or_else(|| BuildError::missing_field("token_address"))?,
+            swap_id: self.swap_id.ok_or_else(|| BuildError::missing_field("swap_id"))?,
+            token_address: self.token_address.ok_or_else(|| BuildError::missing_field("token_address"))?,
             token_name: self.token_name,
             token_symbol: self.token_symbol,
-            trade_id: self
-                .trade_id
-                .ok_or_else(|| BuildError::missing_field("trade_id"))?,
+            trade_id: self.trade_id.ok_or_else(|| BuildError::missing_field("trade_id"))?,
             transaction_hash: self.transaction_hash,
         })
     }

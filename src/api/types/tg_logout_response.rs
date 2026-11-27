@@ -30,9 +30,7 @@ impl TgLogoutResponseBuilder {
     /// - [`message`](TgLogoutResponseBuilder::message)
     pub fn build(self) -> Result<TgLogoutResponse, BuildError> {
         Ok(TgLogoutResponse {
-            message: self
-                .message
-                .ok_or_else(|| BuildError::missing_field("message"))?,
+            message: self.message.ok_or_else(|| BuildError::missing_field("message"))?,
         })
     }
 }

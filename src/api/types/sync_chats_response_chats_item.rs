@@ -100,25 +100,13 @@ impl SyncChatsResponseChatsItemBuilder {
     /// - [`pending_task`](SyncChatsResponseChatsItemBuilder::pending_task)
     pub fn build(self) -> Result<SyncChatsResponseChatsItem, BuildError> {
         Ok(SyncChatsResponseChatsItem {
-            chat_id: self
-                .chat_id
-                .ok_or_else(|| BuildError::missing_field("chat_id"))?,
-            chat_name: self
-                .chat_name
-                .ok_or_else(|| BuildError::missing_field("chat_name"))?,
-            chat_type: self
-                .chat_type
-                .ok_or_else(|| BuildError::missing_field("chat_type"))?,
+            chat_id: self.chat_id.ok_or_else(|| BuildError::missing_field("chat_id"))?,
+            chat_name: self.chat_name.ok_or_else(|| BuildError::missing_field("chat_name"))?,
+            chat_type: self.chat_type.ok_or_else(|| BuildError::missing_field("chat_type"))?,
             filter: self.filter,
-            is_enabled: self
-                .is_enabled
-                .ok_or_else(|| BuildError::missing_field("is_enabled"))?,
-            is_super_group: self
-                .is_super_group
-                .ok_or_else(|| BuildError::missing_field("is_super_group"))?,
-            pending_task: self
-                .pending_task
-                .ok_or_else(|| BuildError::missing_field("pending_task"))?,
+            is_enabled: self.is_enabled.ok_or_else(|| BuildError::missing_field("is_enabled"))?,
+            is_super_group: self.is_super_group.ok_or_else(|| BuildError::missing_field("is_super_group"))?,
+            pending_task: self.pending_task.ok_or_else(|| BuildError::missing_field("pending_task"))?,
             photo_id: self.photo_id,
         })
     }

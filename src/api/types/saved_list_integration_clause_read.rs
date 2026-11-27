@@ -48,15 +48,9 @@ impl SavedListIntegrationClauseReadBuilder {
     /// - [`meta_filter`](SavedListIntegrationClauseReadBuilder::meta_filter)
     pub fn build(self) -> Result<SavedListIntegrationClauseRead, BuildError> {
         Ok(SavedListIntegrationClauseRead {
-            callers: self
-                .callers
-                .ok_or_else(|| BuildError::missing_field("callers"))?,
-            integration: self
-                .integration
-                .ok_or_else(|| BuildError::missing_field("integration"))?,
-            meta_filter: self
-                .meta_filter
-                .ok_or_else(|| BuildError::missing_field("meta_filter"))?,
+            callers: self.callers.ok_or_else(|| BuildError::missing_field("callers"))?,
+            integration: self.integration.ok_or_else(|| BuildError::missing_field("integration"))?,
+            meta_filter: self.meta_filter.ok_or_else(|| BuildError::missing_field("meta_filter"))?,
         })
     }
 }

@@ -40,12 +40,8 @@ impl TraderRankItemBuilder {
     /// - [`total_stats`](TraderRankItemBuilder::total_stats)
     pub fn build(self) -> Result<TraderRankItem, BuildError> {
         Ok(TraderRankItem {
-            trader_overview_fields: self
-                .trader_overview_fields
-                .ok_or_else(|| BuildError::missing_field("trader_overview_fields"))?,
-            total_stats: self
-                .total_stats
-                .ok_or_else(|| BuildError::missing_field("total_stats"))?,
+            trader_overview_fields: self.trader_overview_fields.ok_or_else(|| BuildError::missing_field("trader_overview_fields"))?,
+            total_stats: self.total_stats.ok_or_else(|| BuildError::missing_field("total_stats"))?,
         })
     }
 }

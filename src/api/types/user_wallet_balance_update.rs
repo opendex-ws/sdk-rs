@@ -49,15 +49,9 @@ impl UserWalletBalanceUpdateBuilder {
     /// - [`wallet_address`](UserWalletBalanceUpdateBuilder::wallet_address)
     pub fn build(self) -> Result<UserWalletBalanceUpdate, BuildError> {
         Ok(UserWalletBalanceUpdate {
-            assets: self
-                .assets
-                .ok_or_else(|| BuildError::missing_field("assets"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            wallet_address: self
-                .wallet_address
-                .ok_or_else(|| BuildError::missing_field("wallet_address"))?,
+            assets: self.assets.ok_or_else(|| BuildError::missing_field("assets"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            wallet_address: self.wallet_address.ok_or_else(|| BuildError::missing_field("wallet_address"))?,
         })
     }
 }

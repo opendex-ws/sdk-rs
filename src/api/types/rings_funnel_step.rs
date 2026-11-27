@@ -36,9 +36,7 @@ impl RingsFunnelStepBuilder {
     /// - [`key`](RingsFunnelStepBuilder::key)
     pub fn build(self) -> Result<RingsFunnelStep, BuildError> {
         Ok(RingsFunnelStep {
-            count: self
-                .count
-                .ok_or_else(|| BuildError::missing_field("count"))?,
+            count: self.count.ok_or_else(|| BuildError::missing_field("count"))?,
             key: self.key.ok_or_else(|| BuildError::missing_field("key"))?,
         })
     }

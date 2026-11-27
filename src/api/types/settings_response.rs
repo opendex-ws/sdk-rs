@@ -90,27 +90,13 @@ impl SettingsResponseBuilder {
     /// - [`updated_at_timestamp_str`](SettingsResponseBuilder::updated_at_timestamp_str)
     pub fn build(self) -> Result<SettingsResponse, BuildError> {
         Ok(SettingsResponse {
-            created_at_age_seconds: self
-                .created_at_age_seconds
-                .ok_or_else(|| BuildError::missing_field("created_at_age_seconds"))?,
-            created_at_timestamp: self
-                .created_at_timestamp
-                .ok_or_else(|| BuildError::missing_field("created_at_timestamp"))?,
-            created_at_timestamp_str: self
-                .created_at_timestamp_str
-                .ok_or_else(|| BuildError::missing_field("created_at_timestamp_str"))?,
-            settings: self
-                .settings
-                .ok_or_else(|| BuildError::missing_field("settings"))?,
-            updated_at_age_seconds: self
-                .updated_at_age_seconds
-                .ok_or_else(|| BuildError::missing_field("updated_at_age_seconds"))?,
-            updated_at_timestamp: self
-                .updated_at_timestamp
-                .ok_or_else(|| BuildError::missing_field("updated_at_timestamp"))?,
-            updated_at_timestamp_str: self
-                .updated_at_timestamp_str
-                .ok_or_else(|| BuildError::missing_field("updated_at_timestamp_str"))?,
+            created_at_age_seconds: self.created_at_age_seconds.ok_or_else(|| BuildError::missing_field("created_at_age_seconds"))?,
+            created_at_timestamp: self.created_at_timestamp.ok_or_else(|| BuildError::missing_field("created_at_timestamp"))?,
+            created_at_timestamp_str: self.created_at_timestamp_str.ok_or_else(|| BuildError::missing_field("created_at_timestamp_str"))?,
+            settings: self.settings.ok_or_else(|| BuildError::missing_field("settings"))?,
+            updated_at_age_seconds: self.updated_at_age_seconds.ok_or_else(|| BuildError::missing_field("updated_at_age_seconds"))?,
+            updated_at_timestamp: self.updated_at_timestamp.ok_or_else(|| BuildError::missing_field("updated_at_timestamp"))?,
+            updated_at_timestamp_str: self.updated_at_timestamp_str.ok_or_else(|| BuildError::missing_field("updated_at_timestamp_str"))?,
         })
     }
 }

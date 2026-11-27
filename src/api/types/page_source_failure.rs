@@ -39,12 +39,8 @@ impl PageSourceFailureBuilder {
     /// - [`retryable`](PageSourceFailureBuilder::retryable)
     pub fn build(self) -> Result<PageSourceFailure, BuildError> {
         Ok(PageSourceFailure {
-            reason: self
-                .reason
-                .ok_or_else(|| BuildError::missing_field("reason"))?,
-            retryable: self
-                .retryable
-                .ok_or_else(|| BuildError::missing_field("retryable"))?,
+            reason: self.reason.ok_or_else(|| BuildError::missing_field("reason"))?,
+            retryable: self.retryable.ok_or_else(|| BuildError::missing_field("retryable"))?,
         })
     }
 }

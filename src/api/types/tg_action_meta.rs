@@ -30,9 +30,7 @@ impl TgActionMetaBuilder {
     /// - [`action`](TgActionMetaBuilder::action)
     pub fn build(self) -> Result<TgActionMeta, BuildError> {
         Ok(TgActionMeta {
-            action: self
-                .action
-                .ok_or_else(|| BuildError::missing_field("action"))?,
+            action: self.action.ok_or_else(|| BuildError::missing_field("action"))?,
         })
     }
 }

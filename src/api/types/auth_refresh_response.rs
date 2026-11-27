@@ -30,9 +30,7 @@ impl AuthRefreshResponseBuilder {
     /// - [`token`](AuthRefreshResponseBuilder::token)
     pub fn build(self) -> Result<AuthRefreshResponse, BuildError> {
         Ok(AuthRefreshResponse {
-            token: self
-                .token
-                .ok_or_else(|| BuildError::missing_field("token"))?,
+            token: self.token.ok_or_else(|| BuildError::missing_field("token"))?,
         })
     }
 }

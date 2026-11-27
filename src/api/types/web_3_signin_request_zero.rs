@@ -115,32 +115,16 @@ impl Web3SigninRequestZeroBuilder {
     /// - [`siws_output`](Web3SigninRequestZeroBuilder::siws_output)
     pub fn build(self) -> Result<Web3SigninRequestZero, BuildError> {
         Ok(Web3SigninRequestZero {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
             chain_id: self.chain_id,
-            challenge_id: self
-                .challenge_id
-                .ok_or_else(|| BuildError::missing_field("challenge_id"))?,
+            challenge_id: self.challenge_id.ok_or_else(|| BuildError::missing_field("challenge_id"))?,
             domain: self.domain,
-            message: self
-                .message
-                .ok_or_else(|| BuildError::missing_field("message"))?,
-            signature: self
-                .signature
-                .ok_or_else(|| BuildError::missing_field("signature"))?,
-            signature_protocol: self
-                .signature_protocol
-                .ok_or_else(|| BuildError::missing_field("signature_protocol"))?,
-            siws_input: self
-                .siws_input
-                .ok_or_else(|| BuildError::missing_field("siws_input"))?,
-            siws_output: self
-                .siws_output
-                .ok_or_else(|| BuildError::missing_field("siws_output"))?,
+            message: self.message.ok_or_else(|| BuildError::missing_field("message"))?,
+            signature: self.signature.ok_or_else(|| BuildError::missing_field("signature"))?,
+            signature_protocol: self.signature_protocol.ok_or_else(|| BuildError::missing_field("signature_protocol"))?,
+            siws_input: self.siws_input.ok_or_else(|| BuildError::missing_field("siws_input"))?,
+            siws_output: self.siws_output.ok_or_else(|| BuildError::missing_field("siws_output"))?,
         })
     }
 }

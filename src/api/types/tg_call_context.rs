@@ -60,15 +60,9 @@ impl TgCallContextBuilder {
     /// - [`sender_name`](TgCallContextBuilder::sender_name)
     pub fn build(self) -> Result<TgCallContext, BuildError> {
         Ok(TgCallContext {
-            message_id: self
-                .message_id
-                .ok_or_else(|| BuildError::missing_field("message_id"))?,
-            sender_id: self
-                .sender_id
-                .ok_or_else(|| BuildError::missing_field("sender_id"))?,
-            sender_name: self
-                .sender_name
-                .ok_or_else(|| BuildError::missing_field("sender_name"))?,
+            message_id: self.message_id.ok_or_else(|| BuildError::missing_field("message_id"))?,
+            sender_id: self.sender_id.ok_or_else(|| BuildError::missing_field("sender_id"))?,
+            sender_name: self.sender_name.ok_or_else(|| BuildError::missing_field("sender_name"))?,
             topic: self.topic,
         })
     }

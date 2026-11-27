@@ -45,15 +45,9 @@ impl AddressPnlBuilder {
     /// - [`chain`](AddressPnlBuilder::chain)
     pub fn build(self) -> Result<AddressPnl, BuildError> {
         Ok(AddressPnl {
-            pnl_metrics_fields: self
-                .pnl_metrics_fields
-                .ok_or_else(|| BuildError::missing_field("pnl_metrics_fields"))?,
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            pnl_metrics_fields: self.pnl_metrics_fields.ok_or_else(|| BuildError::missing_field("pnl_metrics_fields"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
         })
     }
 }

@@ -4,29 +4,29 @@ pub use crate::prelude::*;
 #[serde(tag = "type")]
 #[non_exhaustive]
 pub enum BuyStrategy {
-    #[serde(rename = "MARKET")]
-    #[non_exhaustive]
-    Market {},
+        #[serde(rename = "MARKET")]
+        #[non_exhaustive]
+        Market {},
 
-    #[serde(rename = "DIP")]
-    #[non_exhaustive]
-    Dip {
-        #[serde(rename = "dipPct")]
-        dip_pct: ChangePercent,
-    },
+        #[serde(rename = "DIP")]
+        #[non_exhaustive]
+        Dip {
+            #[serde(rename = "dipPct")]
+            dip_pct: ChangePercent,
+        },
 
-    #[serde(rename = "LIMIT")]
-    #[non_exhaustive]
-    Limit {
-        #[serde(rename = "priceUsd")]
-        price_usd: PositiveDecimalNumber,
-    },
+        #[serde(rename = "LIMIT")]
+        #[non_exhaustive]
+        Limit {
+            #[serde(rename = "priceUsd")]
+            price_usd: PositiveDecimalNumber,
+        },
 
-    /// Catch-all variant for unrecognized discriminant values.
-    /// If the server sends a discriminant not recognized by the current SDK
-    /// version, the raw payload is captured here so callers can still inspect it.
-    #[serde(untagged)]
-    __Unknown(serde_json::Value),
+        /// Catch-all variant for unrecognized discriminant values.
+        /// If the server sends a discriminant not recognized by the current SDK
+        /// version, the raw payload is captured here so callers can still inspect it.
+        #[serde(untagged)]
+        __Unknown(serde_json::Value),
 }
 
 impl BuyStrategy {

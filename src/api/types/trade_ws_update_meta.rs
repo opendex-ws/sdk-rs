@@ -3,35 +3,35 @@ pub use crate::prelude::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(untagged)]
 pub enum TradeWsUpdateMeta {
-    TradeWsUpdateMetaZero(TradeWsUpdateMetaZero),
+        TradeWsUpdateMetaZero(TradeWsUpdateMetaZero),
 
-    TradeWsUpdateMetaOne(TradeWsUpdateMetaOne),
+        TradeWsUpdateMetaOne(TradeWsUpdateMetaOne),
 
-    TradeWsUpdateMetaTwo(TradeWsUpdateMetaTwo),
+        TradeWsUpdateMetaTwo(TradeWsUpdateMetaTwo),
 
-    TradeWsUpdateMetaThree(TradeWsUpdateMetaThree),
+        TradeWsUpdateMetaThree(TradeWsUpdateMetaThree),
 
-    TradeWsUpdateMetaFour(TradeWsUpdateMetaFour),
+        TradeWsUpdateMetaFour(TradeWsUpdateMetaFour),
 
-    TradeWsUpdateMetaFive(TradeWsUpdateMetaFive),
+        TradeWsUpdateMetaFive(TradeWsUpdateMetaFive),
 
-    TradeWsUpdateMetaSix(TradeWsUpdateMetaSix),
+        TradeWsUpdateMetaSix(TradeWsUpdateMetaSix),
 
-    TradeWsUpdateMetaSeven(TradeWsUpdateMetaSeven),
+        TradeWsUpdateMetaSeven(TradeWsUpdateMetaSeven),
 
-    TradeWsUpdateMetaEight(TradeWsUpdateMetaEight),
+        TradeWsUpdateMetaEight(TradeWsUpdateMetaEight),
 
-    TradeWsUpdateMetaNine(TradeWsUpdateMetaNine),
+        TradeWsUpdateMetaNine(TradeWsUpdateMetaNine),
 
-    TradeWsUpdateMetaTen(TradeWsUpdateMetaTen),
+        TradeWsUpdateMetaTen(TradeWsUpdateMetaTen),
 
-    TradeWsUpdateMetaEleven(TradeWsUpdateMetaEleven),
+        TradeWsUpdateMetaEleven(TradeWsUpdateMetaEleven),
 
-    TradeWsUpdateMetaTwelve(TradeWsUpdateMetaTwelve),
+        TradeWsUpdateMetaTwelve(TradeWsUpdateMetaTwelve),
 
-    TradeWsUpdateMetaThirteen(TradeWsUpdateMetaThirteen),
+        TradeWsUpdateMetaThirteen(TradeWsUpdateMetaThirteen),
 
-    TradeWsUpdateMetaFourteen(TradeWsUpdateMetaFourteen),
+        TradeWsUpdateMetaFourteen(TradeWsUpdateMetaFourteen),
 }
 
 impl TradeWsUpdateMeta {
@@ -95,295 +95,236 @@ impl TradeWsUpdateMeta {
         matches!(self, Self::TradeWsUpdateMetaFourteen(_))
     }
 
+
     pub fn as_trade_ws_update_meta_zero(&self) -> Option<&TradeWsUpdateMetaZero> {
         match self {
-            Self::TradeWsUpdateMetaZero(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaZero(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_trade_ws_update_meta_zero(self) -> Option<TradeWsUpdateMetaZero> {
         match self {
-            Self::TradeWsUpdateMetaZero(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaZero(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_trade_ws_update_meta_one(&self) -> Option<&TradeWsUpdateMetaOne> {
         match self {
-            Self::TradeWsUpdateMetaOne(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaOne(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_trade_ws_update_meta_one(self) -> Option<TradeWsUpdateMetaOne> {
         match self {
-            Self::TradeWsUpdateMetaOne(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaOne(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_trade_ws_update_meta_two(&self) -> Option<&TradeWsUpdateMetaTwo> {
         match self {
-            Self::TradeWsUpdateMetaTwo(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaTwo(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_trade_ws_update_meta_two(self) -> Option<TradeWsUpdateMetaTwo> {
         match self {
-            Self::TradeWsUpdateMetaTwo(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaTwo(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_trade_ws_update_meta_three(&self) -> Option<&TradeWsUpdateMetaThree> {
         match self {
-            Self::TradeWsUpdateMetaThree(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaThree(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_trade_ws_update_meta_three(self) -> Option<TradeWsUpdateMetaThree> {
         match self {
-            Self::TradeWsUpdateMetaThree(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaThree(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_trade_ws_update_meta_four(&self) -> Option<&TradeWsUpdateMetaFour> {
         match self {
-            Self::TradeWsUpdateMetaFour(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaFour(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_trade_ws_update_meta_four(self) -> Option<TradeWsUpdateMetaFour> {
         match self {
-            Self::TradeWsUpdateMetaFour(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaFour(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_trade_ws_update_meta_five(&self) -> Option<&TradeWsUpdateMetaFive> {
         match self {
-            Self::TradeWsUpdateMetaFive(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaFive(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_trade_ws_update_meta_five(self) -> Option<TradeWsUpdateMetaFive> {
         match self {
-            Self::TradeWsUpdateMetaFive(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaFive(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_trade_ws_update_meta_six(&self) -> Option<&TradeWsUpdateMetaSix> {
         match self {
-            Self::TradeWsUpdateMetaSix(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaSix(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_trade_ws_update_meta_six(self) -> Option<TradeWsUpdateMetaSix> {
         match self {
-            Self::TradeWsUpdateMetaSix(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaSix(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_trade_ws_update_meta_seven(&self) -> Option<&TradeWsUpdateMetaSeven> {
         match self {
-            Self::TradeWsUpdateMetaSeven(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaSeven(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_trade_ws_update_meta_seven(self) -> Option<TradeWsUpdateMetaSeven> {
         match self {
-            Self::TradeWsUpdateMetaSeven(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaSeven(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_trade_ws_update_meta_eight(&self) -> Option<&TradeWsUpdateMetaEight> {
         match self {
-            Self::TradeWsUpdateMetaEight(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaEight(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_trade_ws_update_meta_eight(self) -> Option<TradeWsUpdateMetaEight> {
         match self {
-            Self::TradeWsUpdateMetaEight(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaEight(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_trade_ws_update_meta_nine(&self) -> Option<&TradeWsUpdateMetaNine> {
         match self {
-            Self::TradeWsUpdateMetaNine(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaNine(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_trade_ws_update_meta_nine(self) -> Option<TradeWsUpdateMetaNine> {
         match self {
-            Self::TradeWsUpdateMetaNine(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaNine(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_trade_ws_update_meta_ten(&self) -> Option<&TradeWsUpdateMetaTen> {
         match self {
-            Self::TradeWsUpdateMetaTen(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaTen(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_trade_ws_update_meta_ten(self) -> Option<TradeWsUpdateMetaTen> {
         match self {
-            Self::TradeWsUpdateMetaTen(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaTen(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_trade_ws_update_meta_eleven(&self) -> Option<&TradeWsUpdateMetaEleven> {
         match self {
-            Self::TradeWsUpdateMetaEleven(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaEleven(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_trade_ws_update_meta_eleven(self) -> Option<TradeWsUpdateMetaEleven> {
         match self {
-            Self::TradeWsUpdateMetaEleven(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaEleven(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_trade_ws_update_meta_twelve(&self) -> Option<&TradeWsUpdateMetaTwelve> {
         match self {
-            Self::TradeWsUpdateMetaTwelve(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaTwelve(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_trade_ws_update_meta_twelve(self) -> Option<TradeWsUpdateMetaTwelve> {
         match self {
-            Self::TradeWsUpdateMetaTwelve(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaTwelve(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_trade_ws_update_meta_thirteen(&self) -> Option<&TradeWsUpdateMetaThirteen> {
         match self {
-            Self::TradeWsUpdateMetaThirteen(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaThirteen(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_trade_ws_update_meta_thirteen(self) -> Option<TradeWsUpdateMetaThirteen> {
         match self {
-            Self::TradeWsUpdateMetaThirteen(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaThirteen(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_trade_ws_update_meta_fourteen(&self) -> Option<&TradeWsUpdateMetaFourteen> {
         match self {
-            Self::TradeWsUpdateMetaFourteen(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaFourteen(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_trade_ws_update_meta_fourteen(self) -> Option<TradeWsUpdateMetaFourteen> {
         match self {
-            Self::TradeWsUpdateMetaFourteen(value) => Some(value),
-            _ => None,
-        }
+                    Self::TradeWsUpdateMetaFourteen(value) => Some(value),
+                    _ => None,
+                }
     }
 }
 
 impl fmt::Display for TradeWsUpdateMeta {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::TradeWsUpdateMetaZero(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::TradeWsUpdateMetaOne(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::TradeWsUpdateMetaTwo(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::TradeWsUpdateMetaThree(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::TradeWsUpdateMetaFour(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::TradeWsUpdateMetaFive(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::TradeWsUpdateMetaSix(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::TradeWsUpdateMetaSeven(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::TradeWsUpdateMetaEight(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::TradeWsUpdateMetaNine(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::TradeWsUpdateMetaTen(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::TradeWsUpdateMetaEleven(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::TradeWsUpdateMetaTwelve(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::TradeWsUpdateMetaThirteen(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::TradeWsUpdateMetaFourteen(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
+            Self::TradeWsUpdateMetaZero(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::TradeWsUpdateMetaOne(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::TradeWsUpdateMetaTwo(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::TradeWsUpdateMetaThree(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::TradeWsUpdateMetaFour(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::TradeWsUpdateMetaFive(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::TradeWsUpdateMetaSix(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::TradeWsUpdateMetaSeven(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::TradeWsUpdateMetaEight(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::TradeWsUpdateMetaNine(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::TradeWsUpdateMetaTen(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::TradeWsUpdateMetaEleven(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::TradeWsUpdateMetaTwelve(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::TradeWsUpdateMetaThirteen(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::TradeWsUpdateMetaFourteen(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

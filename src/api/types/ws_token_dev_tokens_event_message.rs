@@ -56,13 +56,9 @@ impl WsTokenDevTokensEventMessageBuilder {
     pub fn build(self) -> Result<WsTokenDevTokensEventMessage, BuildError> {
         Ok(WsTokenDevTokensEventMessage {
             data: self.data,
-            event: self
-                .event
-                .ok_or_else(|| BuildError::missing_field("event"))?,
+            event: self.event.ok_or_else(|| BuildError::missing_field("event"))?,
             meta: self.meta.ok_or_else(|| BuildError::missing_field("meta"))?,
-            topic: self
-                .topic
-                .ok_or_else(|| BuildError::missing_field("topic"))?,
+            topic: self.topic.ok_or_else(|| BuildError::missing_field("topic"))?,
         })
     }
 }

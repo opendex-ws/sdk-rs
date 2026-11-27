@@ -39,12 +39,8 @@ impl TokenMultiLookupKeyBuilder {
     /// - [`chain`](TokenMultiLookupKeyBuilder::chain)
     pub fn build(self) -> Result<TokenMultiLookupKey, BuildError> {
         Ok(TokenMultiLookupKey {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
         })
     }
 }

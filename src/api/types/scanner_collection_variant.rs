@@ -146,9 +146,7 @@ impl ScannerCollectionVariantBuilder {
             tags: self.tags.ok_or_else(|| BuildError::missing_field("tags"))?,
             token_address: self.token_address,
             trust_tier: self.trust_tier,
-            variant_id: self
-                .variant_id
-                .ok_or_else(|| BuildError::missing_field("variant_id"))?,
+            variant_id: self.variant_id.ok_or_else(|| BuildError::missing_field("variant_id"))?,
         })
     }
 }

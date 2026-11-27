@@ -1,7 +1,7 @@
 pub use crate::prelude::*;
 
 /// The currency the user funds a trade with.
-///
+/// 
 /// Defaults to `Native` so every existing client keeps paying with the chain
 /// peg. `Fiat` is only supported on chains with a known USD stablecoin.
 #[non_exhaustive]

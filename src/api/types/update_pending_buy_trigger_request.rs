@@ -28,9 +28,7 @@ impl UpdatePendingBuyTriggerRequestBuilder {
     /// - [`strategy`](UpdatePendingBuyTriggerRequestBuilder::strategy)
     pub fn build(self) -> Result<UpdatePendingBuyTriggerRequest, BuildError> {
         Ok(UpdatePendingBuyTriggerRequest {
-            strategy: self
-                .strategy
-                .ok_or_else(|| BuildError::missing_field("strategy"))?,
+            strategy: self.strategy.ok_or_else(|| BuildError::missing_field("strategy"))?,
         })
     }
 }

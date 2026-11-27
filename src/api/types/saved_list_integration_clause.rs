@@ -50,15 +50,9 @@ impl SavedListIntegrationClauseBuilder {
     /// - [`meta_filter`](SavedListIntegrationClauseBuilder::meta_filter)
     pub fn build(self) -> Result<SavedListIntegrationClause, BuildError> {
         Ok(SavedListIntegrationClause {
-            caller_ids: self
-                .caller_ids
-                .ok_or_else(|| BuildError::missing_field("caller_ids"))?,
-            integration_id: self
-                .integration_id
-                .ok_or_else(|| BuildError::missing_field("integration_id"))?,
-            meta_filter: self
-                .meta_filter
-                .ok_or_else(|| BuildError::missing_field("meta_filter"))?,
+            caller_ids: self.caller_ids.ok_or_else(|| BuildError::missing_field("caller_ids"))?,
+            integration_id: self.integration_id.ok_or_else(|| BuildError::missing_field("integration_id"))?,
+            meta_filter: self.meta_filter.ok_or_else(|| BuildError::missing_field("meta_filter"))?,
         })
     }
 }

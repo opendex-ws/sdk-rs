@@ -40,9 +40,7 @@ impl TradeAutomationBotBaseBuilder {
     pub fn build(self) -> Result<TradeAutomationBotBase, BuildError> {
         Ok(TradeAutomationBotBase {
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
-            is_enabled: self
-                .is_enabled
-                .ok_or_else(|| BuildError::missing_field("is_enabled"))?,
+            is_enabled: self.is_enabled.ok_or_else(|| BuildError::missing_field("is_enabled"))?,
         })
     }
 }

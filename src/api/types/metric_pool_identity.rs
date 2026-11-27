@@ -55,15 +55,9 @@ impl MetricPoolIdentityBuilder {
     pub fn build(self) -> Result<MetricPoolIdentity, BuildError> {
         Ok(MetricPoolIdentity {
             configuration_hash: self.configuration_hash,
-            extensions: self
-                .extensions
-                .ok_or_else(|| BuildError::missing_field("extensions"))?,
-            generation: self
-                .generation
-                .ok_or_else(|| BuildError::missing_field("generation"))?,
-            price_provider: self
-                .price_provider
-                .ok_or_else(|| BuildError::missing_field("price_provider"))?,
+            extensions: self.extensions.ok_or_else(|| BuildError::missing_field("extensions"))?,
+            generation: self.generation.ok_or_else(|| BuildError::missing_field("generation"))?,
+            price_provider: self.price_provider.ok_or_else(|| BuildError::missing_field("price_provider"))?,
         })
     }
 }

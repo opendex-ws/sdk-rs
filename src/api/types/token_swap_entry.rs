@@ -68,19 +68,11 @@ impl TokenSwapEntryBuilder {
     /// - [`timestamp_str`](TokenSwapEntryBuilder::timestamp_str)
     pub fn build(self) -> Result<TokenSwapEntry, BuildError> {
         Ok(TokenSwapEntry {
-            token_swap_value_fields: self
-                .token_swap_value_fields
-                .ok_or_else(|| BuildError::missing_field("token_swap_value_fields"))?,
-            age_seconds: self
-                .age_seconds
-                .ok_or_else(|| BuildError::missing_field("age_seconds"))?,
+            token_swap_value_fields: self.token_swap_value_fields.ok_or_else(|| BuildError::missing_field("token_swap_value_fields"))?,
+            age_seconds: self.age_seconds.ok_or_else(|| BuildError::missing_field("age_seconds"))?,
             side: self.side.ok_or_else(|| BuildError::missing_field("side"))?,
-            timestamp: self
-                .timestamp
-                .ok_or_else(|| BuildError::missing_field("timestamp"))?,
-            timestamp_str: self
-                .timestamp_str
-                .ok_or_else(|| BuildError::missing_field("timestamp_str"))?,
+            timestamp: self.timestamp.ok_or_else(|| BuildError::missing_field("timestamp"))?,
+            timestamp_str: self.timestamp_str.ok_or_else(|| BuildError::missing_field("timestamp_str"))?,
         })
     }
 }

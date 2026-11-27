@@ -61,18 +61,10 @@ impl DailyMaxMultiplierBuilder {
     /// - [`multiplier`](DailyMaxMultiplierBuilder::multiplier)
     pub fn build(self) -> Result<DailyMaxMultiplier, BuildError> {
         Ok(DailyMaxMultiplier {
-            date_age_seconds: self
-                .date_age_seconds
-                .ok_or_else(|| BuildError::missing_field("date_age_seconds"))?,
-            date_timestamp: self
-                .date_timestamp
-                .ok_or_else(|| BuildError::missing_field("date_timestamp"))?,
-            date_timestamp_str: self
-                .date_timestamp_str
-                .ok_or_else(|| BuildError::missing_field("date_timestamp_str"))?,
-            multiplier: self
-                .multiplier
-                .ok_or_else(|| BuildError::missing_field("multiplier"))?,
+            date_age_seconds: self.date_age_seconds.ok_or_else(|| BuildError::missing_field("date_age_seconds"))?,
+            date_timestamp: self.date_timestamp.ok_or_else(|| BuildError::missing_field("date_timestamp"))?,
+            date_timestamp_str: self.date_timestamp_str.ok_or_else(|| BuildError::missing_field("date_timestamp_str"))?,
+            multiplier: self.multiplier.ok_or_else(|| BuildError::missing_field("multiplier"))?,
         })
     }
 }

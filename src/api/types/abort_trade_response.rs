@@ -39,12 +39,8 @@ impl AbortTradeResponseBuilder {
     /// - [`trade`](AbortTradeResponseBuilder::trade)
     pub fn build(self) -> Result<AbortTradeResponse, BuildError> {
         Ok(AbortTradeResponse {
-            execution: self
-                .execution
-                .ok_or_else(|| BuildError::missing_field("execution"))?,
-            trade: self
-                .trade
-                .ok_or_else(|| BuildError::missing_field("trade"))?,
+            execution: self.execution.ok_or_else(|| BuildError::missing_field("execution"))?,
+            trade: self.trade.ok_or_else(|| BuildError::missing_field("trade"))?,
         })
     }
 }

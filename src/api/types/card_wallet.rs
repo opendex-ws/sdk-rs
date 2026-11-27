@@ -36,12 +36,8 @@ impl CardWalletBuilder {
     /// - [`chain`](CardWalletBuilder::chain)
     pub fn build(self) -> Result<CardWallet, BuildError> {
         Ok(CardWallet {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
         })
     }
 }

@@ -50,12 +50,8 @@ impl WsSubscribeWatchlistTgChatTopicsCommandBuilder {
     pub fn build(self) -> Result<WsSubscribeWatchlistTgChatTopicsCommand, BuildError> {
         Ok(WsSubscribeWatchlistTgChatTopicsCommand {
             request_id: self.request_id,
-            topic: self
-                .topic
-                .ok_or_else(|| BuildError::missing_field("topic"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            topic: self.topic.ok_or_else(|| BuildError::missing_field("topic"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

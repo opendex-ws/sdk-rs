@@ -38,9 +38,7 @@ impl WatchlistRankItemBaseMultiplierBucketsItemBuilder {
     /// - [`tier`](WatchlistRankItemBaseMultiplierBucketsItemBuilder::tier)
     pub fn build(self) -> Result<WatchlistRankItemBaseMultiplierBucketsItem, BuildError> {
         Ok(WatchlistRankItemBaseMultiplierBucketsItem {
-            count: self
-                .count
-                .ok_or_else(|| BuildError::missing_field("count"))?,
+            count: self.count.ok_or_else(|| BuildError::missing_field("count"))?,
             tier: self.tier.ok_or_else(|| BuildError::missing_field("tier"))?,
         })
     }

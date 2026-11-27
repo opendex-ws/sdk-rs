@@ -46,9 +46,7 @@ impl FundingRecoveryWindowBuilder {
     /// - [`count`](FundingRecoveryWindowBuilder::count)
     pub fn build(self) -> Result<FundingRecoveryWindow, BuildError> {
         Ok(FundingRecoveryWindow {
-            count: self
-                .count
-                .ok_or_else(|| BuildError::missing_field("count"))?,
+            count: self.count.ok_or_else(|| BuildError::missing_field("count"))?,
             last_at: self.last_at,
             window_started_at: self.window_started_at,
         })

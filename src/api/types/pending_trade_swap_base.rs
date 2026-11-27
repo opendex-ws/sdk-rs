@@ -48,12 +48,8 @@ impl PendingTradeSwapBaseBuilder {
     pub fn build(self) -> Result<PendingTradeSwapBase, BuildError> {
         Ok(PendingTradeSwapBase {
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
-            pair_address: self
-                .pair_address
-                .ok_or_else(|| BuildError::missing_field("pair_address"))?,
-            wallet_address: self
-                .wallet_address
-                .ok_or_else(|| BuildError::missing_field("wallet_address"))?,
+            pair_address: self.pair_address.ok_or_else(|| BuildError::missing_field("pair_address"))?,
+            wallet_address: self.wallet_address.ok_or_else(|| BuildError::missing_field("wallet_address"))?,
         })
     }
 }

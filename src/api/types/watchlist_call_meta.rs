@@ -39,12 +39,8 @@ impl WatchlistCallMetaBuilder {
     /// - [`scope`](WatchlistCallMetaBuilder::scope)
     pub fn build(self) -> Result<WatchlistCallMeta, BuildError> {
         Ok(WatchlistCallMeta {
-            watchlist_call_meta_base_fields: self
-                .watchlist_call_meta_base_fields
-                .ok_or_else(|| BuildError::missing_field("watchlist_call_meta_base_fields"))?,
-            scope: self
-                .scope
-                .ok_or_else(|| BuildError::missing_field("scope"))?,
+            watchlist_call_meta_base_fields: self.watchlist_call_meta_base_fields.ok_or_else(|| BuildError::missing_field("watchlist_call_meta_base_fields"))?,
+            scope: self.scope.ok_or_else(|| BuildError::missing_field("scope"))?,
         })
     }
 }

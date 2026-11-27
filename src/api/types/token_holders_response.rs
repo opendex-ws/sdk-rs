@@ -39,12 +39,8 @@ impl TokenHoldersResponseBuilder {
     /// - [`cursor_pagination_fields`](TokenHoldersResponseBuilder::cursor_pagination_fields)
     pub fn build(self) -> Result<TokenHoldersResponse, BuildError> {
         Ok(TokenHoldersResponse {
-            token_holders_snapshot_fields: self
-                .token_holders_snapshot_fields
-                .ok_or_else(|| BuildError::missing_field("token_holders_snapshot_fields"))?,
-            cursor_pagination_fields: self
-                .cursor_pagination_fields
-                .ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
+            token_holders_snapshot_fields: self.token_holders_snapshot_fields.ok_or_else(|| BuildError::missing_field("token_holders_snapshot_fields"))?,
+            cursor_pagination_fields: self.cursor_pagination_fields.ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
         })
     }
 }

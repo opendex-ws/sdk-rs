@@ -54,13 +54,9 @@ impl SubmitActionBuilder {
     pub fn build(self) -> Result<SubmitAction, BuildError> {
         Ok(SubmitAction {
             body: self.body.ok_or_else(|| BuildError::missing_field("body"))?,
-            method: self
-                .method
-                .ok_or_else(|| BuildError::missing_field("method"))?,
+            method: self.method.ok_or_else(|| BuildError::missing_field("method"))?,
             path: self.path.ok_or_else(|| BuildError::missing_field("path"))?,
-            request_id: self
-                .request_id
-                .ok_or_else(|| BuildError::missing_field("request_id"))?,
+            request_id: self.request_id.ok_or_else(|| BuildError::missing_field("request_id"))?,
         })
     }
 }

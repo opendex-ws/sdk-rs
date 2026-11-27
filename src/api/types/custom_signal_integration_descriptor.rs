@@ -54,9 +54,7 @@ impl CustomSignalIntegrationDescriptorBuilder {
     /// - [`name`](CustomSignalIntegrationDescriptorBuilder::name)
     pub fn build(self) -> Result<CustomSignalIntegrationDescriptor, BuildError> {
         Ok(CustomSignalIntegrationDescriptor {
-            enabled: self
-                .enabled
-                .ok_or_else(|| BuildError::missing_field("enabled"))?,
+            enabled: self.enabled.ok_or_else(|| BuildError::missing_field("enabled"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
             photo_id: self.photo_id,

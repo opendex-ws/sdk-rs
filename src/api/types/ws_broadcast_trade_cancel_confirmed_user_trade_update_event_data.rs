@@ -28,13 +28,9 @@ impl WsBroadcastTradeCancelConfirmedUserTradeUpdateEventDataBuilder {
     /// Consumes the builder and constructs a [`WsBroadcastTradeCancelConfirmedUserTradeUpdateEventData`].
     /// This method will fail if any of the following fields are not set:
     /// - [`detail`](WsBroadcastTradeCancelConfirmedUserTradeUpdateEventDataBuilder::detail)
-    pub fn build(
-        self,
-    ) -> Result<WsBroadcastTradeCancelConfirmedUserTradeUpdateEventData, BuildError> {
+    pub fn build(self) -> Result<WsBroadcastTradeCancelConfirmedUserTradeUpdateEventData, BuildError> {
         Ok(WsBroadcastTradeCancelConfirmedUserTradeUpdateEventData {
-            detail: self
-                .detail
-                .ok_or_else(|| BuildError::missing_field("detail"))?,
+            detail: self.detail.ok_or_else(|| BuildError::missing_field("detail"))?,
         })
     }
 }

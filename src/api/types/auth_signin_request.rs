@@ -24,8 +24,9 @@ pub struct AuthSigninRequest {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub partner_jwt: Option<PartnerJwtSigninRequest>,
     /// Web3 wallet-signature authentication payload. When `method` is `web3`, provide a non-`null` `web3` object containing the challenge and signature data; omission or `null` is rejected. The challenge is consumed and validated against the request and signature data. When another method is selected, this payload is not used and may be omitted or set to `null`.
+    #[serde(rename = "web3")]
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub web3: Option<Web3SigninRequest>,
+    pub web_3: Option<Web3SigninRequest>,
 }
 
 impl AuthSigninRequest {
@@ -43,7 +44,7 @@ pub struct AuthSigninRequestBuilder {
     fingerprint: Option<String>,
     method: Option<SigninMethod>,
     partner_jwt: Option<PartnerJwtSigninRequest>,
-    web3: Option<Web3SigninRequest>,
+    web_3: Option<Web3SigninRequest>,
 }
 
 impl AuthSigninRequestBuilder {
@@ -77,8 +78,8 @@ impl AuthSigninRequestBuilder {
         self
     }
 
-    pub fn web3(mut self, value: Web3SigninRequest) -> Self {
-        self.web3 = Some(value);
+    pub fn web_3(mut self, value: Web3SigninRequest) -> Self {
+        self.web_3 = Some(value);
         self
     }
 
@@ -91,11 +92,10 @@ impl AuthSigninRequestBuilder {
             client_ephemeral_pubkey: self.client_ephemeral_pubkey,
             extension_id: self.extension_id,
             fingerprint: self.fingerprint,
-            method: self
-                .method
-                .ok_or_else(|| BuildError::missing_field("method"))?,
+            method: self.method.ok_or_else(|| BuildError::missing_field("method"))?,
             partner_jwt: self.partner_jwt,
-            web3: self.web3,
+            web_3: self.web_3,
         })
     }
 }
+

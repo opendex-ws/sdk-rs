@@ -39,12 +39,8 @@ impl TokenSwapsResponseBuilder {
     /// - [`swaps`](TokenSwapsResponseBuilder::swaps)
     pub fn build(self) -> Result<TokenSwapsResponse, BuildError> {
         Ok(TokenSwapsResponse {
-            cursor_pagination_with_limit_fields: self
-                .cursor_pagination_with_limit_fields
-                .ok_or_else(|| BuildError::missing_field("cursor_pagination_with_limit_fields"))?,
-            swaps: self
-                .swaps
-                .ok_or_else(|| BuildError::missing_field("swaps"))?,
+            cursor_pagination_with_limit_fields: self.cursor_pagination_with_limit_fields.ok_or_else(|| BuildError::missing_field("cursor_pagination_with_limit_fields"))?,
+            swaps: self.swaps.ok_or_else(|| BuildError::missing_field("swaps"))?,
         })
     }
 }

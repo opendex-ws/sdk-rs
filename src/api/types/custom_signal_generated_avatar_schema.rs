@@ -28,9 +28,7 @@ impl CustomSignalGeneratedAvatarSchemaBuilder {
     /// - [`r#type`](CustomSignalGeneratedAvatarSchemaBuilder::r#type)
     pub fn build(self) -> Result<CustomSignalGeneratedAvatarSchema, BuildError> {
         Ok(CustomSignalGeneratedAvatarSchema {
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

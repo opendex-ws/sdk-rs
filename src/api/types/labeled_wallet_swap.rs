@@ -191,46 +191,22 @@ impl LabeledWalletSwapBuilder {
     /// - [`wallet_address`](LabeledWalletSwapBuilder::wallet_address)
     pub fn build(self) -> Result<LabeledWalletSwap, BuildError> {
         Ok(LabeledWalletSwap {
-            age_seconds: self
-                .age_seconds
-                .ok_or_else(|| BuildError::missing_field("age_seconds"))?,
-            amount_native: self
-                .amount_native
-                .ok_or_else(|| BuildError::missing_field("amount_native"))?,
-            amount_native_str: self
-                .amount_native_str
-                .ok_or_else(|| BuildError::missing_field("amount_native_str"))?,
-            amount_usd: self
-                .amount_usd
-                .ok_or_else(|| BuildError::missing_field("amount_usd"))?,
-            amount_usd_str: self
-                .amount_usd_str
-                .ok_or_else(|| BuildError::missing_field("amount_usd_str"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            age_seconds: self.age_seconds.ok_or_else(|| BuildError::missing_field("age_seconds"))?,
+            amount_native: self.amount_native.ok_or_else(|| BuildError::missing_field("amount_native"))?,
+            amount_native_str: self.amount_native_str.ok_or_else(|| BuildError::missing_field("amount_native_str"))?,
+            amount_usd: self.amount_usd.ok_or_else(|| BuildError::missing_field("amount_usd"))?,
+            amount_usd_str: self.amount_usd_str.ok_or_else(|| BuildError::missing_field("amount_usd_str"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
-            labels: self
-                .labels
-                .ok_or_else(|| BuildError::missing_field("labels"))?,
+            labels: self.labels.ok_or_else(|| BuildError::missing_field("labels"))?,
             program: self.program,
             side: self.side.ok_or_else(|| BuildError::missing_field("side"))?,
             subscribed: self.subscribed,
-            timestamp: self
-                .timestamp
-                .ok_or_else(|| BuildError::missing_field("timestamp"))?,
-            timestamp_str: self
-                .timestamp_str
-                .ok_or_else(|| BuildError::missing_field("timestamp_str"))?,
-            token: self
-                .token
-                .ok_or_else(|| BuildError::missing_field("token"))?,
-            tx_hash: self
-                .tx_hash
-                .ok_or_else(|| BuildError::missing_field("tx_hash"))?,
-            wallet_address: self
-                .wallet_address
-                .ok_or_else(|| BuildError::missing_field("wallet_address"))?,
+            timestamp: self.timestamp.ok_or_else(|| BuildError::missing_field("timestamp"))?,
+            timestamp_str: self.timestamp_str.ok_or_else(|| BuildError::missing_field("timestamp_str"))?,
+            token: self.token.ok_or_else(|| BuildError::missing_field("token"))?,
+            tx_hash: self.tx_hash.ok_or_else(|| BuildError::missing_field("tx_hash"))?,
+            wallet_address: self.wallet_address.ok_or_else(|| BuildError::missing_field("wallet_address"))?,
         })
     }
 }

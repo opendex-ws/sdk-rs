@@ -93,28 +93,14 @@ impl TgChatFilterConfigBuilder {
     /// - [`users`](TgChatFilterConfigBuilder::users)
     pub fn build(self) -> Result<TgChatFilterConfig, BuildError> {
         Ok(TgChatFilterConfig {
-            admin: self
-                .admin
-                .ok_or_else(|| BuildError::missing_field("admin"))?,
+            admin: self.admin.ok_or_else(|| BuildError::missing_field("admin"))?,
             bot: self.bot.ok_or_else(|| BuildError::missing_field("bot"))?,
-            forwarded: self
-                .forwarded
-                .ok_or_else(|| BuildError::missing_field("forwarded"))?,
-            pinned: self
-                .pinned
-                .ok_or_else(|| BuildError::missing_field("pinned"))?,
-            reply: self
-                .reply
-                .ok_or_else(|| BuildError::missing_field("reply"))?,
-            senders: self
-                .senders
-                .ok_or_else(|| BuildError::missing_field("senders"))?,
-            topics: self
-                .topics
-                .ok_or_else(|| BuildError::missing_field("topics"))?,
-            users: self
-                .users
-                .ok_or_else(|| BuildError::missing_field("users"))?,
+            forwarded: self.forwarded.ok_or_else(|| BuildError::missing_field("forwarded"))?,
+            pinned: self.pinned.ok_or_else(|| BuildError::missing_field("pinned"))?,
+            reply: self.reply.ok_or_else(|| BuildError::missing_field("reply"))?,
+            senders: self.senders.ok_or_else(|| BuildError::missing_field("senders"))?,
+            topics: self.topics.ok_or_else(|| BuildError::missing_field("topics"))?,
+            users: self.users.ok_or_else(|| BuildError::missing_field("users"))?,
         })
     }
 }

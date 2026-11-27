@@ -49,13 +49,9 @@ impl ReferrerResponseBuilder {
     /// - [`wallets`](ReferrerResponseBuilder::wallets)
     pub fn build(self) -> Result<ReferrerResponse, BuildError> {
         Ok(ReferrerResponse {
-            user_id: self
-                .user_id
-                .ok_or_else(|| BuildError::missing_field("user_id"))?,
+            user_id: self.user_id.ok_or_else(|| BuildError::missing_field("user_id"))?,
             username: self.username,
-            wallets: self
-                .wallets
-                .ok_or_else(|| BuildError::missing_field("wallets"))?,
+            wallets: self.wallets.ok_or_else(|| BuildError::missing_field("wallets"))?,
         })
     }
 }

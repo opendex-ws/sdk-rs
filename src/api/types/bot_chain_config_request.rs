@@ -61,12 +61,8 @@ impl BotChainConfigRequestBuilder {
         Ok(BotChainConfigRequest {
             buy: self.buy.ok_or_else(|| BuildError::missing_field("buy"))?,
             source_strategy: self.source_strategy,
-            trade: self
-                .trade
-                .ok_or_else(|| BuildError::missing_field("trade"))?,
-            wallet_address: self
-                .wallet_address
-                .ok_or_else(|| BuildError::missing_field("wallet_address"))?,
+            trade: self.trade.ok_or_else(|| BuildError::missing_field("trade"))?,
+            wallet_address: self.wallet_address.ok_or_else(|| BuildError::missing_field("wallet_address"))?,
         })
     }
 }

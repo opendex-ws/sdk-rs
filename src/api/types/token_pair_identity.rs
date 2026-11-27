@@ -60,18 +60,10 @@ impl TokenPairIdentityBuilder {
     /// - [`quote_token`](TokenPairIdentityBuilder::quote_token)
     pub fn build(self) -> Result<TokenPairIdentity, BuildError> {
         Ok(TokenPairIdentity {
-            base_token: self
-                .base_token
-                .ok_or_else(|| BuildError::missing_field("base_token"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            pair_address: self
-                .pair_address
-                .ok_or_else(|| BuildError::missing_field("pair_address"))?,
-            quote_token: self
-                .quote_token
-                .ok_or_else(|| BuildError::missing_field("quote_token"))?,
+            base_token: self.base_token.ok_or_else(|| BuildError::missing_field("base_token"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            pair_address: self.pair_address.ok_or_else(|| BuildError::missing_field("pair_address"))?,
+            quote_token: self.quote_token.ok_or_else(|| BuildError::missing_field("quote_token"))?,
         })
     }
 }

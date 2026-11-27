@@ -50,15 +50,9 @@ impl TradeAbortCancelDetailBuilder {
     /// - [`tracking_stopped`](TradeAbortCancelDetailBuilder::tracking_stopped)
     pub fn build(self) -> Result<TradeAbortCancelDetail, BuildError> {
         Ok(TradeAbortCancelDetail {
-            action: self
-                .action
-                .ok_or_else(|| BuildError::missing_field("action"))?,
-            swap_ids: self
-                .swap_ids
-                .ok_or_else(|| BuildError::missing_field("swap_ids"))?,
-            tracking_stopped: self
-                .tracking_stopped
-                .ok_or_else(|| BuildError::missing_field("tracking_stopped"))?,
+            action: self.action.ok_or_else(|| BuildError::missing_field("action"))?,
+            swap_ids: self.swap_ids.ok_or_else(|| BuildError::missing_field("swap_ids"))?,
+            tracking_stopped: self.tracking_stopped.ok_or_else(|| BuildError::missing_field("tracking_stopped"))?,
         })
     }
 }

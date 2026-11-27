@@ -69,19 +69,11 @@ impl NativeWalletWithdrawRequestBuilder {
     /// - [`withdraw_native`](NativeWalletWithdrawRequestBuilder::withdraw_native)
     pub fn build(self) -> Result<NativeWalletWithdrawRequest, BuildError> {
         Ok(NativeWalletWithdrawRequest {
-            amount: self
-                .amount
-                .ok_or_else(|| BuildError::missing_field("amount"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            destination_address: self
-                .destination_address
-                .ok_or_else(|| BuildError::missing_field("destination_address"))?,
+            amount: self.amount.ok_or_else(|| BuildError::missing_field("amount"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            destination_address: self.destination_address.ok_or_else(|| BuildError::missing_field("destination_address"))?,
             funding_operation_id: self.funding_operation_id,
-            withdraw_native: self
-                .withdraw_native
-                .ok_or_else(|| BuildError::missing_field("withdraw_native"))?,
+            withdraw_native: self.withdraw_native.ok_or_else(|| BuildError::missing_field("withdraw_native"))?,
         })
     }
 }

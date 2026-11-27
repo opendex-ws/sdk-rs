@@ -70,21 +70,11 @@ impl WatchlistRankTopCallBuilder {
     /// - [`token`](WatchlistRankTopCallBuilder::token)
     pub fn build(self) -> Result<WatchlistRankTopCall, BuildError> {
         Ok(WatchlistRankTopCall {
-            called_at_age_seconds: self
-                .called_at_age_seconds
-                .ok_or_else(|| BuildError::missing_field("called_at_age_seconds"))?,
-            called_at_timestamp: self
-                .called_at_timestamp
-                .ok_or_else(|| BuildError::missing_field("called_at_timestamp"))?,
-            called_at_timestamp_str: self
-                .called_at_timestamp_str
-                .ok_or_else(|| BuildError::missing_field("called_at_timestamp_str"))?,
-            multiplier: self
-                .multiplier
-                .ok_or_else(|| BuildError::missing_field("multiplier"))?,
-            token: self
-                .token
-                .ok_or_else(|| BuildError::missing_field("token"))?,
+            called_at_age_seconds: self.called_at_age_seconds.ok_or_else(|| BuildError::missing_field("called_at_age_seconds"))?,
+            called_at_timestamp: self.called_at_timestamp.ok_or_else(|| BuildError::missing_field("called_at_timestamp"))?,
+            called_at_timestamp_str: self.called_at_timestamp_str.ok_or_else(|| BuildError::missing_field("called_at_timestamp_str"))?,
+            multiplier: self.multiplier.ok_or_else(|| BuildError::missing_field("multiplier"))?,
+            token: self.token.ok_or_else(|| BuildError::missing_field("token"))?,
         })
     }
 }

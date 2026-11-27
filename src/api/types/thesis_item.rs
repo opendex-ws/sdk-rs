@@ -156,34 +156,18 @@ impl ThesisItemBuilder {
     /// - [`token`](ThesisItemBuilder::token)
     pub fn build(self) -> Result<ThesisItem, BuildError> {
         Ok(ThesisItem {
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            created_at_age_seconds: self
-                .created_at_age_seconds
-                .ok_or_else(|| BuildError::missing_field("created_at_age_seconds"))?,
-            created_at_timestamp: self
-                .created_at_timestamp
-                .ok_or_else(|| BuildError::missing_field("created_at_timestamp"))?,
-            created_at_timestamp_str: self
-                .created_at_timestamp_str
-                .ok_or_else(|| BuildError::missing_field("created_at_timestamp_str"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            created_at_age_seconds: self.created_at_age_seconds.ok_or_else(|| BuildError::missing_field("created_at_age_seconds"))?,
+            created_at_timestamp: self.created_at_timestamp.ok_or_else(|| BuildError::missing_field("created_at_timestamp"))?,
+            created_at_timestamp_str: self.created_at_timestamp_str.ok_or_else(|| BuildError::missing_field("created_at_timestamp_str"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
-            labels: self
-                .labels
-                .ok_or_else(|| BuildError::missing_field("labels"))?,
-            likes: self
-                .likes
-                .ok_or_else(|| BuildError::missing_field("likes"))?,
+            labels: self.labels.ok_or_else(|| BuildError::missing_field("labels"))?,
+            likes: self.likes.ok_or_else(|| BuildError::missing_field("likes"))?,
             marketcap_usd: self.marketcap_usd,
-            source: self
-                .source
-                .ok_or_else(|| BuildError::missing_field("source"))?,
+            source: self.source.ok_or_else(|| BuildError::missing_field("source"))?,
             subscribed: self.subscribed,
             text: self.text.ok_or_else(|| BuildError::missing_field("text"))?,
-            token: self
-                .token
-                .ok_or_else(|| BuildError::missing_field("token"))?,
+            token: self.token.ok_or_else(|| BuildError::missing_field("token"))?,
             username: self.username,
             wallet_address: self.wallet_address,
         })

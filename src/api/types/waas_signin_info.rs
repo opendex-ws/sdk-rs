@@ -59,16 +59,10 @@ impl WaasSigninInfoBuilder {
     /// - [`wallets`](WaasSigninInfoBuilder::wallets)
     pub fn build(self) -> Result<WaasSigninInfo, BuildError> {
         Ok(WaasSigninInfo {
-            created: self
-                .created
-                .ok_or_else(|| BuildError::missing_field("created"))?,
-            recovery_unavailable: self
-                .recovery_unavailable
-                .ok_or_else(|| BuildError::missing_field("recovery_unavailable"))?,
+            created: self.created.ok_or_else(|| BuildError::missing_field("created"))?,
+            recovery_unavailable: self.recovery_unavailable.ok_or_else(|| BuildError::missing_field("recovery_unavailable"))?,
             sealed_recovery: self.sealed_recovery,
-            wallets: self
-                .wallets
-                .ok_or_else(|| BuildError::missing_field("wallets"))?,
+            wallets: self.wallets.ok_or_else(|| BuildError::missing_field("wallets"))?,
         })
     }
 }

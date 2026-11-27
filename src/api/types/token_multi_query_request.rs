@@ -30,9 +30,8 @@ impl TokenMultiQueryRequestBuilder {
     /// - [`lookup`](TokenMultiQueryRequestBuilder::lookup)
     pub fn build(self) -> Result<TokenMultiQueryRequest, BuildError> {
         Ok(TokenMultiQueryRequest {
-            lookup: self
-                .lookup
-                .ok_or_else(|| BuildError::missing_field("lookup"))?,
+            lookup: self.lookup.ok_or_else(|| BuildError::missing_field("lookup"))?,
         })
     }
 }
+

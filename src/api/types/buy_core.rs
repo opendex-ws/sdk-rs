@@ -52,13 +52,9 @@ impl BuyCoreBuilder {
     /// - [`strategy`](BuyCoreBuilder::strategy)
     pub fn build(self) -> Result<BuyCore, BuildError> {
         Ok(BuyCore {
-            amount: self
-                .amount
-                .ok_or_else(|| BuildError::missing_field("amount"))?,
+            amount: self.amount.ok_or_else(|| BuildError::missing_field("amount"))?,
             buy_with: self.buy_with,
-            strategy: self
-                .strategy
-                .ok_or_else(|| BuildError::missing_field("strategy"))?,
+            strategy: self.strategy.ok_or_else(|| BuildError::missing_field("strategy"))?,
         })
     }
 }

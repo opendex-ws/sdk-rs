@@ -196,17 +196,11 @@ impl WalletWithdrawResponseBuilder {
             network_rent_atomic: self.network_rent_atomic,
             org_signature_message: self.org_signature_message,
             owner_proof: self.owner_proof,
-            signature_model: self
-                .signature_model
-                .ok_or_else(|| BuildError::missing_field("signature_model"))?,
-            source_address: self
-                .source_address
-                .ok_or_else(|| BuildError::missing_field("source_address"))?,
+            signature_model: self.signature_model.ok_or_else(|| BuildError::missing_field("signature_model"))?,
+            source_address: self.source_address.ok_or_else(|| BuildError::missing_field("source_address"))?,
             sponsor_fee_atomic: self.sponsor_fee_atomic,
             total_debit_atomic: self.total_debit_atomic,
-            transaction_to_sign: self
-                .transaction_to_sign
-                .ok_or_else(|| BuildError::missing_field("transaction_to_sign"))?,
+            transaction_to_sign: self.transaction_to_sign.ok_or_else(|| BuildError::missing_field("transaction_to_sign"))?,
         })
     }
 }

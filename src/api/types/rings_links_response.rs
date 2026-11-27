@@ -36,9 +36,7 @@ impl RingsLinksResponseBuilder {
     /// - [`rows`](RingsLinksResponseBuilder::rows)
     pub fn build(self) -> Result<RingsLinksResponse, BuildError> {
         Ok(RingsLinksResponse {
-            precision: self
-                .precision
-                .ok_or_else(|| BuildError::missing_field("precision"))?,
+            precision: self.precision.ok_or_else(|| BuildError::missing_field("precision"))?,
             rows: self.rows.ok_or_else(|| BuildError::missing_field("rows"))?,
         })
     }

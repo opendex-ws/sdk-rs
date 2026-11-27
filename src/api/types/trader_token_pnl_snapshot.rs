@@ -111,19 +111,11 @@ impl TraderTokenPnlSnapshotBuilder {
     /// - [`wallet_address`](TraderTokenPnlSnapshotBuilder::wallet_address)
     pub fn build(self) -> Result<TraderTokenPnlSnapshot, BuildError> {
         Ok(TraderTokenPnlSnapshot {
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
             labels: self.labels,
-            pnl_sparkline: self
-                .pnl_sparkline
-                .ok_or_else(|| BuildError::missing_field("pnl_sparkline"))?,
-            time_range: self
-                .time_range
-                .ok_or_else(|| BuildError::missing_field("time_range"))?,
-            wallet_address: self
-                .wallet_address
-                .ok_or_else(|| BuildError::missing_field("wallet_address"))?,
+            pnl_sparkline: self.pnl_sparkline.ok_or_else(|| BuildError::missing_field("pnl_sparkline"))?,
+            time_range: self.time_range.ok_or_else(|| BuildError::missing_field("time_range"))?,
+            wallet_address: self.wallet_address.ok_or_else(|| BuildError::missing_field("wallet_address"))?,
             wallet_balance_native: self.wallet_balance_native,
             wallet_balance_native_str: self.wallet_balance_native_str,
             wallet_balance_usd: self.wallet_balance_usd,

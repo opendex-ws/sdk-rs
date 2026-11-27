@@ -40,9 +40,7 @@ impl BuyIntentBuilder {
     /// - [`buy_core_fields`](BuyIntentBuilder::buy_core_fields)
     pub fn build(self) -> Result<BuyIntent, BuildError> {
         Ok(BuyIntent {
-            buy_core_fields: self
-                .buy_core_fields
-                .ok_or_else(|| BuildError::missing_field("buy_core_fields"))?,
+            buy_core_fields: self.buy_core_fields.ok_or_else(|| BuildError::missing_field("buy_core_fields"))?,
             pair_address: self.pair_address,
         })
     }

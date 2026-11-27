@@ -65,19 +65,11 @@ impl CustomSignalStringListFieldBuilder {
     /// - [`r#type`](CustomSignalStringListFieldBuilder::r#type)
     pub fn build(self) -> Result<CustomSignalStringListField, BuildError> {
         Ok(CustomSignalStringListField {
-            filterable: self
-                .filterable
-                .ok_or_else(|| BuildError::missing_field("filterable"))?,
-            item_type: self
-                .item_type
-                .ok_or_else(|| BuildError::missing_field("item_type"))?,
+            filterable: self.filterable.ok_or_else(|| BuildError::missing_field("filterable"))?,
+            item_type: self.item_type.ok_or_else(|| BuildError::missing_field("item_type"))?,
             key: self.key.ok_or_else(|| BuildError::missing_field("key"))?,
-            required: self
-                .required
-                .ok_or_else(|| BuildError::missing_field("required"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            required: self.required.ok_or_else(|| BuildError::missing_field("required"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

@@ -55,16 +55,10 @@ impl PolymarketActivationAllowancesBuilder {
     /// - [`sell_approved`](PolymarketActivationAllowancesBuilder::sell_approved)
     pub fn build(self) -> Result<PolymarketActivationAllowances, BuildError> {
         Ok(PolymarketActivationAllowances {
-            buy_approved: self
-                .buy_approved
-                .ok_or_else(|| BuildError::missing_field("buy_approved"))?,
+            buy_approved: self.buy_approved.ok_or_else(|| BuildError::missing_field("buy_approved"))?,
             buy_atomic: self.buy_atomic,
-            onramp_atomic: self
-                .onramp_atomic
-                .ok_or_else(|| BuildError::missing_field("onramp_atomic"))?,
-            sell_approved: self
-                .sell_approved
-                .ok_or_else(|| BuildError::missing_field("sell_approved"))?,
+            onramp_atomic: self.onramp_atomic.ok_or_else(|| BuildError::missing_field("onramp_atomic"))?,
+            sell_approved: self.sell_approved.ok_or_else(|| BuildError::missing_field("sell_approved"))?,
         })
     }
 }

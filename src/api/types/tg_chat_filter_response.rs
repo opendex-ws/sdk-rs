@@ -30,9 +30,7 @@ impl TgChatFilterResponseBuilder {
     /// - [`filter`](TgChatFilterResponseBuilder::filter)
     pub fn build(self) -> Result<TgChatFilterResponse, BuildError> {
         Ok(TgChatFilterResponse {
-            filter: self
-                .filter
-                .ok_or_else(|| BuildError::missing_field("filter"))?,
+            filter: self.filter.ok_or_else(|| BuildError::missing_field("filter"))?,
         })
     }
 }

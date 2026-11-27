@@ -48,15 +48,9 @@ impl ExecutedTradeSwapRowBuilder {
     /// - [`value`](ExecutedTradeSwapRowBuilder::value)
     pub fn build(self) -> Result<ExecutedTradeSwapRow, BuildError> {
         Ok(ExecutedTradeSwapRow {
-            trade_swap_base_fields: self
-                .trade_swap_base_fields
-                .ok_or_else(|| BuildError::missing_field("trade_swap_base_fields"))?,
-            trade_swap_execution_fields: self
-                .trade_swap_execution_fields
-                .ok_or_else(|| BuildError::missing_field("trade_swap_execution_fields"))?,
-            value: self
-                .value
-                .ok_or_else(|| BuildError::missing_field("value"))?,
+            trade_swap_base_fields: self.trade_swap_base_fields.ok_or_else(|| BuildError::missing_field("trade_swap_base_fields"))?,
+            trade_swap_execution_fields: self.trade_swap_execution_fields.ok_or_else(|| BuildError::missing_field("trade_swap_execution_fields"))?,
+            value: self.value.ok_or_else(|| BuildError::missing_field("value"))?,
         })
     }
 }

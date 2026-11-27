@@ -52,15 +52,9 @@ impl UserWalletsResponseBuilder {
     /// - [`total_assets_usd`](UserWalletsResponseBuilder::total_assets_usd)
     pub fn build(self) -> Result<UserWalletsResponse, BuildError> {
         Ok(UserWalletsResponse {
-            app_wallets: self
-                .app_wallets
-                .ok_or_else(|| BuildError::missing_field("app_wallets"))?,
-            connected_wallets: self
-                .connected_wallets
-                .ok_or_else(|| BuildError::missing_field("connected_wallets"))?,
-            total_assets_usd: self
-                .total_assets_usd
-                .ok_or_else(|| BuildError::missing_field("total_assets_usd"))?,
+            app_wallets: self.app_wallets.ok_or_else(|| BuildError::missing_field("app_wallets"))?,
+            connected_wallets: self.connected_wallets.ok_or_else(|| BuildError::missing_field("connected_wallets"))?,
+            total_assets_usd: self.total_assets_usd.ok_or_else(|| BuildError::missing_field("total_assets_usd"))?,
         })
     }
 }

@@ -115,9 +115,7 @@ impl PolymarketPositionRequestBuilder {
             amount: self.amount,
             amount_atomic: self.amount_atomic,
             condition_id: self.condition_id,
-            deposit_wallet: self
-                .deposit_wallet
-                .ok_or_else(|| BuildError::missing_field("deposit_wallet"))?,
+            deposit_wallet: self.deposit_wallet.ok_or_else(|| BuildError::missing_field("deposit_wallet"))?,
             index_set: self.index_set,
             market_id: self.market_id,
             neg_risk: self.neg_risk,

@@ -54,9 +54,7 @@ impl SocialDevSignalsBuilder {
         Ok(SocialDevSignals {
             creator_token_status: self.creator_token_status,
             twitter_create_token_count: self.twitter_create_token_count,
-            twitter_name_changes: self
-                .twitter_name_changes
-                .ok_or_else(|| BuildError::missing_field("twitter_name_changes"))?,
+            twitter_name_changes: self.twitter_name_changes.ok_or_else(|| BuildError::missing_field("twitter_name_changes"))?,
         })
     }
 }

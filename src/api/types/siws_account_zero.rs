@@ -39,9 +39,7 @@ impl SiwsAccountZeroBuilder {
     /// - [`address`](SiwsAccountZeroBuilder::address)
     pub fn build(self) -> Result<SiwsAccountZero, BuildError> {
         Ok(SiwsAccountZero {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
             public_key: self.public_key,
         })
     }

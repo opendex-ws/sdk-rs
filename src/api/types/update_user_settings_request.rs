@@ -29,9 +29,8 @@ impl UpdateUserSettingsRequestBuilder {
     /// - [`settings`](UpdateUserSettingsRequestBuilder::settings)
     pub fn build(self) -> Result<UpdateUserSettingsRequest, BuildError> {
         Ok(UpdateUserSettingsRequest {
-            settings: self
-                .settings
-                .ok_or_else(|| BuildError::missing_field("settings"))?,
+            settings: self.settings.ok_or_else(|| BuildError::missing_field("settings"))?,
         })
     }
 }
+

@@ -57,9 +57,7 @@ impl WalletTransferAssetBuilder {
     /// - [`asset_kind`](WalletTransferAssetBuilder::asset_kind)
     pub fn build(self) -> Result<WalletTransferAsset, BuildError> {
         Ok(WalletTransferAsset {
-            asset_kind: self
-                .asset_kind
-                .ok_or_else(|| BuildError::missing_field("asset_kind"))?,
+            asset_kind: self.asset_kind.ok_or_else(|| BuildError::missing_field("asset_kind"))?,
             decimals: self.decimals,
             mint: self.mint,
             symbol: self.symbol,

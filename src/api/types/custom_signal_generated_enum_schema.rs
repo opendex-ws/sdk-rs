@@ -43,10 +43,7 @@ impl CustomSignalGeneratedEnumSchemaBuilder {
         self
     }
 
-    pub fn x_opendex_normalization(
-        mut self,
-        value: CustomSignalGeneratedEnumSchemaXOpendexNormalization,
-    ) -> Self {
+    pub fn x_opendex_normalization(mut self, value: CustomSignalGeneratedEnumSchemaXOpendexNormalization) -> Self {
         self.x_opendex_normalization = Some(value);
         self
     }
@@ -61,10 +58,7 @@ impl CustomSignalGeneratedEnumSchemaBuilder {
         self
     }
 
-    pub fn x_opendex_enum_match(
-        mut self,
-        value: CustomSignalGeneratedEnumSchemaXOpendexEnumMatch,
-    ) -> Self {
+    pub fn x_opendex_enum_match(mut self, value: CustomSignalGeneratedEnumSchemaXOpendexEnumMatch) -> Self {
         self.x_opendex_enum_match = Some(value);
         self
     }
@@ -79,24 +73,12 @@ impl CustomSignalGeneratedEnumSchemaBuilder {
     /// - [`x_opendex_enum_match`](CustomSignalGeneratedEnumSchemaBuilder::x_opendex_enum_match)
     pub fn build(self) -> Result<CustomSignalGeneratedEnumSchema, BuildError> {
         Ok(CustomSignalGeneratedEnumSchema {
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
-            min_length: self
-                .min_length
-                .ok_or_else(|| BuildError::missing_field("min_length"))?,
-            x_opendex_normalization: self
-                .x_opendex_normalization
-                .ok_or_else(|| BuildError::missing_field("x_opendex_normalization"))?,
-            x_opendex_normalized_max_length: self
-                .x_opendex_normalized_max_length
-                .ok_or_else(|| BuildError::missing_field("x_opendex_normalized_max_length"))?,
-            x_opendex_enum_values: self
-                .x_opendex_enum_values
-                .ok_or_else(|| BuildError::missing_field("x_opendex_enum_values"))?,
-            x_opendex_enum_match: self
-                .x_opendex_enum_match
-                .ok_or_else(|| BuildError::missing_field("x_opendex_enum_match"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
+            min_length: self.min_length.ok_or_else(|| BuildError::missing_field("min_length"))?,
+            x_opendex_normalization: self.x_opendex_normalization.ok_or_else(|| BuildError::missing_field("x_opendex_normalization"))?,
+            x_opendex_normalized_max_length: self.x_opendex_normalized_max_length.ok_or_else(|| BuildError::missing_field("x_opendex_normalized_max_length"))?,
+            x_opendex_enum_values: self.x_opendex_enum_values.ok_or_else(|| BuildError::missing_field("x_opendex_enum_values"))?,
+            x_opendex_enum_match: self.x_opendex_enum_match.ok_or_else(|| BuildError::missing_field("x_opendex_enum_match"))?,
         })
     }
 }

@@ -59,18 +59,10 @@ impl CompletedTradeBuilder {
     /// - [`status`](CompletedTradeBuilder::status)
     pub fn build(self) -> Result<CompletedTrade, BuildError> {
         Ok(CompletedTrade {
-            trade_base_fields: self
-                .trade_base_fields
-                .ok_or_else(|| BuildError::missing_field("trade_base_fields"))?,
-            avg_closing_mcap: self
-                .avg_closing_mcap
-                .ok_or_else(|| BuildError::missing_field("avg_closing_mcap"))?,
-            avg_closing_price: self
-                .avg_closing_price
-                .ok_or_else(|| BuildError::missing_field("avg_closing_price"))?,
-            status: self
-                .status
-                .ok_or_else(|| BuildError::missing_field("status"))?,
+            trade_base_fields: self.trade_base_fields.ok_or_else(|| BuildError::missing_field("trade_base_fields"))?,
+            avg_closing_mcap: self.avg_closing_mcap.ok_or_else(|| BuildError::missing_field("avg_closing_mcap"))?,
+            avg_closing_price: self.avg_closing_price.ok_or_else(|| BuildError::missing_field("avg_closing_price"))?,
+            status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
         })
     }
 }

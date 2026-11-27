@@ -82,27 +82,13 @@ impl TokenMarketLiveSnapshotLaunchOriginBuilder {
     /// - [`token_address`](TokenMarketLiveSnapshotLaunchOriginBuilder::token_address)
     pub fn build(self) -> Result<TokenMarketLiveSnapshotLaunchOrigin, BuildError> {
         Ok(TokenMarketLiveSnapshotLaunchOrigin {
-            chain_id: self
-                .chain_id
-                .ok_or_else(|| BuildError::missing_field("chain_id"))?,
-            launch_mode: self
-                .launch_mode
-                .ok_or_else(|| BuildError::missing_field("launch_mode"))?,
-            platform_type: self
-                .platform_type
-                .ok_or_else(|| BuildError::missing_field("platform_type"))?,
-            rule_version: self
-                .rule_version
-                .ok_or_else(|| BuildError::missing_field("rule_version"))?,
-            source_address: self
-                .source_address
-                .ok_or_else(|| BuildError::missing_field("source_address"))?,
-            stamp: self
-                .stamp
-                .ok_or_else(|| BuildError::missing_field("stamp"))?,
-            token_address: self
-                .token_address
-                .ok_or_else(|| BuildError::missing_field("token_address"))?,
+            chain_id: self.chain_id.ok_or_else(|| BuildError::missing_field("chain_id"))?,
+            launch_mode: self.launch_mode.ok_or_else(|| BuildError::missing_field("launch_mode"))?,
+            platform_type: self.platform_type.ok_or_else(|| BuildError::missing_field("platform_type"))?,
+            rule_version: self.rule_version.ok_or_else(|| BuildError::missing_field("rule_version"))?,
+            source_address: self.source_address.ok_or_else(|| BuildError::missing_field("source_address"))?,
+            stamp: self.stamp.ok_or_else(|| BuildError::missing_field("stamp"))?,
+            token_address: self.token_address.ok_or_else(|| BuildError::missing_field("token_address"))?,
         })
     }
 }

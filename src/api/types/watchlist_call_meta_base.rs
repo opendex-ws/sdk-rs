@@ -42,9 +42,7 @@ impl WatchlistCallMetaBaseBuilder {
     pub fn build(self) -> Result<WatchlistCallMetaBase, BuildError> {
         Ok(WatchlistCallMetaBase {
             source_id: self.source_id,
-            source_type: self
-                .source_type
-                .ok_or_else(|| BuildError::missing_field("source_type"))?,
+            source_type: self.source_type.ok_or_else(|| BuildError::missing_field("source_type"))?,
         })
     }
 }

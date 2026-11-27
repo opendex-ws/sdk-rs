@@ -110,9 +110,7 @@ impl TwitterEventsQueryRequestBuilder {
             cursor: self.cursor,
             author_id: self.author_id,
             author_handle: self.author_handle,
-            actions: self
-                .actions
-                .ok_or_else(|| BuildError::missing_field("actions"))?,
+            actions: self.actions.ok_or_else(|| BuildError::missing_field("actions"))?,
             tags: self.tags.ok_or_else(|| BuildError::missing_field("tags"))?,
             only_ca: self.only_ca,
             min_followers: self.min_followers,
@@ -121,3 +119,4 @@ impl TwitterEventsQueryRequestBuilder {
         })
     }
 }
+

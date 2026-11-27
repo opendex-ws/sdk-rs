@@ -28,9 +28,7 @@ impl WithdrawalOptionsBuilder {
     /// - [`chains`](WithdrawalOptionsBuilder::chains)
     pub fn build(self) -> Result<WithdrawalOptions, BuildError> {
         Ok(WithdrawalOptions {
-            chains: self
-                .chains
-                .ok_or_else(|| BuildError::missing_field("chains"))?,
+            chains: self.chains.ok_or_else(|| BuildError::missing_field("chains"))?,
         })
     }
 }

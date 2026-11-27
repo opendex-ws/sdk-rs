@@ -47,15 +47,9 @@ impl ProfileReceiptsResponseBuilder {
     /// - [`summary`](ProfileReceiptsResponseBuilder::summary)
     pub fn build(self) -> Result<ProfileReceiptsResponse, BuildError> {
         Ok(ProfileReceiptsResponse {
-            profile_identity_fields: self
-                .profile_identity_fields
-                .ok_or_else(|| BuildError::missing_field("profile_identity_fields"))?,
-            items: self
-                .items
-                .ok_or_else(|| BuildError::missing_field("items"))?,
-            summary: self
-                .summary
-                .ok_or_else(|| BuildError::missing_field("summary"))?,
+            profile_identity_fields: self.profile_identity_fields.ok_or_else(|| BuildError::missing_field("profile_identity_fields"))?,
+            items: self.items.ok_or_else(|| BuildError::missing_field("items"))?,
+            summary: self.summary.ok_or_else(|| BuildError::missing_field("summary"))?,
         })
     }
 }

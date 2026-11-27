@@ -61,9 +61,7 @@ impl WalletLabelInfoBuilder {
     pub fn build(self) -> Result<WalletLabelInfo, BuildError> {
         Ok(WalletLabelInfo {
             handle: self.handle,
-            label: self
-                .label
-                .ok_or_else(|| BuildError::missing_field("label"))?,
+            label: self.label.ok_or_else(|| BuildError::missing_field("label"))?,
             photo_id: self.photo_id,
             source: self.source,
         })

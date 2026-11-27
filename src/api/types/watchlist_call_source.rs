@@ -3,15 +3,15 @@ pub use crate::prelude::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(untagged)]
 pub enum WatchlistCallSource {
-    WatchlistCallSourceZero(WatchlistCallSourceZero),
+        WatchlistCallSourceZero(WatchlistCallSourceZero),
 
-    WatchlistCallSourceId(WatchlistCallSourceId),
+        WatchlistCallSourceId(WatchlistCallSourceId),
 
-    WatchlistCallSourceTwo(WatchlistCallSourceTwo),
+        WatchlistCallSourceTwo(WatchlistCallSourceTwo),
 
-    WatchlistCallSourceThree(WatchlistCallSourceThree),
+        WatchlistCallSourceThree(WatchlistCallSourceThree),
 
-    WatchlistCallSourceFour(WatchlistCallSourceFour),
+        WatchlistCallSourceFour(WatchlistCallSourceFour),
 }
 
 impl WatchlistCallSource {
@@ -35,105 +35,86 @@ impl WatchlistCallSource {
         matches!(self, Self::WatchlistCallSourceFour(_))
     }
 
+
     pub fn as_watchlist_call_source_zero(&self) -> Option<&WatchlistCallSourceZero> {
         match self {
-            Self::WatchlistCallSourceZero(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistCallSourceZero(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_watchlist_call_source_zero(self) -> Option<WatchlistCallSourceZero> {
         match self {
-            Self::WatchlistCallSourceZero(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistCallSourceZero(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_watchlist_call_source_id(&self) -> Option<&WatchlistCallSourceId> {
         match self {
-            Self::WatchlistCallSourceId(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistCallSourceId(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_watchlist_call_source_id(self) -> Option<WatchlistCallSourceId> {
         match self {
-            Self::WatchlistCallSourceId(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistCallSourceId(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_watchlist_call_source_two(&self) -> Option<&WatchlistCallSourceTwo> {
         match self {
-            Self::WatchlistCallSourceTwo(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistCallSourceTwo(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_watchlist_call_source_two(self) -> Option<WatchlistCallSourceTwo> {
         match self {
-            Self::WatchlistCallSourceTwo(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistCallSourceTwo(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_watchlist_call_source_three(&self) -> Option<&WatchlistCallSourceThree> {
         match self {
-            Self::WatchlistCallSourceThree(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistCallSourceThree(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_watchlist_call_source_three(self) -> Option<WatchlistCallSourceThree> {
         match self {
-            Self::WatchlistCallSourceThree(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistCallSourceThree(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_watchlist_call_source_four(&self) -> Option<&WatchlistCallSourceFour> {
         match self {
-            Self::WatchlistCallSourceFour(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistCallSourceFour(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_watchlist_call_source_four(self) -> Option<WatchlistCallSourceFour> {
         match self {
-            Self::WatchlistCallSourceFour(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistCallSourceFour(value) => Some(value),
+                    _ => None,
+                }
     }
 }
 
 impl fmt::Display for WatchlistCallSource {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::WatchlistCallSourceZero(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WatchlistCallSourceId(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WatchlistCallSourceTwo(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WatchlistCallSourceThree(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WatchlistCallSourceFour(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
+            Self::WatchlistCallSourceZero(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WatchlistCallSourceId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WatchlistCallSourceTwo(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WatchlistCallSourceThree(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WatchlistCallSourceFour(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

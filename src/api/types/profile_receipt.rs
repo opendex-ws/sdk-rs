@@ -153,34 +153,18 @@ impl ProfileReceiptBuilder {
     /// - [`verdict`](ProfileReceiptBuilder::verdict)
     pub fn build(self) -> Result<ProfileReceipt, BuildError> {
         Ok(ProfileReceipt {
-            bought: self
-                .bought
-                .ok_or_else(|| BuildError::missing_field("bought"))?,
-            bought_before_post: self
-                .bought_before_post
-                .ok_or_else(|| BuildError::missing_field("bought_before_post"))?,
+            bought: self.bought.ok_or_else(|| BuildError::missing_field("bought"))?,
+            bought_before_post: self.bought_before_post.ok_or_else(|| BuildError::missing_field("bought_before_post"))?,
             bundler_percent: self.bundler_percent,
-            outcome: self
-                .outcome
-                .ok_or_else(|| BuildError::missing_field("outcome"))?,
+            outcome: self.outcome.ok_or_else(|| BuildError::missing_field("outcome"))?,
             pnl_percent: self.pnl_percent,
             posted_at_market_cap_usd: self.posted_at_market_cap_usd,
             posted_at_market_cap_usd_str: self.posted_at_market_cap_usd_str,
-            posted_on: self
-                .posted_on
-                .ok_or_else(|| BuildError::missing_field("posted_on"))?,
-            sold_after_post: self
-                .sold_after_post
-                .ok_or_else(|| BuildError::missing_field("sold_after_post"))?,
-            token_address: self
-                .token_address
-                .ok_or_else(|| BuildError::missing_field("token_address"))?,
-            token_symbol: self
-                .token_symbol
-                .ok_or_else(|| BuildError::missing_field("token_symbol"))?,
-            verdict: self
-                .verdict
-                .ok_or_else(|| BuildError::missing_field("verdict"))?,
+            posted_on: self.posted_on.ok_or_else(|| BuildError::missing_field("posted_on"))?,
+            sold_after_post: self.sold_after_post.ok_or_else(|| BuildError::missing_field("sold_after_post"))?,
+            token_address: self.token_address.ok_or_else(|| BuildError::missing_field("token_address"))?,
+            token_symbol: self.token_symbol.ok_or_else(|| BuildError::missing_field("token_symbol"))?,
+            verdict: self.verdict.ok_or_else(|| BuildError::missing_field("verdict"))?,
         })
     }
 }

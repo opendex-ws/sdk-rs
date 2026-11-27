@@ -47,9 +47,7 @@ impl TradeTargetConfigOneBuilder {
     /// - [`kind`](TradeTargetConfigOneBuilder::kind)
     pub fn build(self) -> Result<TradeTargetConfigOne, BuildError> {
         Ok(TradeTargetConfigOne {
-            trade_target_common_fields: self
-                .trade_target_common_fields
-                .ok_or_else(|| BuildError::missing_field("trade_target_common_fields"))?,
+            trade_target_common_fields: self.trade_target_common_fields.ok_or_else(|| BuildError::missing_field("trade_target_common_fields"))?,
             kind: self.kind.ok_or_else(|| BuildError::missing_field("kind"))?,
             mode: self.mode,
         })

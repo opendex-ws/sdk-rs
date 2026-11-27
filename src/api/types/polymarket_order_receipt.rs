@@ -56,12 +56,8 @@ impl PolymarketOrderReceiptBuilder {
     /// - [`state`](PolymarketOrderReceiptBuilder::state)
     pub fn build(self) -> Result<PolymarketOrderReceipt, BuildError> {
         Ok(PolymarketOrderReceipt {
-            attribution_id: self
-                .attribution_id
-                .ok_or_else(|| BuildError::missing_field("attribution_id"))?,
-            state: self
-                .state
-                .ok_or_else(|| BuildError::missing_field("state"))?,
+            attribution_id: self.attribution_id.ok_or_else(|| BuildError::missing_field("attribution_id"))?,
+            state: self.state.ok_or_else(|| BuildError::missing_field("state"))?,
             upstream_body: self.upstream_body,
             upstream_status: self.upstream_status,
         })

@@ -34,9 +34,7 @@ impl Serialize for PolymarketActivationState {
             Self::NotDeployed => serializer.serialize_str("not_deployed"),
             Self::Unavailable => serializer.serialize_str("unavailable"),
             Self::UnsupportedWalletSetup => serializer.serialize_str("unsupported_wallet_setup"),
-            Self::DeploymentAddressMismatch => {
-                serializer.serialize_str("deployment_address_mismatch")
-            }
+            Self::DeploymentAddressMismatch => serializer.serialize_str("deployment_address_mismatch"),
             Self::DeploymentRejected => serializer.serialize_str("deployment_rejected"),
             Self::DeploymentFailed => serializer.serialize_str("deployment_failed"),
             Self::DeploymentRecovery => serializer.serialize_str("deployment_recovery"),

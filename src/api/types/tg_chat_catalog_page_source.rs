@@ -31,9 +31,7 @@ impl TgChatCatalogPageSourceBuilder {
     /// - [`chat_id`](TgChatCatalogPageSourceBuilder::chat_id)
     pub fn build(self) -> Result<TgChatCatalogPageSource, BuildError> {
         Ok(TgChatCatalogPageSource {
-            chat_id: self
-                .chat_id
-                .ok_or_else(|| BuildError::missing_field("chat_id"))?,
+            chat_id: self.chat_id.ok_or_else(|| BuildError::missing_field("chat_id"))?,
         })
     }
 }

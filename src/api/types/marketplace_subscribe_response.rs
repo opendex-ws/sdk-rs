@@ -46,15 +46,9 @@ impl MarketplaceSubscribeResponseBuilder {
     /// - [`viewer`](MarketplaceSubscribeResponseBuilder::viewer)
     pub fn build(self) -> Result<MarketplaceSubscribeResponse, BuildError> {
         Ok(MarketplaceSubscribeResponse {
-            bot_id: self
-                .bot_id
-                .ok_or_else(|| BuildError::missing_field("bot_id"))?,
-            listing_id: self
-                .listing_id
-                .ok_or_else(|| BuildError::missing_field("listing_id"))?,
-            viewer: self
-                .viewer
-                .ok_or_else(|| BuildError::missing_field("viewer"))?,
+            bot_id: self.bot_id.ok_or_else(|| BuildError::missing_field("bot_id"))?,
+            listing_id: self.listing_id.ok_or_else(|| BuildError::missing_field("listing_id"))?,
+            viewer: self.viewer.ok_or_else(|| BuildError::missing_field("viewer"))?,
         })
     }
 }

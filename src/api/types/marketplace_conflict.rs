@@ -69,9 +69,7 @@ impl MarketplaceConflictBuilder {
             bot_id: self.bot_id,
             error: self.error,
             code: self.code,
-            message: self
-                .message
-                .ok_or_else(|| BuildError::missing_field("message"))?,
+            message: self.message.ok_or_else(|| BuildError::missing_field("message"))?,
             retryable: self.retryable,
         })
     }

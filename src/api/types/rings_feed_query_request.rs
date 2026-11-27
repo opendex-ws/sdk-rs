@@ -10,6 +10,9 @@ pub struct RingsFeedQueryRequest {
     #[serde(rename = "minAmount")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub min_amount: Option<String>,
+    #[serde(rename = "maxAmount")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub max_amount: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub wallet: Option<String>,
     #[serde(rename = "hideBots")]
@@ -37,6 +40,7 @@ pub struct RingsFeedQueryRequestBuilder {
     kind: Option<RingFeedKind>,
     asset: Option<RingAssetFilter>,
     min_amount: Option<String>,
+    max_amount: Option<String>,
     wallet: Option<String>,
     hide_bots: Option<bool>,
     from: Option<String>,
@@ -58,6 +62,11 @@ impl RingsFeedQueryRequestBuilder {
 
     pub fn min_amount(mut self, value: impl Into<String>) -> Self {
         self.min_amount = Some(value.into());
+        self
+    }
+
+    pub fn max_amount(mut self, value: impl Into<String>) -> Self {
+        self.max_amount = Some(value.into());
         self
     }
 
@@ -97,6 +106,7 @@ impl RingsFeedQueryRequestBuilder {
             kind: self.kind,
             asset: self.asset,
             min_amount: self.min_amount,
+            max_amount: self.max_amount,
             wallet: self.wallet,
             hide_bots: self.hide_bots,
             from: self.from,
@@ -106,3 +116,4 @@ impl RingsFeedQueryRequestBuilder {
         })
     }
 }
+

@@ -39,9 +39,7 @@ impl InlineBuyTradeRequestBuilder {
     /// - [`buy_intent_fields`](InlineBuyTradeRequestBuilder::buy_intent_fields)
     pub fn build(self) -> Result<InlineBuyTradeRequest, BuildError> {
         Ok(InlineBuyTradeRequest {
-            buy_intent_fields: self
-                .buy_intent_fields
-                .ok_or_else(|| BuildError::missing_field("buy_intent_fields"))?,
+            buy_intent_fields: self.buy_intent_fields.ok_or_else(|| BuildError::missing_field("buy_intent_fields"))?,
             settings: self.settings,
         })
     }

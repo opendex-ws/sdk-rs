@@ -38,12 +38,8 @@ impl WatchlistSourceIdentityTwoBuilder {
     /// - [`r#type`](WatchlistSourceIdentityTwoBuilder::r#type)
     pub fn build(self) -> Result<WatchlistSourceIdentityTwo, BuildError> {
         Ok(WatchlistSourceIdentityTwo {
-            tg_source_identity_fields: self
-                .tg_source_identity_fields
-                .ok_or_else(|| BuildError::missing_field("tg_source_identity_fields"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            tg_source_identity_fields: self.tg_source_identity_fields.ok_or_else(|| BuildError::missing_field("tg_source_identity_fields"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

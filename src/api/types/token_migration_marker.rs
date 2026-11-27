@@ -71,21 +71,11 @@ impl TokenMigrationMarkerBuilder {
     /// - [`to_pair`](TokenMigrationMarkerBuilder::to_pair)
     pub fn build(self) -> Result<TokenMigrationMarker, BuildError> {
         Ok(TokenMigrationMarker {
-            from_pair: self
-                .from_pair
-                .ok_or_else(|| BuildError::missing_field("from_pair"))?,
-            migrated_at_age_seconds: self
-                .migrated_at_age_seconds
-                .ok_or_else(|| BuildError::missing_field("migrated_at_age_seconds"))?,
-            migrated_at_timestamp: self
-                .migrated_at_timestamp
-                .ok_or_else(|| BuildError::missing_field("migrated_at_timestamp"))?,
-            migrated_at_timestamp_str: self
-                .migrated_at_timestamp_str
-                .ok_or_else(|| BuildError::missing_field("migrated_at_timestamp_str"))?,
-            to_pair: self
-                .to_pair
-                .ok_or_else(|| BuildError::missing_field("to_pair"))?,
+            from_pair: self.from_pair.ok_or_else(|| BuildError::missing_field("from_pair"))?,
+            migrated_at_age_seconds: self.migrated_at_age_seconds.ok_or_else(|| BuildError::missing_field("migrated_at_age_seconds"))?,
+            migrated_at_timestamp: self.migrated_at_timestamp.ok_or_else(|| BuildError::missing_field("migrated_at_timestamp"))?,
+            migrated_at_timestamp_str: self.migrated_at_timestamp_str.ok_or_else(|| BuildError::missing_field("migrated_at_timestamp_str"))?,
+            to_pair: self.to_pair.ok_or_else(|| BuildError::missing_field("to_pair"))?,
         })
     }
 }

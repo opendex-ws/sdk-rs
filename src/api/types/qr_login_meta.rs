@@ -31,9 +31,7 @@ impl QrLoginMetaBuilder {
     /// - [`qr_status`](QrLoginMetaBuilder::qr_status)
     pub fn build(self) -> Result<QrLoginMeta, BuildError> {
         Ok(QrLoginMeta {
-            qr_status: self
-                .qr_status
-                .ok_or_else(|| BuildError::missing_field("qr_status"))?,
+            qr_status: self.qr_status.ok_or_else(|| BuildError::missing_field("qr_status"))?,
         })
     }
 }

@@ -135,39 +135,17 @@ impl TraderPnlStatsBuilder {
     /// - [`win_rate_pct`](TraderPnlStatsBuilder::win_rate_pct)
     pub fn build(self) -> Result<TraderPnlStats, BuildError> {
         Ok(TraderPnlStats {
-            buy_count: self
-                .buy_count
-                .ok_or_else(|| BuildError::missing_field("buy_count"))?,
-            pnl_usd: self
-                .pnl_usd
-                .ok_or_else(|| BuildError::missing_field("pnl_usd"))?,
-            pnl_usd_str: self
-                .pnl_usd_str
-                .ok_or_else(|| BuildError::missing_field("pnl_usd_str"))?,
-            sell_count: self
-                .sell_count
-                .ok_or_else(|| BuildError::missing_field("sell_count"))?,
-            total_cost_usd: self
-                .total_cost_usd
-                .ok_or_else(|| BuildError::missing_field("total_cost_usd"))?,
-            total_cost_usd_str: self
-                .total_cost_usd_str
-                .ok_or_else(|| BuildError::missing_field("total_cost_usd_str"))?,
-            total_fees_usd: self
-                .total_fees_usd
-                .ok_or_else(|| BuildError::missing_field("total_fees_usd"))?,
-            total_fees_usd_str: self
-                .total_fees_usd_str
-                .ok_or_else(|| BuildError::missing_field("total_fees_usd_str"))?,
-            trade_count: self
-                .trade_count
-                .ok_or_else(|| BuildError::missing_field("trade_count"))?,
-            unique_tokens_bought: self
-                .unique_tokens_bought
-                .ok_or_else(|| BuildError::missing_field("unique_tokens_bought"))?,
-            win_rate_pct: self
-                .win_rate_pct
-                .ok_or_else(|| BuildError::missing_field("win_rate_pct"))?,
+            buy_count: self.buy_count.ok_or_else(|| BuildError::missing_field("buy_count"))?,
+            pnl_usd: self.pnl_usd.ok_or_else(|| BuildError::missing_field("pnl_usd"))?,
+            pnl_usd_str: self.pnl_usd_str.ok_or_else(|| BuildError::missing_field("pnl_usd_str"))?,
+            sell_count: self.sell_count.ok_or_else(|| BuildError::missing_field("sell_count"))?,
+            total_cost_usd: self.total_cost_usd.ok_or_else(|| BuildError::missing_field("total_cost_usd"))?,
+            total_cost_usd_str: self.total_cost_usd_str.ok_or_else(|| BuildError::missing_field("total_cost_usd_str"))?,
+            total_fees_usd: self.total_fees_usd.ok_or_else(|| BuildError::missing_field("total_fees_usd"))?,
+            total_fees_usd_str: self.total_fees_usd_str.ok_or_else(|| BuildError::missing_field("total_fees_usd_str"))?,
+            trade_count: self.trade_count.ok_or_else(|| BuildError::missing_field("trade_count"))?,
+            unique_tokens_bought: self.unique_tokens_bought.ok_or_else(|| BuildError::missing_field("unique_tokens_bought"))?,
+            win_rate_pct: self.win_rate_pct.ok_or_else(|| BuildError::missing_field("win_rate_pct"))?,
         })
     }
 }

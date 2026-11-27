@@ -30,9 +30,8 @@ impl ReferralGetFeeRateQueryRequestBuilder {
     /// - [`chain`](ReferralGetFeeRateQueryRequestBuilder::chain)
     pub fn build(self) -> Result<ReferralGetFeeRateQueryRequest, BuildError> {
         Ok(ReferralGetFeeRateQueryRequest {
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
         })
     }
 }
+

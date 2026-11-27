@@ -48,12 +48,8 @@ impl ThesisResponseBuilder {
     /// - [`theses`](ThesisResponseBuilder::theses)
     pub fn build(self) -> Result<ThesisResponse, BuildError> {
         Ok(ThesisResponse {
-            cursor_pagination_fields: self
-                .cursor_pagination_fields
-                .ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
-            theses: self
-                .theses
-                .ok_or_else(|| BuildError::missing_field("theses"))?,
+            cursor_pagination_fields: self.cursor_pagination_fields.ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
+            theses: self.theses.ok_or_else(|| BuildError::missing_field("theses"))?,
             total_count: self.total_count,
         })
     }

@@ -46,15 +46,9 @@ impl LaunchpadPnlBuilder {
     /// - [`platform_type`](LaunchpadPnlBuilder::platform_type)
     pub fn build(self) -> Result<LaunchpadPnl, BuildError> {
         Ok(LaunchpadPnl {
-            pnl_metrics_fields: self
-                .pnl_metrics_fields
-                .ok_or_else(|| BuildError::missing_field("pnl_metrics_fields"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            platform_type: self
-                .platform_type
-                .ok_or_else(|| BuildError::missing_field("platform_type"))?,
+            pnl_metrics_fields: self.pnl_metrics_fields.ok_or_else(|| BuildError::missing_field("pnl_metrics_fields"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            platform_type: self.platform_type.ok_or_else(|| BuildError::missing_field("platform_type"))?,
         })
     }
 }

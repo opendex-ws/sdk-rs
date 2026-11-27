@@ -39,12 +39,8 @@ impl TradeAutomationBotBuilder {
     /// - [`source`](TradeAutomationBotBuilder::source)
     pub fn build(self) -> Result<TradeAutomationBot, BuildError> {
         Ok(TradeAutomationBot {
-            trade_automation_bot_base_fields: self
-                .trade_automation_bot_base_fields
-                .ok_or_else(|| BuildError::missing_field("trade_automation_bot_base_fields"))?,
-            source: self
-                .source
-                .ok_or_else(|| BuildError::missing_field("source"))?,
+            trade_automation_bot_base_fields: self.trade_automation_bot_base_fields.ok_or_else(|| BuildError::missing_field("trade_automation_bot_base_fields"))?,
+            source: self.source.ok_or_else(|| BuildError::missing_field("source"))?,
         })
     }
 }

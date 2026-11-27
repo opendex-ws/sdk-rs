@@ -51,9 +51,8 @@ impl TgLoginCompleteRequestBuilder {
         Ok(TgLoginCompleteRequest {
             cloud_password: self.cloud_password,
             code: self.code.ok_or_else(|| BuildError::missing_field("code"))?,
-            phone_number: self
-                .phone_number
-                .ok_or_else(|| BuildError::missing_field("phone_number"))?,
+            phone_number: self.phone_number.ok_or_else(|| BuildError::missing_field("phone_number"))?,
         })
     }
 }
+

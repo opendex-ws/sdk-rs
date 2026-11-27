@@ -40,9 +40,7 @@ impl ResolvedReferralResponseBuilder {
     /// - [`user_id`](ResolvedReferralResponseBuilder::user_id)
     pub fn build(self) -> Result<ResolvedReferralResponse, BuildError> {
         Ok(ResolvedReferralResponse {
-            user_id: self
-                .user_id
-                .ok_or_else(|| BuildError::missing_field("user_id"))?,
+            user_id: self.user_id.ok_or_else(|| BuildError::missing_field("user_id"))?,
             username: self.username,
         })
     }

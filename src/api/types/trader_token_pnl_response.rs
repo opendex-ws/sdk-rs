@@ -48,15 +48,9 @@ impl TraderTokenPnlResponseBuilder {
     /// - [`items`](TraderTokenPnlResponseBuilder::items)
     pub fn build(self) -> Result<TraderTokenPnlResponse, BuildError> {
         Ok(TraderTokenPnlResponse {
-            trader_token_pnl_snapshot_fields: self
-                .trader_token_pnl_snapshot_fields
-                .ok_or_else(|| BuildError::missing_field("trader_token_pnl_snapshot_fields"))?,
-            cursor_pagination_fields: self
-                .cursor_pagination_fields
-                .ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
-            items: self
-                .items
-                .ok_or_else(|| BuildError::missing_field("items"))?,
+            trader_token_pnl_snapshot_fields: self.trader_token_pnl_snapshot_fields.ok_or_else(|| BuildError::missing_field("trader_token_pnl_snapshot_fields"))?,
+            cursor_pagination_fields: self.cursor_pagination_fields.ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
+            items: self.items.ok_or_else(|| BuildError::missing_field("items"))?,
         })
     }
 }

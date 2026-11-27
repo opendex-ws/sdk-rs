@@ -50,12 +50,8 @@ impl WsSubscribeFeeEstimateCommandBuilder {
     pub fn build(self) -> Result<WsSubscribeFeeEstimateCommand, BuildError> {
         Ok(WsSubscribeFeeEstimateCommand {
             request_id: self.request_id,
-            topic: self
-                .topic
-                .ok_or_else(|| BuildError::missing_field("topic"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            topic: self.topic.ok_or_else(|| BuildError::missing_field("topic"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

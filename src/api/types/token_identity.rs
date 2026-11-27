@@ -66,19 +66,11 @@ impl TokenIdentityBuilder {
     /// - [`symbol`](TokenIdentityBuilder::symbol)
     pub fn build(self) -> Result<TokenIdentity, BuildError> {
         Ok(TokenIdentity {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            decimals: self
-                .decimals
-                .ok_or_else(|| BuildError::missing_field("decimals"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            decimals: self.decimals.ok_or_else(|| BuildError::missing_field("decimals"))?,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
-            symbol: self
-                .symbol
-                .ok_or_else(|| BuildError::missing_field("symbol"))?,
+            symbol: self.symbol.ok_or_else(|| BuildError::missing_field("symbol"))?,
         })
     }
 }

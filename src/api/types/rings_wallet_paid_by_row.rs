@@ -36,12 +36,8 @@ impl RingsWalletPaidByRowBuilder {
     /// - [`wallet`](RingsWalletPaidByRowBuilder::wallet)
     pub fn build(self) -> Result<RingsWalletPaidByRow, BuildError> {
         Ok(RingsWalletPaidByRow {
-            transfers: self
-                .transfers
-                .ok_or_else(|| BuildError::missing_field("transfers"))?,
-            wallet: self
-                .wallet
-                .ok_or_else(|| BuildError::missing_field("wallet"))?,
+            transfers: self.transfers.ok_or_else(|| BuildError::missing_field("transfers"))?,
+            wallet: self.wallet.ok_or_else(|| BuildError::missing_field("wallet"))?,
         })
     }
 }

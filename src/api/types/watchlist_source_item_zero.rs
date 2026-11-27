@@ -47,15 +47,9 @@ impl WatchlistSourceItemZeroBuilder {
     /// - [`automation`](WatchlistSourceItemZeroBuilder::automation)
     pub fn build(self) -> Result<WatchlistSourceItemZero, BuildError> {
         Ok(WatchlistSourceItemZero {
-            integration_source_identity_fields: self
-                .integration_source_identity_fields
-                .ok_or_else(|| BuildError::missing_field("integration_source_identity_fields"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
-            automation: self
-                .automation
-                .ok_or_else(|| BuildError::missing_field("automation"))?,
+            integration_source_identity_fields: self.integration_source_identity_fields.ok_or_else(|| BuildError::missing_field("integration_source_identity_fields"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
+            automation: self.automation.ok_or_else(|| BuildError::missing_field("automation"))?,
         })
     }
 }

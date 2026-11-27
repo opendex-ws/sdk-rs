@@ -38,9 +38,7 @@ impl PolymarketPositionsPageBuilder {
     pub fn build(self) -> Result<PolymarketPositionsPage, BuildError> {
         Ok(PolymarketPositionsPage {
             data: self.data.ok_or_else(|| BuildError::missing_field("data"))?,
-            pagination: self
-                .pagination
-                .ok_or_else(|| BuildError::missing_field("pagination"))?,
+            pagination: self.pagination.ok_or_else(|| BuildError::missing_field("pagination"))?,
         })
     }
 }

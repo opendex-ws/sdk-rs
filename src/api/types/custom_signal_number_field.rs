@@ -83,21 +83,13 @@ impl CustomSignalNumberFieldBuilder {
     /// - [`r#type`](CustomSignalNumberFieldBuilder::r#type)
     pub fn build(self) -> Result<CustomSignalNumberField, BuildError> {
         Ok(CustomSignalNumberField {
-            filterable: self
-                .filterable
-                .ok_or_else(|| BuildError::missing_field("filterable"))?,
-            integer_only: self
-                .integer_only
-                .ok_or_else(|| BuildError::missing_field("integer_only"))?,
+            filterable: self.filterable.ok_or_else(|| BuildError::missing_field("filterable"))?,
+            integer_only: self.integer_only.ok_or_else(|| BuildError::missing_field("integer_only"))?,
             key: self.key.ok_or_else(|| BuildError::missing_field("key"))?,
             max: self.max,
             min: self.min,
-            required: self
-                .required
-                .ok_or_else(|| BuildError::missing_field("required"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            required: self.required.ok_or_else(|| BuildError::missing_field("required"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

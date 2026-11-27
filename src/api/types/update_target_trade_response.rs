@@ -38,12 +38,8 @@ impl UpdateTargetTradeResponseBuilder {
     /// - [`trade`](UpdateTargetTradeResponseBuilder::trade)
     pub fn build(self) -> Result<UpdateTargetTradeResponse, BuildError> {
         Ok(UpdateTargetTradeResponse {
-            execution: self
-                .execution
-                .ok_or_else(|| BuildError::missing_field("execution"))?,
-            trade: self
-                .trade
-                .ok_or_else(|| BuildError::missing_field("trade"))?,
+            execution: self.execution.ok_or_else(|| BuildError::missing_field("execution"))?,
+            trade: self.trade.ok_or_else(|| BuildError::missing_field("trade"))?,
         })
     }
 }

@@ -137,43 +137,19 @@ impl UserPnlResponseBuilder {
     /// - [`unattributed`](UserPnlResponseBuilder::unattributed)
     pub fn build(self) -> Result<UserPnlResponse, BuildError> {
         Ok(UserPnlResponse {
-            active_history_complete: self
-                .active_history_complete
-                .ok_or_else(|| BuildError::missing_field("active_history_complete"))?,
-            as_of: self
-                .as_of
-                .ok_or_else(|| BuildError::missing_field("as_of"))?,
-            by_address: self
-                .by_address
-                .ok_or_else(|| BuildError::missing_field("by_address"))?,
-            by_chain: self
-                .by_chain
-                .ok_or_else(|| BuildError::missing_field("by_chain"))?,
-            by_dex_protocol: self
-                .by_dex_protocol
-                .ok_or_else(|| BuildError::missing_field("by_dex_protocol"))?,
-            by_launchpad: self
-                .by_launchpad
-                .ok_or_else(|| BuildError::missing_field("by_launchpad"))?,
+            active_history_complete: self.active_history_complete.ok_or_else(|| BuildError::missing_field("active_history_complete"))?,
+            as_of: self.as_of.ok_or_else(|| BuildError::missing_field("as_of"))?,
+            by_address: self.by_address.ok_or_else(|| BuildError::missing_field("by_address"))?,
+            by_chain: self.by_chain.ok_or_else(|| BuildError::missing_field("by_chain"))?,
+            by_dex_protocol: self.by_dex_protocol.ok_or_else(|| BuildError::missing_field("by_dex_protocol"))?,
+            by_launchpad: self.by_launchpad.ok_or_else(|| BuildError::missing_field("by_launchpad"))?,
             from: self.from.ok_or_else(|| BuildError::missing_field("from"))?,
-            history: self
-                .history
-                .ok_or_else(|| BuildError::missing_field("history"))?,
-            history_coverage_from: self
-                .history_coverage_from
-                .ok_or_else(|| BuildError::missing_field("history_coverage_from"))?,
-            range: self
-                .range
-                .ok_or_else(|| BuildError::missing_field("range"))?,
-            revision: self
-                .revision
-                .ok_or_else(|| BuildError::missing_field("revision"))?,
-            totals: self
-                .totals
-                .ok_or_else(|| BuildError::missing_field("totals"))?,
-            unattributed: self
-                .unattributed
-                .ok_or_else(|| BuildError::missing_field("unattributed"))?,
+            history: self.history.ok_or_else(|| BuildError::missing_field("history"))?,
+            history_coverage_from: self.history_coverage_from.ok_or_else(|| BuildError::missing_field("history_coverage_from"))?,
+            range: self.range.ok_or_else(|| BuildError::missing_field("range"))?,
+            revision: self.revision.ok_or_else(|| BuildError::missing_field("revision"))?,
+            totals: self.totals.ok_or_else(|| BuildError::missing_field("totals"))?,
+            unattributed: self.unattributed.ok_or_else(|| BuildError::missing_field("unattributed"))?,
         })
     }
 }

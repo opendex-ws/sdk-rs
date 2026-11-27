@@ -78,17 +78,11 @@ impl PnlTotalsBuilder {
     pub fn build(self) -> Result<PnlTotals, BuildError> {
         Ok(PnlTotals {
             active_pnl_chg_pct: self.active_pnl_chg_pct,
-            active_pnl_usd: self
-                .active_pnl_usd
-                .ok_or_else(|| BuildError::missing_field("active_pnl_usd"))?,
+            active_pnl_usd: self.active_pnl_usd.ok_or_else(|| BuildError::missing_field("active_pnl_usd"))?,
             closed_pnl_chg_pct: self.closed_pnl_chg_pct,
-            closed_pnl_usd: self
-                .closed_pnl_usd
-                .ok_or_else(|| BuildError::missing_field("closed_pnl_usd"))?,
+            closed_pnl_usd: self.closed_pnl_usd.ok_or_else(|| BuildError::missing_field("closed_pnl_usd"))?,
             total_pnl_chg_pct: self.total_pnl_chg_pct,
-            total_pnl_usd: self
-                .total_pnl_usd
-                .ok_or_else(|| BuildError::missing_field("total_pnl_usd"))?,
+            total_pnl_usd: self.total_pnl_usd.ok_or_else(|| BuildError::missing_field("total_pnl_usd"))?,
         })
     }
 }

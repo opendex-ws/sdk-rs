@@ -64,21 +64,11 @@ impl AffiliateChainWithdrawalSummaryBuilder {
     /// - [`recipient`](AffiliateChainWithdrawalSummaryBuilder::recipient)
     pub fn build(self) -> Result<AffiliateChainWithdrawalSummary, BuildError> {
         Ok(AffiliateChainWithdrawalSummary {
-            assets: self
-                .assets
-                .ok_or_else(|| BuildError::missing_field("assets"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            estimated_gas_cost: self
-                .estimated_gas_cost
-                .ok_or_else(|| BuildError::missing_field("estimated_gas_cost"))?,
-            gas_mode: self
-                .gas_mode
-                .ok_or_else(|| BuildError::missing_field("gas_mode"))?,
-            recipient: self
-                .recipient
-                .ok_or_else(|| BuildError::missing_field("recipient"))?,
+            assets: self.assets.ok_or_else(|| BuildError::missing_field("assets"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            estimated_gas_cost: self.estimated_gas_cost.ok_or_else(|| BuildError::missing_field("estimated_gas_cost"))?,
+            gas_mode: self.gas_mode.ok_or_else(|| BuildError::missing_field("gas_mode"))?,
+            recipient: self.recipient.ok_or_else(|| BuildError::missing_field("recipient"))?,
         })
     }
 }

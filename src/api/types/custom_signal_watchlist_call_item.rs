@@ -56,15 +56,9 @@ impl CustomSignalWatchlistCallItemBuilder {
     /// - [`id`](CustomSignalWatchlistCallItemBuilder::id)
     pub fn build(self) -> Result<CustomSignalWatchlistCallItem, BuildError> {
         Ok(CustomSignalWatchlistCallItem {
-            call_details: self
-                .call_details
-                .ok_or_else(|| BuildError::missing_field("call_details"))?,
-            caller: self
-                .caller
-                .ok_or_else(|| BuildError::missing_field("caller"))?,
-            caller_meta: self
-                .caller_meta
-                .ok_or_else(|| BuildError::missing_field("caller_meta"))?,
+            call_details: self.call_details.ok_or_else(|| BuildError::missing_field("call_details"))?,
+            caller: self.caller.ok_or_else(|| BuildError::missing_field("caller"))?,
+            caller_meta: self.caller_meta.ok_or_else(|| BuildError::missing_field("caller_meta"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
         })
     }

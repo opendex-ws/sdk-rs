@@ -49,13 +49,9 @@ impl CompletedTradesResponseBuilder {
     /// - [`trades`](CompletedTradesResponseBuilder::trades)
     pub fn build(self) -> Result<CompletedTradesResponse, BuildError> {
         Ok(CompletedTradesResponse {
-            cursor_pagination_fields: self
-                .cursor_pagination_fields
-                .ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
+            cursor_pagination_fields: self.cursor_pagination_fields.ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
             total_count: self.total_count,
-            trades: self
-                .trades
-                .ok_or_else(|| BuildError::missing_field("trades"))?,
+            trades: self.trades.ok_or_else(|| BuildError::missing_field("trades"))?,
         })
     }
 }

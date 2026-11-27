@@ -49,13 +49,9 @@ impl TokenSwapRecordBuilder {
     /// - [`tx_hash`](TokenSwapRecordBuilder::tx_hash)
     pub fn build(self) -> Result<TokenSwapRecord, BuildError> {
         Ok(TokenSwapRecord {
-            token_swap_entry_fields: self
-                .token_swap_entry_fields
-                .ok_or_else(|| BuildError::missing_field("token_swap_entry_fields"))?,
+            token_swap_entry_fields: self.token_swap_entry_fields.ok_or_else(|| BuildError::missing_field("token_swap_entry_fields"))?,
             fees: self.fees.ok_or_else(|| BuildError::missing_field("fees"))?,
-            tx_hash: self
-                .tx_hash
-                .ok_or_else(|| BuildError::missing_field("tx_hash"))?,
+            tx_hash: self.tx_hash.ok_or_else(|| BuildError::missing_field("tx_hash"))?,
         })
     }
 }

@@ -31,9 +31,8 @@ impl TradersOverviewQueryRequestBuilder {
     /// - [`time_range`](TradersOverviewQueryRequestBuilder::time_range)
     pub fn build(self) -> Result<TradersOverviewQueryRequest, BuildError> {
         Ok(TradersOverviewQueryRequest {
-            time_range: self
-                .time_range
-                .ok_or_else(|| BuildError::missing_field("time_range"))?,
+            time_range: self.time_range.ok_or_else(|| BuildError::missing_field("time_range"))?,
         })
     }
 }
+

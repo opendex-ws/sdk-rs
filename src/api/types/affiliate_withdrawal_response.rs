@@ -161,17 +161,11 @@ impl AffiliateWithdrawalResponseBuilder {
             failure_code: self.failure_code,
             failure_message: self.failure_message,
             gas_mode: self.gas_mode,
-            idempotency_key: self
-                .idempotency_key
-                .ok_or_else(|| BuildError::missing_field("idempotency_key"))?,
-            recipient: self
-                .recipient
-                .ok_or_else(|| BuildError::missing_field("recipient"))?,
+            idempotency_key: self.idempotency_key.ok_or_else(|| BuildError::missing_field("idempotency_key"))?,
+            recipient: self.recipient.ok_or_else(|| BuildError::missing_field("recipient"))?,
             required_lamports: self.required_lamports,
             sol: self.sol,
-            status: self
-                .status
-                .ok_or_else(|| BuildError::missing_field("status"))?,
+            status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
             transaction_signature: self.transaction_signature,
             usdc: self.usdc,
         })

@@ -3,15 +3,15 @@ pub use crate::prelude::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(untagged)]
 pub enum WatchlistListTriggerSource {
-    WatchlistListTriggerSourceZero(WatchlistListTriggerSourceZero),
+        WatchlistListTriggerSourceZero(WatchlistListTriggerSourceZero),
 
-    WatchlistListTriggerSourceId(WatchlistListTriggerSourceId),
+        WatchlistListTriggerSourceId(WatchlistListTriggerSourceId),
 
-    WatchlistListTriggerSourceTwo(WatchlistListTriggerSourceTwo),
+        WatchlistListTriggerSourceTwo(WatchlistListTriggerSourceTwo),
 
-    WatchlistListTriggerSourceThree(WatchlistListTriggerSourceThree),
+        WatchlistListTriggerSourceThree(WatchlistListTriggerSourceThree),
 
-    WatchlistListTriggerSourceFour(WatchlistListTriggerSourceFour),
+        WatchlistListTriggerSourceFour(WatchlistListTriggerSourceFour),
 }
 
 impl WatchlistListTriggerSource {
@@ -35,109 +35,86 @@ impl WatchlistListTriggerSource {
         matches!(self, Self::WatchlistListTriggerSourceFour(_))
     }
 
+
     pub fn as_watchlist_list_trigger_source_zero(&self) -> Option<&WatchlistListTriggerSourceZero> {
         match self {
-            Self::WatchlistListTriggerSourceZero(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistListTriggerSourceZero(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_watchlist_list_trigger_source_zero(self) -> Option<WatchlistListTriggerSourceZero> {
         match self {
-            Self::WatchlistListTriggerSourceZero(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistListTriggerSourceZero(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_watchlist_list_trigger_source_id(&self) -> Option<&WatchlistListTriggerSourceId> {
         match self {
-            Self::WatchlistListTriggerSourceId(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistListTriggerSourceId(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_watchlist_list_trigger_source_id(self) -> Option<WatchlistListTriggerSourceId> {
         match self {
-            Self::WatchlistListTriggerSourceId(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistListTriggerSourceId(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_watchlist_list_trigger_source_two(&self) -> Option<&WatchlistListTriggerSourceTwo> {
         match self {
-            Self::WatchlistListTriggerSourceTwo(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistListTriggerSourceTwo(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_watchlist_list_trigger_source_two(self) -> Option<WatchlistListTriggerSourceTwo> {
         match self {
-            Self::WatchlistListTriggerSourceTwo(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistListTriggerSourceTwo(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn as_watchlist_list_trigger_source_three(
-        &self,
-    ) -> Option<&WatchlistListTriggerSourceThree> {
+    pub fn as_watchlist_list_trigger_source_three(&self) -> Option<&WatchlistListTriggerSourceThree> {
         match self {
-            Self::WatchlistListTriggerSourceThree(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistListTriggerSourceThree(value) => Some(value),
+                    _ => None,
+                }
     }
 
-    pub fn into_watchlist_list_trigger_source_three(
-        self,
-    ) -> Option<WatchlistListTriggerSourceThree> {
+    pub fn into_watchlist_list_trigger_source_three(self) -> Option<WatchlistListTriggerSourceThree> {
         match self {
-            Self::WatchlistListTriggerSourceThree(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistListTriggerSourceThree(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_watchlist_list_trigger_source_four(&self) -> Option<&WatchlistListTriggerSourceFour> {
         match self {
-            Self::WatchlistListTriggerSourceFour(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistListTriggerSourceFour(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_watchlist_list_trigger_source_four(self) -> Option<WatchlistListTriggerSourceFour> {
         match self {
-            Self::WatchlistListTriggerSourceFour(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistListTriggerSourceFour(value) => Some(value),
+                    _ => None,
+                }
     }
 }
 
 impl fmt::Display for WatchlistListTriggerSource {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::WatchlistListTriggerSourceZero(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WatchlistListTriggerSourceId(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WatchlistListTriggerSourceTwo(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WatchlistListTriggerSourceThree(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WatchlistListTriggerSourceFour(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
+            Self::WatchlistListTriggerSourceZero(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WatchlistListTriggerSourceId(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WatchlistListTriggerSourceTwo(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WatchlistListTriggerSourceThree(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WatchlistListTriggerSourceFour(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

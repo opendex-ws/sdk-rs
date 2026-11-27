@@ -39,12 +39,8 @@ impl WsBroadcastTradeTargetAddedUserTradeUpdateEventDataBuilder {
     /// - [`trade`](WsBroadcastTradeTargetAddedUserTradeUpdateEventDataBuilder::trade)
     pub fn build(self) -> Result<WsBroadcastTradeTargetAddedUserTradeUpdateEventData, BuildError> {
         Ok(WsBroadcastTradeTargetAddedUserTradeUpdateEventData {
-            detail: self
-                .detail
-                .ok_or_else(|| BuildError::missing_field("detail"))?,
-            trade: self
-                .trade
-                .ok_or_else(|| BuildError::missing_field("trade"))?,
+            detail: self.detail.ok_or_else(|| BuildError::missing_field("detail"))?,
+            trade: self.trade.ok_or_else(|| BuildError::missing_field("trade"))?,
         })
     }
 }

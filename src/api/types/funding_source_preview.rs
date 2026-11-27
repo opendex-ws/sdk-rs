@@ -127,31 +127,17 @@ impl FundingSourcePreviewBuilder {
     /// - [`transaction_signature`](FundingSourcePreviewBuilder::transaction_signature)
     pub fn build(self) -> Result<FundingSourcePreview, BuildError> {
         Ok(FundingSourcePreview {
-            amount: self
-                .amount
-                .ok_or_else(|| BuildError::missing_field("amount"))?,
-            asset: self
-                .asset
-                .ok_or_else(|| BuildError::missing_field("asset"))?,
+            amount: self.amount.ok_or_else(|| BuildError::missing_field("amount"))?,
+            asset: self.asset.ok_or_else(|| BuildError::missing_field("asset"))?,
             attributed_address: self.attributed_address,
-            confidence: self
-                .confidence
-                .ok_or_else(|| BuildError::missing_field("confidence"))?,
+            confidence: self.confidence.ok_or_else(|| BuildError::missing_field("confidence"))?,
             entity_type: self.entity_type,
-            funding_time: self
-                .funding_time
-                .ok_or_else(|| BuildError::missing_field("funding_time"))?,
-            hop_count: self
-                .hop_count
-                .ok_or_else(|| BuildError::missing_field("hop_count"))?,
+            funding_time: self.funding_time.ok_or_else(|| BuildError::missing_field("funding_time"))?,
+            hop_count: self.hop_count.ok_or_else(|| BuildError::missing_field("hop_count"))?,
             label: self.label,
             provider: self.provider,
-            source_address: self
-                .source_address
-                .ok_or_else(|| BuildError::missing_field("source_address"))?,
-            transaction_signature: self
-                .transaction_signature
-                .ok_or_else(|| BuildError::missing_field("transaction_signature"))?,
+            source_address: self.source_address.ok_or_else(|| BuildError::missing_field("source_address"))?,
+            transaction_signature: self.transaction_signature.ok_or_else(|| BuildError::missing_field("transaction_signature"))?,
         })
     }
 }

@@ -38,12 +38,9 @@ impl PolymarketWithdrawRequestBuilder {
     /// - [`destination`](PolymarketWithdrawRequestBuilder::destination)
     pub fn build(self) -> Result<PolymarketWithdrawRequest, BuildError> {
         Ok(PolymarketWithdrawRequest {
-            amount: self
-                .amount
-                .ok_or_else(|| BuildError::missing_field("amount"))?,
-            destination: self
-                .destination
-                .ok_or_else(|| BuildError::missing_field("destination"))?,
+            amount: self.amount.ok_or_else(|| BuildError::missing_field("amount"))?,
+            destination: self.destination.ok_or_else(|| BuildError::missing_field("destination"))?,
         })
     }
 }
+

@@ -28,9 +28,7 @@ impl CustomSignalFilterFieldsResponseBuilder {
     /// - [`fields`](CustomSignalFilterFieldsResponseBuilder::fields)
     pub fn build(self) -> Result<CustomSignalFilterFieldsResponse, BuildError> {
         Ok(CustomSignalFilterFieldsResponse {
-            fields: self
-                .fields
-                .ok_or_else(|| BuildError::missing_field("fields"))?,
+            fields: self.fields.ok_or_else(|| BuildError::missing_field("fields"))?,
         })
     }
 }

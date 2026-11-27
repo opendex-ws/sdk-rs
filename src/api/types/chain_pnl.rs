@@ -37,12 +37,8 @@ impl ChainPnlBuilder {
     /// - [`chain`](ChainPnlBuilder::chain)
     pub fn build(self) -> Result<ChainPnl, BuildError> {
         Ok(ChainPnl {
-            pnl_metrics_fields: self
-                .pnl_metrics_fields
-                .ok_or_else(|| BuildError::missing_field("pnl_metrics_fields"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            pnl_metrics_fields: self.pnl_metrics_fields.ok_or_else(|| BuildError::missing_field("pnl_metrics_fields"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
         })
     }
 }

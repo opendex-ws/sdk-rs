@@ -29,9 +29,8 @@ impl CreateWalletSourceBulkRequestBuilder {
     /// - [`wallets`](CreateWalletSourceBulkRequestBuilder::wallets)
     pub fn build(self) -> Result<CreateWalletSourceBulkRequest, BuildError> {
         Ok(CreateWalletSourceBulkRequest {
-            wallets: self
-                .wallets
-                .ok_or_else(|| BuildError::missing_field("wallets"))?,
+            wallets: self.wallets.ok_or_else(|| BuildError::missing_field("wallets"))?,
         })
     }
 }
+

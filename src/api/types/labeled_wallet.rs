@@ -56,18 +56,10 @@ impl LabeledWalletBuilder {
     /// - [`wallet_address`](LabeledWalletBuilder::wallet_address)
     pub fn build(self) -> Result<LabeledWallet, BuildError> {
         Ok(LabeledWallet {
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            labels: self
-                .labels
-                .ok_or_else(|| BuildError::missing_field("labels"))?,
-            subscribed: self
-                .subscribed
-                .ok_or_else(|| BuildError::missing_field("subscribed"))?,
-            wallet_address: self
-                .wallet_address
-                .ok_or_else(|| BuildError::missing_field("wallet_address"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            labels: self.labels.ok_or_else(|| BuildError::missing_field("labels"))?,
+            subscribed: self.subscribed.ok_or_else(|| BuildError::missing_field("subscribed"))?,
+            wallet_address: self.wallet_address.ok_or_else(|| BuildError::missing_field("wallet_address"))?,
         })
     }
 }

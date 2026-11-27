@@ -51,15 +51,9 @@ impl MobileConnectInitResponseBuilder {
     /// - [`pairing_secret`](MobileConnectInitResponseBuilder::pairing_secret)
     pub fn build(self) -> Result<MobileConnectInitResponse, BuildError> {
         Ok(MobileConnectInitResponse {
-            expires_in_secs: self
-                .expires_in_secs
-                .ok_or_else(|| BuildError::missing_field("expires_in_secs"))?,
-            pairing_id: self
-                .pairing_id
-                .ok_or_else(|| BuildError::missing_field("pairing_id"))?,
-            pairing_secret: self
-                .pairing_secret
-                .ok_or_else(|| BuildError::missing_field("pairing_secret"))?,
+            expires_in_secs: self.expires_in_secs.ok_or_else(|| BuildError::missing_field("expires_in_secs"))?,
+            pairing_id: self.pairing_id.ok_or_else(|| BuildError::missing_field("pairing_id"))?,
+            pairing_secret: self.pairing_secret.ok_or_else(|| BuildError::missing_field("pairing_secret"))?,
         })
     }
 }

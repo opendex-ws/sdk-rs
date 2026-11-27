@@ -30,9 +30,7 @@ impl TgLoginCompleteResponseBuilder {
     /// - [`message`](TgLoginCompleteResponseBuilder::message)
     pub fn build(self) -> Result<TgLoginCompleteResponse, BuildError> {
         Ok(TgLoginCompleteResponse {
-            message: self
-                .message
-                .ok_or_else(|| BuildError::missing_field("message"))?,
+            message: self.message.ok_or_else(|| BuildError::missing_field("message"))?,
         })
     }
 }

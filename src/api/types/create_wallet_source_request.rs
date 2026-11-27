@@ -48,13 +48,10 @@ impl CreateWalletSourceRequestBuilder {
     /// - [`wallet_address`](CreateWalletSourceRequestBuilder::wallet_address)
     pub fn build(self) -> Result<CreateWalletSourceRequest, BuildError> {
         Ok(CreateWalletSourceRequest {
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
-            wallet_address: self
-                .wallet_address
-                .ok_or_else(|| BuildError::missing_field("wallet_address"))?,
+            wallet_address: self.wallet_address.ok_or_else(|| BuildError::missing_field("wallet_address"))?,
         })
     }
 }
+

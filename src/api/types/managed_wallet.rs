@@ -50,15 +50,9 @@ impl ManagedWalletBuilder {
     /// - [`total_value_usd`](ManagedWalletBuilder::total_value_usd)
     pub fn build(self) -> Result<ManagedWallet, BuildError> {
         Ok(ManagedWallet {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
-            assets: self
-                .assets
-                .ok_or_else(|| BuildError::missing_field("assets"))?,
-            total_value_usd: self
-                .total_value_usd
-                .ok_or_else(|| BuildError::missing_field("total_value_usd"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
+            assets: self.assets.ok_or_else(|| BuildError::missing_field("assets"))?,
+            total_value_usd: self.total_value_usd.ok_or_else(|| BuildError::missing_field("total_value_usd"))?,
         })
     }
 }

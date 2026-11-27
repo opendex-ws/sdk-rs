@@ -39,12 +39,8 @@ impl TokenMigrationUpdateBuilder {
     /// - [`token`](TokenMigrationUpdateBuilder::token)
     pub fn build(self) -> Result<TokenMigrationUpdate, BuildError> {
         Ok(TokenMigrationUpdate {
-            delta: self
-                .delta
-                .ok_or_else(|| BuildError::missing_field("delta"))?,
-            token: self
-                .token
-                .ok_or_else(|| BuildError::missing_field("token"))?,
+            delta: self.delta.ok_or_else(|| BuildError::missing_field("delta"))?,
+            token: self.token.ok_or_else(|| BuildError::missing_field("token"))?,
         })
     }
 }

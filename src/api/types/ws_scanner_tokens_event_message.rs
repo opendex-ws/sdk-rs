@@ -3,7 +3,7 @@ pub use crate::prelude::*;
 /// WebSocket message carrying `SCANNER_TOKENS` event data.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct WsScannerTokensEventMessage {
-    pub data: ScannerListResponse,
+    pub data: ScannerTokensSnapshot,
     /// Event type. Always `SCANNER_TOKENS`.
     pub event: WsScannerTokensEventMessageEvent,
     pub meta: ScannerWsMeta,
@@ -20,14 +20,14 @@ impl WsScannerTokensEventMessage {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct WsScannerTokensEventMessageBuilder {
-    data: Option<ScannerListResponse>,
+    data: Option<ScannerTokensSnapshot>,
     event: Option<WsScannerTokensEventMessageEvent>,
     meta: Option<ScannerWsMeta>,
     topic: Option<String>,
 }
 
 impl WsScannerTokensEventMessageBuilder {
-    pub fn data(mut self, value: ScannerListResponse) -> Self {
+    pub fn data(mut self, value: ScannerTokensSnapshot) -> Self {
         self.data = Some(value);
         self
     }
@@ -56,13 +56,9 @@ impl WsScannerTokensEventMessageBuilder {
     pub fn build(self) -> Result<WsScannerTokensEventMessage, BuildError> {
         Ok(WsScannerTokensEventMessage {
             data: self.data.ok_or_else(|| BuildError::missing_field("data"))?,
-            event: self
-                .event
-                .ok_or_else(|| BuildError::missing_field("event"))?,
+            event: self.event.ok_or_else(|| BuildError::missing_field("event"))?,
             meta: self.meta.ok_or_else(|| BuildError::missing_field("meta"))?,
-            topic: self
-                .topic
-                .ok_or_else(|| BuildError::missing_field("topic"))?,
+            topic: self.topic.ok_or_else(|| BuildError::missing_field("topic"))?,
         })
     }
 }

@@ -58,12 +58,8 @@ impl WsSourceUpdatedControlStateBuilder {
     pub fn build(self) -> Result<WsSourceUpdatedControlState, BuildError> {
         Ok(WsSourceUpdatedControlState {
             kind: self.kind.ok_or_else(|| BuildError::missing_field("kind"))?,
-            ownership: self
-                .ownership
-                .ok_or_else(|| BuildError::missing_field("ownership"))?,
-            topic: self
-                .topic
-                .ok_or_else(|| BuildError::missing_field("topic"))?,
+            ownership: self.ownership.ok_or_else(|| BuildError::missing_field("ownership"))?,
+            topic: self.topic.ok_or_else(|| BuildError::missing_field("topic"))?,
             window: self.window,
         })
     }

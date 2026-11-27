@@ -62,10 +62,7 @@ impl MarketOverviewResponseBuilder {
         self
     }
 
-    pub fn fee_estimates(
-        mut self,
-        value: HashMap<String, Option<MarketOverviewResponseFeeEstimatesValue>>,
-    ) -> Self {
+    pub fn fee_estimates(mut self, value: HashMap<String, Option<MarketOverviewResponseFeeEstimatesValue>>) -> Self {
         self.fee_estimates = Some(value);
         self
     }
@@ -91,27 +88,13 @@ impl MarketOverviewResponseBuilder {
     /// - [`total`](MarketOverviewResponseBuilder::total)
     pub fn build(self) -> Result<MarketOverviewResponse, BuildError> {
         Ok(MarketOverviewResponse {
-            by_chain: self
-                .by_chain
-                .ok_or_else(|| BuildError::missing_field("by_chain"))?,
-            by_dex_protocol: self
-                .by_dex_protocol
-                .ok_or_else(|| BuildError::missing_field("by_dex_protocol"))?,
-            by_launchpad: self
-                .by_launchpad
-                .ok_or_else(|| BuildError::missing_field("by_launchpad"))?,
-            by_trading_platform: self
-                .by_trading_platform
-                .ok_or_else(|| BuildError::missing_field("by_trading_platform"))?,
-            fee_estimates: self
-                .fee_estimates
-                .ok_or_else(|| BuildError::missing_field("fee_estimates"))?,
-            migration_estimates: self
-                .migration_estimates
-                .ok_or_else(|| BuildError::missing_field("migration_estimates"))?,
-            total: self
-                .total
-                .ok_or_else(|| BuildError::missing_field("total"))?,
+            by_chain: self.by_chain.ok_or_else(|| BuildError::missing_field("by_chain"))?,
+            by_dex_protocol: self.by_dex_protocol.ok_or_else(|| BuildError::missing_field("by_dex_protocol"))?,
+            by_launchpad: self.by_launchpad.ok_or_else(|| BuildError::missing_field("by_launchpad"))?,
+            by_trading_platform: self.by_trading_platform.ok_or_else(|| BuildError::missing_field("by_trading_platform"))?,
+            fee_estimates: self.fee_estimates.ok_or_else(|| BuildError::missing_field("fee_estimates"))?,
+            migration_estimates: self.migration_estimates.ok_or_else(|| BuildError::missing_field("migration_estimates"))?,
+            total: self.total.ok_or_else(|| BuildError::missing_field("total"))?,
         })
     }
 }

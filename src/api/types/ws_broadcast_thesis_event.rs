@@ -48,12 +48,8 @@ impl WsBroadcastThesisEventBuilder {
     pub fn build(self) -> Result<WsBroadcastThesisEvent, BuildError> {
         Ok(WsBroadcastThesisEvent {
             data: self.data.ok_or_else(|| BuildError::missing_field("data"))?,
-            event: self
-                .event
-                .ok_or_else(|| BuildError::missing_field("event"))?,
-            topic: self
-                .topic
-                .ok_or_else(|| BuildError::missing_field("topic"))?,
+            event: self.event.ok_or_else(|| BuildError::missing_field("event"))?,
+            topic: self.topic.ok_or_else(|| BuildError::missing_field("topic"))?,
         })
     }
 }

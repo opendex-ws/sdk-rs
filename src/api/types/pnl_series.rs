@@ -48,15 +48,9 @@ impl PnlSeriesBuilder {
     /// - [`total_pnl_usd`](PnlSeriesBuilder::total_pnl_usd)
     pub fn build(self) -> Result<PnlSeries, BuildError> {
         Ok(PnlSeries {
-            active_pnl_usd: self
-                .active_pnl_usd
-                .ok_or_else(|| BuildError::missing_field("active_pnl_usd"))?,
-            closed_pnl_usd: self
-                .closed_pnl_usd
-                .ok_or_else(|| BuildError::missing_field("closed_pnl_usd"))?,
-            total_pnl_usd: self
-                .total_pnl_usd
-                .ok_or_else(|| BuildError::missing_field("total_pnl_usd"))?,
+            active_pnl_usd: self.active_pnl_usd.ok_or_else(|| BuildError::missing_field("active_pnl_usd"))?,
+            closed_pnl_usd: self.closed_pnl_usd.ok_or_else(|| BuildError::missing_field("closed_pnl_usd"))?,
+            total_pnl_usd: self.total_pnl_usd.ok_or_else(|| BuildError::missing_field("total_pnl_usd"))?,
         })
     }
 }

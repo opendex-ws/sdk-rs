@@ -69,19 +69,11 @@ impl TokenWalletWithdrawRequestBuilder {
     /// - [`token_address`](TokenWalletWithdrawRequestBuilder::token_address)
     pub fn build(self) -> Result<TokenWalletWithdrawRequest, BuildError> {
         Ok(TokenWalletWithdrawRequest {
-            amount: self
-                .amount
-                .ok_or_else(|| BuildError::missing_field("amount"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            destination_address: self
-                .destination_address
-                .ok_or_else(|| BuildError::missing_field("destination_address"))?,
+            amount: self.amount.ok_or_else(|| BuildError::missing_field("amount"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            destination_address: self.destination_address.ok_or_else(|| BuildError::missing_field("destination_address"))?,
             funding_operation_id: self.funding_operation_id,
-            token_address: self
-                .token_address
-                .ok_or_else(|| BuildError::missing_field("token_address"))?,
+            token_address: self.token_address.ok_or_else(|| BuildError::missing_field("token_address"))?,
         })
     }
 }

@@ -41,12 +41,8 @@ impl ChainCommissionSummaryBuilder {
     /// - [`chain`](ChainCommissionSummaryBuilder::chain)
     pub fn build(self) -> Result<ChainCommissionSummary, BuildError> {
         Ok(ChainCommissionSummary {
-            affiliate_revenue_usd: self
-                .affiliate_revenue_usd
-                .ok_or_else(|| BuildError::missing_field("affiliate_revenue_usd"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            affiliate_revenue_usd: self.affiliate_revenue_usd.ok_or_else(|| BuildError::missing_field("affiliate_revenue_usd"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
         })
     }
 }

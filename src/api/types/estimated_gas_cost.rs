@@ -49,15 +49,9 @@ impl EstimatedGasCostBuilder {
     /// - [`token_symbol`](EstimatedGasCostBuilder::token_symbol)
     pub fn build(self) -> Result<EstimatedGasCost, BuildError> {
         Ok(EstimatedGasCost {
-            atomic: self
-                .atomic
-                .ok_or_else(|| BuildError::missing_field("atomic"))?,
-            display: self
-                .display
-                .ok_or_else(|| BuildError::missing_field("display"))?,
-            token_symbol: self
-                .token_symbol
-                .ok_or_else(|| BuildError::missing_field("token_symbol"))?,
+            atomic: self.atomic.ok_or_else(|| BuildError::missing_field("atomic"))?,
+            display: self.display.ok_or_else(|| BuildError::missing_field("display"))?,
+            token_symbol: self.token_symbol.ok_or_else(|| BuildError::missing_field("token_symbol"))?,
         })
     }
 }

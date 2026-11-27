@@ -78,23 +78,13 @@ impl RingsWalletBalanceBuilder {
     /// - [`withdrawn`](RingsWalletBalanceBuilder::withdrawn)
     pub fn build(self) -> Result<RingsWalletBalance, BuildError> {
         Ok(RingsWalletBalance {
-            decimals: self
-                .decimals
-                .ok_or_else(|| BuildError::missing_field("decimals"))?,
-            deposited: self
-                .deposited
-                .ok_or_else(|| BuildError::missing_field("deposited"))?,
-            exact: self
-                .exact
-                .ok_or_else(|| BuildError::missing_field("exact"))?,
-            lower_bound: self
-                .lower_bound
-                .ok_or_else(|| BuildError::missing_field("lower_bound"))?,
+            decimals: self.decimals.ok_or_else(|| BuildError::missing_field("decimals"))?,
+            deposited: self.deposited.ok_or_else(|| BuildError::missing_field("deposited"))?,
+            exact: self.exact.ok_or_else(|| BuildError::missing_field("exact"))?,
+            lower_bound: self.lower_bound.ok_or_else(|| BuildError::missing_field("lower_bound"))?,
             mint: self.mint,
             upper_bound: self.upper_bound,
-            withdrawn: self
-                .withdrawn
-                .ok_or_else(|| BuildError::missing_field("withdrawn"))?,
+            withdrawn: self.withdrawn.ok_or_else(|| BuildError::missing_field("withdrawn"))?,
         })
     }
 }

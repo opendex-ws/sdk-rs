@@ -36,12 +36,8 @@ impl ContractCallResponseBuilder {
     /// - [`status`](ContractCallResponseBuilder::status)
     pub fn build(self) -> Result<ContractCallResponse, BuildError> {
         Ok(ContractCallResponse {
-            signature: self
-                .signature
-                .ok_or_else(|| BuildError::missing_field("signature"))?,
-            status: self
-                .status
-                .ok_or_else(|| BuildError::missing_field("status"))?,
+            signature: self.signature.ok_or_else(|| BuildError::missing_field("signature"))?,
+            status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
         })
     }
 }

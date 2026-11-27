@@ -59,11 +59,10 @@ impl WalletsSubscriptionsQueryRequestBuilder {
     pub fn build(self) -> Result<WalletsSubscriptionsQueryRequest, BuildError> {
         Ok(WalletsSubscriptionsQueryRequest {
             query: self.query,
-            sources: self
-                .sources
-                .ok_or_else(|| BuildError::missing_field("sources"))?,
+            sources: self.sources.ok_or_else(|| BuildError::missing_field("sources"))?,
             chain: self.chain,
             cursor: self.cursor,
         })
     }
 }
+

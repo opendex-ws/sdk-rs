@@ -202,57 +202,23 @@ impl FeeEstimateBuilder {
     /// - [`updated_at_unix`](FeeEstimateBuilder::updated_at_unix)
     pub fn build(self) -> Result<FeeEstimate, BuildError> {
         Ok(FeeEstimate {
-            automatic_native: self
-                .automatic_native
-                .ok_or_else(|| BuildError::missing_field("automatic_native"))?,
-            automatic_native_str: self
-                .automatic_native_str
-                .ok_or_else(|| BuildError::missing_field("automatic_native_str"))?,
-            automatic_usd: self
-                .automatic_usd
-                .ok_or_else(|| BuildError::missing_field("automatic_usd"))?,
-            automatic_usd_str: self
-                .automatic_usd_str
-                .ok_or_else(|| BuildError::missing_field("automatic_usd_str"))?,
-            high_native: self
-                .high_native
-                .ok_or_else(|| BuildError::missing_field("high_native"))?,
-            high_native_str: self
-                .high_native_str
-                .ok_or_else(|| BuildError::missing_field("high_native_str"))?,
-            high_usd: self
-                .high_usd
-                .ok_or_else(|| BuildError::missing_field("high_usd"))?,
-            high_usd_str: self
-                .high_usd_str
-                .ok_or_else(|| BuildError::missing_field("high_usd_str"))?,
-            low_native: self
-                .low_native
-                .ok_or_else(|| BuildError::missing_field("low_native"))?,
-            low_native_str: self
-                .low_native_str
-                .ok_or_else(|| BuildError::missing_field("low_native_str"))?,
-            low_usd: self
-                .low_usd
-                .ok_or_else(|| BuildError::missing_field("low_usd"))?,
-            low_usd_str: self
-                .low_usd_str
-                .ok_or_else(|| BuildError::missing_field("low_usd_str"))?,
-            medium_native: self
-                .medium_native
-                .ok_or_else(|| BuildError::missing_field("medium_native"))?,
-            medium_native_str: self
-                .medium_native_str
-                .ok_or_else(|| BuildError::missing_field("medium_native_str"))?,
-            medium_usd: self
-                .medium_usd
-                .ok_or_else(|| BuildError::missing_field("medium_usd"))?,
-            medium_usd_str: self
-                .medium_usd_str
-                .ok_or_else(|| BuildError::missing_field("medium_usd_str"))?,
-            updated_at_unix: self
-                .updated_at_unix
-                .ok_or_else(|| BuildError::missing_field("updated_at_unix"))?,
+            automatic_native: self.automatic_native.ok_or_else(|| BuildError::missing_field("automatic_native"))?,
+            automatic_native_str: self.automatic_native_str.ok_or_else(|| BuildError::missing_field("automatic_native_str"))?,
+            automatic_usd: self.automatic_usd.ok_or_else(|| BuildError::missing_field("automatic_usd"))?,
+            automatic_usd_str: self.automatic_usd_str.ok_or_else(|| BuildError::missing_field("automatic_usd_str"))?,
+            high_native: self.high_native.ok_or_else(|| BuildError::missing_field("high_native"))?,
+            high_native_str: self.high_native_str.ok_or_else(|| BuildError::missing_field("high_native_str"))?,
+            high_usd: self.high_usd.ok_or_else(|| BuildError::missing_field("high_usd"))?,
+            high_usd_str: self.high_usd_str.ok_or_else(|| BuildError::missing_field("high_usd_str"))?,
+            low_native: self.low_native.ok_or_else(|| BuildError::missing_field("low_native"))?,
+            low_native_str: self.low_native_str.ok_or_else(|| BuildError::missing_field("low_native_str"))?,
+            low_usd: self.low_usd.ok_or_else(|| BuildError::missing_field("low_usd"))?,
+            low_usd_str: self.low_usd_str.ok_or_else(|| BuildError::missing_field("low_usd_str"))?,
+            medium_native: self.medium_native.ok_or_else(|| BuildError::missing_field("medium_native"))?,
+            medium_native_str: self.medium_native_str.ok_or_else(|| BuildError::missing_field("medium_native_str"))?,
+            medium_usd: self.medium_usd.ok_or_else(|| BuildError::missing_field("medium_usd"))?,
+            medium_usd_str: self.medium_usd_str.ok_or_else(|| BuildError::missing_field("medium_usd_str"))?,
+            updated_at_unix: self.updated_at_unix.ok_or_else(|| BuildError::missing_field("updated_at_unix"))?,
         })
     }
 }

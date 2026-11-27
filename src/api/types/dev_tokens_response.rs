@@ -58,18 +58,10 @@ impl DevTokensResponseBuilder {
     /// - [`tokens`](DevTokensResponseBuilder::tokens)
     pub fn build(self) -> Result<DevTokensResponse, BuildError> {
         Ok(DevTokensResponse {
-            cursor_pagination_fields: self
-                .cursor_pagination_fields
-                .ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
-            dev_address: self
-                .dev_address
-                .ok_or_else(|| BuildError::missing_field("dev_address"))?,
-            stats: self
-                .stats
-                .ok_or_else(|| BuildError::missing_field("stats"))?,
-            tokens: self
-                .tokens
-                .ok_or_else(|| BuildError::missing_field("tokens"))?,
+            cursor_pagination_fields: self.cursor_pagination_fields.ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
+            dev_address: self.dev_address.ok_or_else(|| BuildError::missing_field("dev_address"))?,
+            stats: self.stats.ok_or_else(|| BuildError::missing_field("stats"))?,
+            tokens: self.tokens.ok_or_else(|| BuildError::missing_field("tokens"))?,
         })
     }
 }

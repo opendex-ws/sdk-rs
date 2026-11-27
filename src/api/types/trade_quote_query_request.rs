@@ -69,12 +69,11 @@ impl TradeQuoteQueryRequestBuilder {
     pub fn build(self) -> Result<TradeQuoteQueryRequest, BuildError> {
         Ok(TradeQuoteQueryRequest {
             side: self.side.ok_or_else(|| BuildError::missing_field("side"))?,
-            amount: self
-                .amount
-                .ok_or_else(|| BuildError::missing_field("amount"))?,
+            amount: self.amount.ok_or_else(|| BuildError::missing_field("amount"))?,
             amount_type: self.amount_type,
             currency: self.currency,
             slippage_pct: self.slippage_pct,
         })
     }
 }
+

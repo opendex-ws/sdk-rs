@@ -139,33 +139,19 @@ impl PolymarketTradeBuilder {
     /// - [`usdc_size`](PolymarketTradeBuilder::usdc_size)
     pub fn build(self) -> Result<PolymarketTrade, BuildError> {
         Ok(PolymarketTrade {
-            asset: self
-                .asset
-                .ok_or_else(|| BuildError::missing_field("asset"))?,
-            block_number: self
-                .block_number
-                .ok_or_else(|| BuildError::missing_field("block_number"))?,
+            asset: self.asset.ok_or_else(|| BuildError::missing_field("asset"))?,
+            block_number: self.block_number.ok_or_else(|| BuildError::missing_field("block_number"))?,
             condition_id: self.condition_id,
             fee: self.fee.ok_or_else(|| BuildError::missing_field("fee"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
-            order_hash: self
-                .order_hash
-                .ok_or_else(|| BuildError::missing_field("order_hash"))?,
-            price: self
-                .price
-                .ok_or_else(|| BuildError::missing_field("price"))?,
-            proxy_wallet: self
-                .proxy_wallet
-                .ok_or_else(|| BuildError::missing_field("proxy_wallet"))?,
+            order_hash: self.order_hash.ok_or_else(|| BuildError::missing_field("order_hash"))?,
+            price: self.price.ok_or_else(|| BuildError::missing_field("price"))?,
+            proxy_wallet: self.proxy_wallet.ok_or_else(|| BuildError::missing_field("proxy_wallet"))?,
             side: self.side.ok_or_else(|| BuildError::missing_field("side"))?,
             size: self.size.ok_or_else(|| BuildError::missing_field("size"))?,
             timestamp: self.timestamp,
-            transaction_hash: self
-                .transaction_hash
-                .ok_or_else(|| BuildError::missing_field("transaction_hash"))?,
-            usdc_size: self
-                .usdc_size
-                .ok_or_else(|| BuildError::missing_field("usdc_size"))?,
+            transaction_hash: self.transaction_hash.ok_or_else(|| BuildError::missing_field("transaction_hash"))?,
+            usdc_size: self.usdc_size.ok_or_else(|| BuildError::missing_field("usdc_size"))?,
         })
     }
 }

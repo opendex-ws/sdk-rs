@@ -37,10 +37,9 @@ impl GetFeedQueryRequestBuilder {
     /// - [`filters`](GetFeedQueryRequestBuilder::filters)
     pub fn build(self) -> Result<GetFeedQueryRequest, BuildError> {
         Ok(GetFeedQueryRequest {
-            filters: self
-                .filters
-                .ok_or_else(|| BuildError::missing_field("filters"))?,
+            filters: self.filters.ok_or_else(|| BuildError::missing_field("filters"))?,
             cursor: self.cursor,
         })
     }
 }
+

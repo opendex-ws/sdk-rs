@@ -82,22 +82,12 @@ impl TokenMarketPumpfunBuilder {
     /// - [`is_mayhem`](TokenMarketPumpfunBuilder::is_mayhem)
     pub fn build(self) -> Result<TokenMarketPumpfun, BuildError> {
         Ok(TokenMarketPumpfun {
-            cashback_pct: self
-                .cashback_pct
-                .ok_or_else(|| BuildError::missing_field("cashback_pct"))?,
+            cashback_pct: self.cashback_pct.ok_or_else(|| BuildError::missing_field("cashback_pct"))?,
             fee_sharing: self.fee_sharing,
-            is_agent: self
-                .is_agent
-                .ok_or_else(|| BuildError::missing_field("is_agent"))?,
-            is_boost: self
-                .is_boost
-                .ok_or_else(|| BuildError::missing_field("is_boost"))?,
-            is_holder_reward: self
-                .is_holder_reward
-                .ok_or_else(|| BuildError::missing_field("is_holder_reward"))?,
-            is_mayhem: self
-                .is_mayhem
-                .ok_or_else(|| BuildError::missing_field("is_mayhem"))?,
+            is_agent: self.is_agent.ok_or_else(|| BuildError::missing_field("is_agent"))?,
+            is_boost: self.is_boost.ok_or_else(|| BuildError::missing_field("is_boost"))?,
+            is_holder_reward: self.is_holder_reward.ok_or_else(|| BuildError::missing_field("is_holder_reward"))?,
+            is_mayhem: self.is_mayhem.ok_or_else(|| BuildError::missing_field("is_mayhem"))?,
         })
     }
 }

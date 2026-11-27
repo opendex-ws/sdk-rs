@@ -67,9 +67,7 @@ impl TradeQuoteSubscriptionParamsBuilder {
     /// - [`side`](TradeQuoteSubscriptionParamsBuilder::side)
     pub fn build(self) -> Result<TradeQuoteSubscriptionParams, BuildError> {
         Ok(TradeQuoteSubscriptionParams {
-            amount: self
-                .amount
-                .ok_or_else(|| BuildError::missing_field("amount"))?,
+            amount: self.amount.ok_or_else(|| BuildError::missing_field("amount"))?,
             amount_type: self.amount_type,
             currency: self.currency,
             side: self.side.ok_or_else(|| BuildError::missing_field("side"))?,

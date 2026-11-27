@@ -212,42 +212,24 @@ impl FundingStatusBuilder {
         Ok(FundingStatus {
             account_address: self.account_address,
             balance: self.balance,
-            balance_available: self
-                .balance_available
-                .ok_or_else(|| BuildError::missing_field("balance_available"))?,
+            balance_available: self.balance_available.ok_or_else(|| BuildError::missing_field("balance_available"))?,
             blocked: self.blocked,
             deposit_wallet: self.deposit_wallet,
-            enabled: self
-                .enabled
-                .ok_or_else(|| BuildError::missing_field("enabled"))?,
+            enabled: self.enabled.ok_or_else(|| BuildError::missing_field("enabled"))?,
             error: self.error,
             hyperliquid_withdrawals: self.hyperliquid_withdrawals,
             identity: self.identity,
             legacy_wallet: self.legacy_wallet,
             next_retry_at: self.next_retry_at,
             operation_id: self.operation_id,
-            operations: self
-                .operations
-                .ok_or_else(|| BuildError::missing_field("operations"))?,
+            operations: self.operations.ok_or_else(|| BuildError::missing_field("operations"))?,
             pending_withdrawal_operation_id: self.pending_withdrawal_operation_id,
-            phase: self
-                .phase
-                .ok_or_else(|| BuildError::missing_field("phase"))?,
-            setup_ready: self
-                .setup_ready
-                .ok_or_else(|| BuildError::missing_field("setup_ready"))?,
-            state: self
-                .state
-                .ok_or_else(|| BuildError::missing_field("state"))?,
-            updated_at: self
-                .updated_at
-                .ok_or_else(|| BuildError::missing_field("updated_at"))?,
-            venue: self
-                .venue
-                .ok_or_else(|| BuildError::missing_field("venue"))?,
-            version: self
-                .version
-                .ok_or_else(|| BuildError::missing_field("version"))?,
+            phase: self.phase.ok_or_else(|| BuildError::missing_field("phase"))?,
+            setup_ready: self.setup_ready.ok_or_else(|| BuildError::missing_field("setup_ready"))?,
+            state: self.state.ok_or_else(|| BuildError::missing_field("state"))?,
+            updated_at: self.updated_at.ok_or_else(|| BuildError::missing_field("updated_at"))?,
+            venue: self.venue.ok_or_else(|| BuildError::missing_field("venue"))?,
+            version: self.version.ok_or_else(|| BuildError::missing_field("version"))?,
             withdrawal_blocked: self.withdrawal_blocked,
             withdrawals: self.withdrawals,
         })

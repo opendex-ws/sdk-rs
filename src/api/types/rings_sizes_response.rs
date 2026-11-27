@@ -36,12 +36,8 @@ impl RingsSizesResponseBuilder {
     /// - [`buckets`](RingsSizesResponseBuilder::buckets)
     pub fn build(self) -> Result<RingsSizesResponse, BuildError> {
         Ok(RingsSizesResponse {
-            asset: self
-                .asset
-                .ok_or_else(|| BuildError::missing_field("asset"))?,
-            buckets: self
-                .buckets
-                .ok_or_else(|| BuildError::missing_field("buckets"))?,
+            asset: self.asset.ok_or_else(|| BuildError::missing_field("asset"))?,
+            buckets: self.buckets.ok_or_else(|| BuildError::missing_field("buckets"))?,
         })
     }
 }

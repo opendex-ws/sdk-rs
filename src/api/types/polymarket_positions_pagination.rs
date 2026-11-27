@@ -54,16 +54,10 @@ impl PolymarketPositionsPaginationBuilder {
     /// - [`offset`](PolymarketPositionsPaginationBuilder::offset)
     pub fn build(self) -> Result<PolymarketPositionsPagination, BuildError> {
         Ok(PolymarketPositionsPagination {
-            has_more: self
-                .has_more
-                .ok_or_else(|| BuildError::missing_field("has_more"))?,
-            limit: self
-                .limit
-                .ok_or_else(|| BuildError::missing_field("limit"))?,
+            has_more: self.has_more.ok_or_else(|| BuildError::missing_field("has_more"))?,
+            limit: self.limit.ok_or_else(|| BuildError::missing_field("limit"))?,
             next_cursor: self.next_cursor,
-            offset: self
-                .offset
-                .ok_or_else(|| BuildError::missing_field("offset"))?,
+            offset: self.offset.ok_or_else(|| BuildError::missing_field("offset"))?,
         })
     }
 }

@@ -64,21 +64,11 @@ impl CustomSignalGeneratedRequestSchemaBuilder {
     /// - [`properties`](CustomSignalGeneratedRequestSchemaBuilder::properties)
     pub fn build(self) -> Result<CustomSignalGeneratedRequestSchema, BuildError> {
         Ok(CustomSignalGeneratedRequestSchema {
-            schema: self
-                .schema
-                .ok_or_else(|| BuildError::missing_field("schema"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
-            additional_properties: self
-                .additional_properties
-                .ok_or_else(|| BuildError::missing_field("additional_properties"))?,
-            required: self
-                .required
-                .ok_or_else(|| BuildError::missing_field("required"))?,
-            properties: self
-                .properties
-                .ok_or_else(|| BuildError::missing_field("properties"))?,
+            schema: self.schema.ok_or_else(|| BuildError::missing_field("schema"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
+            additional_properties: self.additional_properties.ok_or_else(|| BuildError::missing_field("additional_properties"))?,
+            required: self.required.ok_or_else(|| BuildError::missing_field("required"))?,
+            properties: self.properties.ok_or_else(|| BuildError::missing_field("properties"))?,
         })
     }
 }

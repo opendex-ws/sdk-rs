@@ -60,13 +60,9 @@ impl TradeSwapBaseBuilder {
     pub fn build(self) -> Result<TradeSwapBase, BuildError> {
         Ok(TradeSwapBase {
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
-            pair_address: self
-                .pair_address
-                .ok_or_else(|| BuildError::missing_field("pair_address"))?,
+            pair_address: self.pair_address.ok_or_else(|| BuildError::missing_field("pair_address"))?,
             target: self.target,
-            wallet_address: self
-                .wallet_address
-                .ok_or_else(|| BuildError::missing_field("wallet_address"))?,
+            wallet_address: self.wallet_address.ok_or_else(|| BuildError::missing_field("wallet_address"))?,
         })
     }
 }

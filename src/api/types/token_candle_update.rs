@@ -97,28 +97,14 @@ impl TokenCandleUpdateBuilder {
     /// - [`token_address`](TokenCandleUpdateBuilder::token_address)
     pub fn build(self) -> Result<TokenCandleUpdate, BuildError> {
         Ok(TokenCandleUpdate {
-            candles: self
-                .candles
-                .ok_or_else(|| BuildError::missing_field("candles"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            has_more: self
-                .has_more
-                .ok_or_else(|| BuildError::missing_field("has_more"))?,
+            candles: self.candles.ok_or_else(|| BuildError::missing_field("candles"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            has_more: self.has_more.ok_or_else(|| BuildError::missing_field("has_more"))?,
             mode: self.mode.ok_or_else(|| BuildError::missing_field("mode"))?,
-            pair_address: self
-                .pair_address
-                .ok_or_else(|| BuildError::missing_field("pair_address"))?,
-            price_format: self
-                .price_format
-                .ok_or_else(|| BuildError::missing_field("price_format"))?,
-            timeframe: self
-                .timeframe
-                .ok_or_else(|| BuildError::missing_field("timeframe"))?,
-            token_address: self
-                .token_address
-                .ok_or_else(|| BuildError::missing_field("token_address"))?,
+            pair_address: self.pair_address.ok_or_else(|| BuildError::missing_field("pair_address"))?,
+            price_format: self.price_format.ok_or_else(|| BuildError::missing_field("price_format"))?,
+            timeframe: self.timeframe.ok_or_else(|| BuildError::missing_field("timeframe"))?,
+            token_address: self.token_address.ok_or_else(|| BuildError::missing_field("token_address"))?,
         })
     }
 }

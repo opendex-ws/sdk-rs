@@ -68,17 +68,11 @@ impl AuthChallengeWeb3RequestBuilder {
     /// - [`signature_protocol`](AuthChallengeWeb3RequestBuilder::signature_protocol)
     pub fn build(self) -> Result<AuthChallengeWeb3Request, BuildError> {
         Ok(AuthChallengeWeb3Request {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
             chain_id: self.chain_id,
             domain: self.domain,
-            signature_protocol: self
-                .signature_protocol
-                .ok_or_else(|| BuildError::missing_field("signature_protocol"))?,
+            signature_protocol: self.signature_protocol.ok_or_else(|| BuildError::missing_field("signature_protocol"))?,
         })
     }
 }

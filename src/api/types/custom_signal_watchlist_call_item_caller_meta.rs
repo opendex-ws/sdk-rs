@@ -31,9 +31,7 @@ impl CustomSignalWatchlistCallItemCallerMetaBuilder {
     /// - [`integration_id`](CustomSignalWatchlistCallItemCallerMetaBuilder::integration_id)
     pub fn build(self) -> Result<CustomSignalWatchlistCallItemCallerMeta, BuildError> {
         Ok(CustomSignalWatchlistCallItemCallerMeta {
-            integration_id: self
-                .integration_id
-                .ok_or_else(|| BuildError::missing_field("integration_id"))?,
+            integration_id: self.integration_id.ok_or_else(|| BuildError::missing_field("integration_id"))?,
         })
     }
 }

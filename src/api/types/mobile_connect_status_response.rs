@@ -30,9 +30,7 @@ impl MobileConnectStatusResponseBuilder {
     /// - [`status`](MobileConnectStatusResponseBuilder::status)
     pub fn build(self) -> Result<MobileConnectStatusResponse, BuildError> {
         Ok(MobileConnectStatusResponse {
-            status: self
-                .status
-                .ok_or_else(|| BuildError::missing_field("status"))?,
+            status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
         })
     }
 }

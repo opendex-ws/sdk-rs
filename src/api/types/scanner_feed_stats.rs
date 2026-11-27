@@ -60,15 +60,9 @@ impl ScannerFeedStatsBuilder {
     pub fn build(self) -> Result<ScannerFeedStats, BuildError> {
         Ok(ScannerFeedStats {
             fees: self.fees.ok_or_else(|| BuildError::missing_field("fees"))?,
-            transactions: self
-                .transactions
-                .ok_or_else(|| BuildError::missing_field("transactions"))?,
-            volume: self
-                .volume
-                .ok_or_else(|| BuildError::missing_field("volume"))?,
-            volume_str: self
-                .volume_str
-                .ok_or_else(|| BuildError::missing_field("volume_str"))?,
+            transactions: self.transactions.ok_or_else(|| BuildError::missing_field("transactions"))?,
+            volume: self.volume.ok_or_else(|| BuildError::missing_field("volume"))?,
+            volume_str: self.volume_str.ok_or_else(|| BuildError::missing_field("volume_str"))?,
         })
     }
 }

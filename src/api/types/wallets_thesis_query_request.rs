@@ -110,12 +110,8 @@ impl WalletsThesisQueryRequestBuilder {
             chain: self.chain,
             token_address: self.token_address,
             curated: self.curated,
-            labels: self
-                .labels
-                .ok_or_else(|| BuildError::missing_field("labels"))?,
-            sources: self
-                .sources
-                .ok_or_else(|| BuildError::missing_field("sources"))?,
+            labels: self.labels.ok_or_else(|| BuildError::missing_field("labels"))?,
+            sources: self.sources.ok_or_else(|| BuildError::missing_field("sources"))?,
             min_marketcap_usd: self.min_marketcap_usd,
             before: self.before,
             after: self.after,
@@ -123,3 +119,4 @@ impl WalletsThesisQueryRequestBuilder {
         })
     }
 }
+

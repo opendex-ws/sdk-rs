@@ -131,31 +131,17 @@ impl CandleItemBuilder {
     /// - [`volume_usd_str`](CandleItemBuilder::volume_usd_str)
     pub fn build(self) -> Result<CandleItem, BuildError> {
         Ok(CandleItem {
-            close: self
-                .close
-                .ok_or_else(|| BuildError::missing_field("close"))?,
-            close_str: self
-                .close_str
-                .ok_or_else(|| BuildError::missing_field("close_str"))?,
+            close: self.close.ok_or_else(|| BuildError::missing_field("close"))?,
+            close_str: self.close_str.ok_or_else(|| BuildError::missing_field("close_str"))?,
             high: self.high.ok_or_else(|| BuildError::missing_field("high"))?,
-            high_str: self
-                .high_str
-                .ok_or_else(|| BuildError::missing_field("high_str"))?,
+            high_str: self.high_str.ok_or_else(|| BuildError::missing_field("high_str"))?,
             low: self.low.ok_or_else(|| BuildError::missing_field("low"))?,
-            low_str: self
-                .low_str
-                .ok_or_else(|| BuildError::missing_field("low_str"))?,
+            low_str: self.low_str.ok_or_else(|| BuildError::missing_field("low_str"))?,
             open: self.open.ok_or_else(|| BuildError::missing_field("open"))?,
-            open_str: self
-                .open_str
-                .ok_or_else(|| BuildError::missing_field("open_str"))?,
+            open_str: self.open_str.ok_or_else(|| BuildError::missing_field("open_str"))?,
             time: self.time.ok_or_else(|| BuildError::missing_field("time"))?,
-            volume_usd: self
-                .volume_usd
-                .ok_or_else(|| BuildError::missing_field("volume_usd"))?,
-            volume_usd_str: self
-                .volume_usd_str
-                .ok_or_else(|| BuildError::missing_field("volume_usd_str"))?,
+            volume_usd: self.volume_usd.ok_or_else(|| BuildError::missing_field("volume_usd"))?,
+            volume_usd_str: self.volume_usd_str.ok_or_else(|| BuildError::missing_field("volume_usd_str"))?,
         })
     }
 }

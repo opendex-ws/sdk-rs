@@ -29,9 +29,7 @@ impl ClFactoryKeySlipstreamTickSpacingBuilder {
     /// - [`slipstream_tick_spacing`](ClFactoryKeySlipstreamTickSpacingBuilder::slipstream_tick_spacing)
     pub fn build(self) -> Result<ClFactoryKeySlipstreamTickSpacing, BuildError> {
         Ok(ClFactoryKeySlipstreamTickSpacing {
-            slipstream_tick_spacing: self
-                .slipstream_tick_spacing
-                .ok_or_else(|| BuildError::missing_field("slipstream_tick_spacing"))?,
+            slipstream_tick_spacing: self.slipstream_tick_spacing.ok_or_else(|| BuildError::missing_field("slipstream_tick_spacing"))?,
         })
     }
 }

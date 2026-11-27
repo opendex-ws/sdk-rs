@@ -68,19 +68,11 @@ impl CandlesResponseBuilder {
     /// - [`timeframe`](CandlesResponseBuilder::timeframe)
     pub fn build(self) -> Result<CandlesResponse, BuildError> {
         Ok(CandlesResponse {
-            candles: self
-                .candles
-                .ok_or_else(|| BuildError::missing_field("candles"))?,
-            has_more: self
-                .has_more
-                .ok_or_else(|| BuildError::missing_field("has_more"))?,
+            candles: self.candles.ok_or_else(|| BuildError::missing_field("candles"))?,
+            has_more: self.has_more.ok_or_else(|| BuildError::missing_field("has_more"))?,
             mode: self.mode.ok_or_else(|| BuildError::missing_field("mode"))?,
-            price_format: self
-                .price_format
-                .ok_or_else(|| BuildError::missing_field("price_format"))?,
-            timeframe: self
-                .timeframe
-                .ok_or_else(|| BuildError::missing_field("timeframe"))?,
+            price_format: self.price_format.ok_or_else(|| BuildError::missing_field("price_format"))?,
+            timeframe: self.timeframe.ok_or_else(|| BuildError::missing_field("timeframe"))?,
         })
     }
 }

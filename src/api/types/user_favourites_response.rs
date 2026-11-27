@@ -49,12 +49,8 @@ impl UserFavouritesResponseBuilder {
     /// - [`favourites`](UserFavouritesResponseBuilder::favourites)
     pub fn build(self) -> Result<UserFavouritesResponse, BuildError> {
         Ok(UserFavouritesResponse {
-            cursor_pagination_fields: self
-                .cursor_pagination_fields
-                .ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
-            favourites: self
-                .favourites
-                .ok_or_else(|| BuildError::missing_field("favourites"))?,
+            cursor_pagination_fields: self.cursor_pagination_fields.ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
+            favourites: self.favourites.ok_or_else(|| BuildError::missing_field("favourites"))?,
             total_count: self.total_count,
         })
     }

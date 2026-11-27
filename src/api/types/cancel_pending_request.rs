@@ -31,9 +31,7 @@ impl CancelPendingRequestBuilder {
     /// - [`swap_id`](CancelPendingRequestBuilder::swap_id)
     pub fn build(self) -> Result<CancelPendingRequest, BuildError> {
         Ok(CancelPendingRequest {
-            swap_id: self
-                .swap_id
-                .ok_or_else(|| BuildError::missing_field("swap_id"))?,
+            swap_id: self.swap_id.ok_or_else(|| BuildError::missing_field("swap_id"))?,
         })
     }
 }

@@ -70,22 +70,12 @@ impl FundingRecoveryBuilder {
     /// - [`venue`](FundingRecoveryBuilder::venue)
     pub fn build(self) -> Result<FundingRecovery, BuildError> {
         Ok(FundingRecovery {
-            accepted: self
-                .accepted
-                .ok_or_else(|| BuildError::missing_field("accepted"))?,
-            remaining: self
-                .remaining
-                .ok_or_else(|| BuildError::missing_field("remaining"))?,
+            accepted: self.accepted.ok_or_else(|| BuildError::missing_field("accepted"))?,
+            remaining: self.remaining.ok_or_else(|| BuildError::missing_field("remaining"))?,
             retry_at: self.retry_at,
-            state: self
-                .state
-                .ok_or_else(|| BuildError::missing_field("state"))?,
-            terminal: self
-                .terminal
-                .ok_or_else(|| BuildError::missing_field("terminal"))?,
-            venue: self
-                .venue
-                .ok_or_else(|| BuildError::missing_field("venue"))?,
+            state: self.state.ok_or_else(|| BuildError::missing_field("state"))?,
+            terminal: self.terminal.ok_or_else(|| BuildError::missing_field("terminal"))?,
+            venue: self.venue.ok_or_else(|| BuildError::missing_field("venue"))?,
         })
     }
 }

@@ -39,12 +39,8 @@ impl TradeWsUpdateMetaFourteenBuilder {
     /// - [`trade_update`](TradeWsUpdateMetaFourteenBuilder::trade_update)
     pub fn build(self) -> Result<TradeWsUpdateMetaFourteen, BuildError> {
         Ok(TradeWsUpdateMetaFourteen {
-            trade_ws_meta_fields_fields: self
-                .trade_ws_meta_fields_fields
-                .ok_or_else(|| BuildError::missing_field("trade_ws_meta_fields_fields"))?,
-            trade_update: self
-                .trade_update
-                .ok_or_else(|| BuildError::missing_field("trade_update"))?,
+            trade_ws_meta_fields_fields: self.trade_ws_meta_fields_fields.ok_or_else(|| BuildError::missing_field("trade_ws_meta_fields_fields"))?,
+            trade_update: self.trade_update.ok_or_else(|| BuildError::missing_field("trade_update"))?,
         })
     }
 }

@@ -167,45 +167,21 @@ impl FundingEventBuilder {
     /// - [`transfer_ordinal`](FundingEventBuilder::transfer_ordinal)
     pub fn build(self) -> Result<FundingEvent, BuildError> {
         Ok(FundingEvent {
-            amount: self
-                .amount
-                .ok_or_else(|| BuildError::missing_field("amount"))?,
-            amount_raw: self
-                .amount_raw
-                .ok_or_else(|| BuildError::missing_field("amount_raw"))?,
-            asset: self
-                .asset
-                .ok_or_else(|| BuildError::missing_field("asset"))?,
-            block_time: self
-                .block_time
-                .ok_or_else(|| BuildError::missing_field("block_time"))?,
-            confidence: self
-                .confidence
-                .ok_or_else(|| BuildError::missing_field("confidence"))?,
-            destination_address: self
-                .destination_address
-                .ok_or_else(|| BuildError::missing_field("destination_address"))?,
+            amount: self.amount.ok_or_else(|| BuildError::missing_field("amount"))?,
+            amount_raw: self.amount_raw.ok_or_else(|| BuildError::missing_field("amount_raw"))?,
+            asset: self.asset.ok_or_else(|| BuildError::missing_field("asset"))?,
+            block_time: self.block_time.ok_or_else(|| BuildError::missing_field("block_time"))?,
+            confidence: self.confidence.ok_or_else(|| BuildError::missing_field("confidence"))?,
+            destination_address: self.destination_address.ok_or_else(|| BuildError::missing_field("destination_address"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
-            inner_instruction_index: self
-                .inner_instruction_index
-                .ok_or_else(|| BuildError::missing_field("inner_instruction_index"))?,
+            inner_instruction_index: self.inner_instruction_index.ok_or_else(|| BuildError::missing_field("inner_instruction_index"))?,
             label_evidence: self.label_evidence,
-            outer_instruction_index: self
-                .outer_instruction_index
-                .ok_or_else(|| BuildError::missing_field("outer_instruction_index"))?,
+            outer_instruction_index: self.outer_instruction_index.ok_or_else(|| BuildError::missing_field("outer_instruction_index"))?,
             slot: self.slot.ok_or_else(|| BuildError::missing_field("slot"))?,
-            source_address: self
-                .source_address
-                .ok_or_else(|| BuildError::missing_field("source_address"))?,
-            transaction_index: self
-                .transaction_index
-                .ok_or_else(|| BuildError::missing_field("transaction_index"))?,
-            transaction_signature: self
-                .transaction_signature
-                .ok_or_else(|| BuildError::missing_field("transaction_signature"))?,
-            transfer_ordinal: self
-                .transfer_ordinal
-                .ok_or_else(|| BuildError::missing_field("transfer_ordinal"))?,
+            source_address: self.source_address.ok_or_else(|| BuildError::missing_field("source_address"))?,
+            transaction_index: self.transaction_index.ok_or_else(|| BuildError::missing_field("transaction_index"))?,
+            transaction_signature: self.transaction_signature.ok_or_else(|| BuildError::missing_field("transaction_signature"))?,
+            transfer_ordinal: self.transfer_ordinal.ok_or_else(|| BuildError::missing_field("transfer_ordinal"))?,
         })
     }
 }

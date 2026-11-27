@@ -49,12 +49,8 @@ impl WatchlistSourcesResponseBuilder {
     /// - [`sources`](WatchlistSourcesResponseBuilder::sources)
     pub fn build(self) -> Result<WatchlistSourcesResponse, BuildError> {
         Ok(WatchlistSourcesResponse {
-            cursor_pagination_fields: self
-                .cursor_pagination_fields
-                .ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
-            sources: self
-                .sources
-                .ok_or_else(|| BuildError::missing_field("sources"))?,
+            cursor_pagination_fields: self.cursor_pagination_fields.ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
+            sources: self.sources.ok_or_else(|| BuildError::missing_field("sources"))?,
             total_count: self.total_count,
         })
     }

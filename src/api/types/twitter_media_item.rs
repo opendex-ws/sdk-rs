@@ -39,9 +39,7 @@ impl TwitterMediaItemBuilder {
     /// - [`r#type`](TwitterMediaItemBuilder::r#type)
     pub fn build(self) -> Result<TwitterMediaItem, BuildError> {
         Ok(TwitterMediaItem {
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
             url: self.url,
         })
     }

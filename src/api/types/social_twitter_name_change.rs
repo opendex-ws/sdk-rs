@@ -40,12 +40,8 @@ impl SocialTwitterNameChangeBuilder {
     /// - [`username`](SocialTwitterNameChangeBuilder::username)
     pub fn build(self) -> Result<SocialTwitterNameChange, BuildError> {
         Ok(SocialTwitterNameChange {
-            renamed_at: self
-                .renamed_at
-                .ok_or_else(|| BuildError::missing_field("renamed_at"))?,
-            username: self
-                .username
-                .ok_or_else(|| BuildError::missing_field("username"))?,
+            renamed_at: self.renamed_at.ok_or_else(|| BuildError::missing_field("renamed_at"))?,
+            username: self.username.ok_or_else(|| BuildError::missing_field("username"))?,
         })
     }
 }

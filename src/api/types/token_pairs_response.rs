@@ -30,9 +30,7 @@ impl TokenPairsResponseBuilder {
     /// - [`pairs`](TokenPairsResponseBuilder::pairs)
     pub fn build(self) -> Result<TokenPairsResponse, BuildError> {
         Ok(TokenPairsResponse {
-            pairs: self
-                .pairs
-                .ok_or_else(|| BuildError::missing_field("pairs"))?,
+            pairs: self.pairs.ok_or_else(|| BuildError::missing_field("pairs"))?,
         })
     }
 }

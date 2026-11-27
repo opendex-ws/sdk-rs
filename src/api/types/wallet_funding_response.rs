@@ -65,19 +65,11 @@ impl WalletFundingResponseBuilder {
     /// - [`wallet_address`](WalletFundingResponseBuilder::wallet_address)
     pub fn build(self) -> Result<WalletFundingResponse, BuildError> {
         Ok(WalletFundingResponse {
-            cursor_pagination_fields: self
-                .cursor_pagination_fields
-                .ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            items: self
-                .items
-                .ok_or_else(|| BuildError::missing_field("items"))?,
+            cursor_pagination_fields: self.cursor_pagination_fields.ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            items: self.items.ok_or_else(|| BuildError::missing_field("items"))?,
             summary: self.summary,
-            wallet_address: self
-                .wallet_address
-                .ok_or_else(|| BuildError::missing_field("wallet_address"))?,
+            wallet_address: self.wallet_address.ok_or_else(|| BuildError::missing_field("wallet_address"))?,
         })
     }
 }

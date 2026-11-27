@@ -16,11 +16,11 @@
 //!     };
 //!     let client = ApiClient::new(config).expect("Failed to build client");
 //!     client
-//!         .auth_v2
+//!         .auth_v_2
 //!         .auth_challenge(
 //!             &AuthChallengeWeb3OnlyRequest {
 //!                 method: AuthChallengeMethod::Web3,
-//!                 web3: AuthChallengeWeb3Request {
+//!                 web_3: AuthChallengeWeb3Request {
 //!                     address: "address".to_string(),
 //!                     chain: Chain::Sol,
 //!                     chain_id: None,

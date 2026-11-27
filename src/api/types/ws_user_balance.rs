@@ -40,12 +40,8 @@ impl WsUserBalanceBuilder {
     /// - [`wallets`](WsUserBalanceBuilder::wallets)
     pub fn build(self) -> Result<WsUserBalance, BuildError> {
         Ok(WsUserBalance {
-            balance_update: self
-                .balance_update
-                .ok_or_else(|| BuildError::missing_field("balance_update"))?,
-            wallets: self
-                .wallets
-                .ok_or_else(|| BuildError::missing_field("wallets"))?,
+            balance_update: self.balance_update.ok_or_else(|| BuildError::missing_field("balance_update"))?,
+            wallets: self.wallets.ok_or_else(|| BuildError::missing_field("wallets"))?,
         })
     }
 }

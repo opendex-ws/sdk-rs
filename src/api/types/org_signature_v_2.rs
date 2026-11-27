@@ -95,21 +95,15 @@ impl OrgSignatureV2Builder {
     /// - [`version`](OrgSignatureV2Builder::version)
     pub fn build(self) -> Result<OrgSignatureV2, BuildError> {
         Ok(OrgSignatureV2 {
-            amount: self
-                .amount
-                .ok_or_else(|| BuildError::missing_field("amount"))?,
+            amount: self.amount.ok_or_else(|| BuildError::missing_field("amount"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
-            key_id: self
-                .key_id
-                .ok_or_else(|| BuildError::missing_field("key_id"))?,
+            key_id: self.key_id.ok_or_else(|| BuildError::missing_field("key_id"))?,
             max_fee_usdc: self.max_fee_usdc,
             mint: self.mint.ok_or_else(|| BuildError::missing_field("mint"))?,
             sig: self.sig.ok_or_else(|| BuildError::missing_field("sig"))?,
             to: self.to.ok_or_else(|| BuildError::missing_field("to"))?,
             ts: self.ts.ok_or_else(|| BuildError::missing_field("ts"))?,
-            version: self
-                .version
-                .ok_or_else(|| BuildError::missing_field("version"))?,
+            version: self.version.ok_or_else(|| BuildError::missing_field("version"))?,
         })
     }
 }

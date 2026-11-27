@@ -37,9 +37,7 @@ impl ChartMarkerSixBuilder {
     /// - [`kind`](ChartMarkerSixBuilder::kind)
     pub fn build(self) -> Result<ChartMarkerSix, BuildError> {
         Ok(ChartMarkerSix {
-            token_migration_marker_fields: self
-                .token_migration_marker_fields
-                .ok_or_else(|| BuildError::missing_field("token_migration_marker_fields"))?,
+            token_migration_marker_fields: self.token_migration_marker_fields.ok_or_else(|| BuildError::missing_field("token_migration_marker_fields"))?,
             kind: self.kind.ok_or_else(|| BuildError::missing_field("kind"))?,
         })
     }

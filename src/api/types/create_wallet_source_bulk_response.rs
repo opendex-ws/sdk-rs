@@ -39,12 +39,8 @@ impl CreateWalletSourceBulkResponseBuilder {
     /// - [`wallets`](CreateWalletSourceBulkResponseBuilder::wallets)
     pub fn build(self) -> Result<CreateWalletSourceBulkResponse, BuildError> {
         Ok(CreateWalletSourceBulkResponse {
-            results: self
-                .results
-                .ok_or_else(|| BuildError::missing_field("results"))?,
-            wallets: self
-                .wallets
-                .ok_or_else(|| BuildError::missing_field("wallets"))?,
+            results: self.results.ok_or_else(|| BuildError::missing_field("results"))?,
+            wallets: self.wallets.ok_or_else(|| BuildError::missing_field("wallets"))?,
         })
     }
 }

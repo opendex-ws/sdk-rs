@@ -455,108 +455,48 @@ impl TraderTokenPnlItemBuilder {
     /// - [`unrealized_profit_usd_str`](TraderTokenPnlItemBuilder::unrealized_profit_usd_str)
     pub fn build(self) -> Result<TraderTokenPnlItem, BuildError> {
         Ok(TraderTokenPnlItem {
-            avg_cost_bought: self
-                .avg_cost_bought
-                .ok_or_else(|| BuildError::missing_field("avg_cost_bought"))?,
-            avg_cost_bought_str: self
-                .avg_cost_bought_str
-                .ok_or_else(|| BuildError::missing_field("avg_cost_bought_str"))?,
+            avg_cost_bought: self.avg_cost_bought.ok_or_else(|| BuildError::missing_field("avg_cost_bought"))?,
+            avg_cost_bought_str: self.avg_cost_bought_str.ok_or_else(|| BuildError::missing_field("avg_cost_bought_str"))?,
             avg_cost_sold: self.avg_cost_sold,
             avg_cost_sold_str: self.avg_cost_sold_str,
-            balance_pct_of_supply: self
-                .balance_pct_of_supply
-                .ok_or_else(|| BuildError::missing_field("balance_pct_of_supply"))?,
-            balance_pct_of_supply_str: self
-                .balance_pct_of_supply_str
-                .ok_or_else(|| BuildError::missing_field("balance_pct_of_supply_str"))?,
-            balance_usd: self
-                .balance_usd
-                .ok_or_else(|| BuildError::missing_field("balance_usd"))?,
-            balance_usd_str: self
-                .balance_usd_str
-                .ok_or_else(|| BuildError::missing_field("balance_usd_str"))?,
-            bought_usd: self
-                .bought_usd
-                .ok_or_else(|| BuildError::missing_field("bought_usd"))?,
-            bought_usd_str: self
-                .bought_usd_str
-                .ok_or_else(|| BuildError::missing_field("bought_usd_str"))?,
+            balance_pct_of_supply: self.balance_pct_of_supply.ok_or_else(|| BuildError::missing_field("balance_pct_of_supply"))?,
+            balance_pct_of_supply_str: self.balance_pct_of_supply_str.ok_or_else(|| BuildError::missing_field("balance_pct_of_supply_str"))?,
+            balance_usd: self.balance_usd.ok_or_else(|| BuildError::missing_field("balance_usd"))?,
+            balance_usd_str: self.balance_usd_str.ok_or_else(|| BuildError::missing_field("balance_usd_str"))?,
+            bought_usd: self.bought_usd.ok_or_else(|| BuildError::missing_field("bought_usd"))?,
+            bought_usd_str: self.bought_usd_str.ok_or_else(|| BuildError::missing_field("bought_usd_str"))?,
             buys: self.buys.ok_or_else(|| BuildError::missing_field("buys"))?,
-            current_market_cap_usd: self
-                .current_market_cap_usd
-                .ok_or_else(|| BuildError::missing_field("current_market_cap_usd"))?,
-            current_market_cap_usd_str: self
-                .current_market_cap_usd_str
-                .ok_or_else(|| BuildError::missing_field("current_market_cap_usd_str"))?,
-            current_price_usd: self
-                .current_price_usd
-                .ok_or_else(|| BuildError::missing_field("current_price_usd"))?,
-            current_price_usd_str: self
-                .current_price_usd_str
-                .ok_or_else(|| BuildError::missing_field("current_price_usd_str"))?,
+            current_market_cap_usd: self.current_market_cap_usd.ok_or_else(|| BuildError::missing_field("current_market_cap_usd"))?,
+            current_market_cap_usd_str: self.current_market_cap_usd_str.ok_or_else(|| BuildError::missing_field("current_market_cap_usd_str"))?,
+            current_price_usd: self.current_price_usd.ok_or_else(|| BuildError::missing_field("current_price_usd"))?,
+            current_price_usd_str: self.current_price_usd_str.ok_or_else(|| BuildError::missing_field("current_price_usd_str"))?,
             holding_duration_seconds: self.holding_duration_seconds,
-            pnl_sparkline: self
-                .pnl_sparkline
-                .ok_or_else(|| BuildError::missing_field("pnl_sparkline"))?,
+            pnl_sparkline: self.pnl_sparkline.ok_or_else(|| BuildError::missing_field("pnl_sparkline"))?,
             pnl_volume_ratio: self.pnl_volume_ratio,
             pnl_volume_ratio_str: self.pnl_volume_ratio_str,
             profit_pct: self.profit_pct,
-            profit_usd: self
-                .profit_usd
-                .ok_or_else(|| BuildError::missing_field("profit_usd"))?,
-            profit_usd_str: self
-                .profit_usd_str
-                .ok_or_else(|| BuildError::missing_field("profit_usd_str"))?,
-            remaining_tokens: self
-                .remaining_tokens
-                .ok_or_else(|| BuildError::missing_field("remaining_tokens"))?,
-            remaining_tokens_str: self
-                .remaining_tokens_str
-                .ok_or_else(|| BuildError::missing_field("remaining_tokens_str"))?,
-            sells: self
-                .sells
-                .ok_or_else(|| BuildError::missing_field("sells"))?,
+            profit_usd: self.profit_usd.ok_or_else(|| BuildError::missing_field("profit_usd"))?,
+            profit_usd_str: self.profit_usd_str.ok_or_else(|| BuildError::missing_field("profit_usd_str"))?,
+            remaining_tokens: self.remaining_tokens.ok_or_else(|| BuildError::missing_field("remaining_tokens"))?,
+            remaining_tokens_str: self.remaining_tokens_str.ok_or_else(|| BuildError::missing_field("remaining_tokens_str"))?,
+            sells: self.sells.ok_or_else(|| BuildError::missing_field("sells"))?,
             sold_usd: self.sold_usd,
             sold_usd_str: self.sold_usd_str,
-            status: self
-                .status
-                .ok_or_else(|| BuildError::missing_field("status"))?,
-            token_address: self
-                .token_address
-                .ok_or_else(|| BuildError::missing_field("token_address"))?,
-            token_decimals: self
-                .token_decimals
-                .ok_or_else(|| BuildError::missing_field("token_decimals"))?,
-            token_name: self
-                .token_name
-                .ok_or_else(|| BuildError::missing_field("token_name"))?,
-            token_symbol: self
-                .token_symbol
-                .ok_or_else(|| BuildError::missing_field("token_symbol"))?,
-            total_fees_usd: self
-                .total_fees_usd
-                .ok_or_else(|| BuildError::missing_field("total_fees_usd"))?,
-            total_fees_usd_str: self
-                .total_fees_usd_str
-                .ok_or_else(|| BuildError::missing_field("total_fees_usd_str"))?,
-            total_tokens: self
-                .total_tokens
-                .ok_or_else(|| BuildError::missing_field("total_tokens"))?,
-            total_tokens_str: self
-                .total_tokens_str
-                .ok_or_else(|| BuildError::missing_field("total_tokens_str"))?,
+            status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
+            token_address: self.token_address.ok_or_else(|| BuildError::missing_field("token_address"))?,
+            token_decimals: self.token_decimals.ok_or_else(|| BuildError::missing_field("token_decimals"))?,
+            token_name: self.token_name.ok_or_else(|| BuildError::missing_field("token_name"))?,
+            token_symbol: self.token_symbol.ok_or_else(|| BuildError::missing_field("token_symbol"))?,
+            total_fees_usd: self.total_fees_usd.ok_or_else(|| BuildError::missing_field("total_fees_usd"))?,
+            total_fees_usd_str: self.total_fees_usd_str.ok_or_else(|| BuildError::missing_field("total_fees_usd_str"))?,
+            total_tokens: self.total_tokens.ok_or_else(|| BuildError::missing_field("total_tokens"))?,
+            total_tokens_str: self.total_tokens_str.ok_or_else(|| BuildError::missing_field("total_tokens_str"))?,
             total_trading_days: self.total_trading_days,
             total_volume_usd: self.total_volume_usd,
             total_volume_usd_str: self.total_volume_usd_str,
-            unrealized_profit_pct: self
-                .unrealized_profit_pct
-                .ok_or_else(|| BuildError::missing_field("unrealized_profit_pct"))?,
-            unrealized_profit_usd: self
-                .unrealized_profit_usd
-                .ok_or_else(|| BuildError::missing_field("unrealized_profit_usd"))?,
-            unrealized_profit_usd_str: self
-                .unrealized_profit_usd_str
-                .ok_or_else(|| BuildError::missing_field("unrealized_profit_usd_str"))?,
+            unrealized_profit_pct: self.unrealized_profit_pct.ok_or_else(|| BuildError::missing_field("unrealized_profit_pct"))?,
+            unrealized_profit_usd: self.unrealized_profit_usd.ok_or_else(|| BuildError::missing_field("unrealized_profit_usd"))?,
+            unrealized_profit_usd_str: self.unrealized_profit_usd_str.ok_or_else(|| BuildError::missing_field("unrealized_profit_usd_str"))?,
         })
     }
 }

@@ -49,15 +49,9 @@ impl SellCreatedDetailBuilder {
     /// - [`swap_ids`](SellCreatedDetailBuilder::swap_ids)
     pub fn build(self) -> Result<SellCreatedDetail, BuildError> {
         Ok(SellCreatedDetail {
-            action: self
-                .action
-                .ok_or_else(|| BuildError::missing_field("action"))?,
-            request: self
-                .request
-                .ok_or_else(|| BuildError::missing_field("request"))?,
-            swap_ids: self
-                .swap_ids
-                .ok_or_else(|| BuildError::missing_field("swap_ids"))?,
+            action: self.action.ok_or_else(|| BuildError::missing_field("action"))?,
+            request: self.request.ok_or_else(|| BuildError::missing_field("request"))?,
+            swap_ids: self.swap_ids.ok_or_else(|| BuildError::missing_field("swap_ids"))?,
         })
     }
 }

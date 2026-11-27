@@ -59,18 +59,10 @@ impl TokenHoldersSnapshotBuilder {
     /// - [`unique_holder_count`](TokenHoldersSnapshotBuilder::unique_holder_count)
     pub fn build(self) -> Result<TokenHoldersSnapshot, BuildError> {
         Ok(TokenHoldersSnapshot {
-            distribution: self
-                .distribution
-                .ok_or_else(|| BuildError::missing_field("distribution"))?,
-            holder_count: self
-                .holder_count
-                .ok_or_else(|| BuildError::missing_field("holder_count"))?,
-            holders: self
-                .holders
-                .ok_or_else(|| BuildError::missing_field("holders"))?,
-            unique_holder_count: self
-                .unique_holder_count
-                .ok_or_else(|| BuildError::missing_field("unique_holder_count"))?,
+            distribution: self.distribution.ok_or_else(|| BuildError::missing_field("distribution"))?,
+            holder_count: self.holder_count.ok_or_else(|| BuildError::missing_field("holder_count"))?,
+            holders: self.holders.ok_or_else(|| BuildError::missing_field("holders"))?,
+            unique_holder_count: self.unique_holder_count.ok_or_else(|| BuildError::missing_field("unique_holder_count"))?,
         })
     }
 }

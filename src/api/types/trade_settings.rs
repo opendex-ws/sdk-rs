@@ -80,24 +80,12 @@ impl TradeSettingsBuilder {
     /// - [`targets`](TradeSettingsBuilder::targets)
     pub fn build(self) -> Result<TradeSettings, BuildError> {
         Ok(TradeSettings {
-            anti_mev: self
-                .anti_mev
-                .ok_or_else(|| BuildError::missing_field("anti_mev"))?,
-            buy_gas: self
-                .buy_gas
-                .ok_or_else(|| BuildError::missing_field("buy_gas"))?,
-            buy_slippage_pct: self
-                .buy_slippage_pct
-                .ok_or_else(|| BuildError::missing_field("buy_slippage_pct"))?,
-            sell_gas: self
-                .sell_gas
-                .ok_or_else(|| BuildError::missing_field("sell_gas"))?,
-            sell_slippage_pct: self
-                .sell_slippage_pct
-                .ok_or_else(|| BuildError::missing_field("sell_slippage_pct"))?,
-            targets: self
-                .targets
-                .ok_or_else(|| BuildError::missing_field("targets"))?,
+            anti_mev: self.anti_mev.ok_or_else(|| BuildError::missing_field("anti_mev"))?,
+            buy_gas: self.buy_gas.ok_or_else(|| BuildError::missing_field("buy_gas"))?,
+            buy_slippage_pct: self.buy_slippage_pct.ok_or_else(|| BuildError::missing_field("buy_slippage_pct"))?,
+            sell_gas: self.sell_gas.ok_or_else(|| BuildError::missing_field("sell_gas"))?,
+            sell_slippage_pct: self.sell_slippage_pct.ok_or_else(|| BuildError::missing_field("sell_slippage_pct"))?,
+            targets: self.targets.ok_or_else(|| BuildError::missing_field("targets"))?,
         })
     }
 }

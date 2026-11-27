@@ -40,12 +40,8 @@ impl TokenHolderBalanceRowBuilder {
     /// - [`block_number`](TokenHolderBalanceRowBuilder::block_number)
     pub fn build(self) -> Result<TokenHolderBalanceRow, BuildError> {
         Ok(TokenHolderBalanceRow {
-            token_holder_fields: self
-                .token_holder_fields
-                .ok_or_else(|| BuildError::missing_field("token_holder_fields"))?,
-            block_number: self
-                .block_number
-                .ok_or_else(|| BuildError::missing_field("block_number"))?,
+            token_holder_fields: self.token_holder_fields.ok_or_else(|| BuildError::missing_field("token_holder_fields"))?,
+            block_number: self.block_number.ok_or_else(|| BuildError::missing_field("block_number"))?,
         })
     }
 }

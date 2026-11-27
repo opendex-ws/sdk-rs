@@ -40,12 +40,8 @@ impl TargetMetDetailBuilder {
     /// - [`target`](TargetMetDetailBuilder::target)
     pub fn build(self) -> Result<TargetMetDetail, BuildError> {
         Ok(TargetMetDetail {
-            swap_ids: self
-                .swap_ids
-                .ok_or_else(|| BuildError::missing_field("swap_ids"))?,
-            target: self
-                .target
-                .ok_or_else(|| BuildError::missing_field("target"))?,
+            swap_ids: self.swap_ids.ok_or_else(|| BuildError::missing_field("swap_ids"))?,
+            target: self.target.ok_or_else(|| BuildError::missing_field("target"))?,
         })
     }
 }

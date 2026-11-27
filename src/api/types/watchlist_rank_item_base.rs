@@ -104,10 +104,7 @@ impl WatchlistRankItemBaseBuilder {
         self
     }
 
-    pub fn multiplier_buckets(
-        mut self,
-        value: Vec<WatchlistRankItemBaseMultiplierBucketsItem>,
-    ) -> Self {
+    pub fn multiplier_buckets(mut self, value: Vec<WatchlistRankItemBaseMultiplierBucketsItem>) -> Self {
         self.multiplier_buckets = Some(value);
         self
     }
@@ -164,43 +161,19 @@ impl WatchlistRankItemBaseBuilder {
     /// - [`wins`](WatchlistRankItemBaseBuilder::wins)
     pub fn build(self) -> Result<WatchlistRankItemBase, BuildError> {
         Ok(WatchlistRankItemBase {
-            average_multiplier: self
-                .average_multiplier
-                .ok_or_else(|| BuildError::missing_field("average_multiplier"))?,
-            highest_multiplier: self
-                .highest_multiplier
-                .ok_or_else(|| BuildError::missing_field("highest_multiplier"))?,
-            latest_call_age_seconds: self
-                .latest_call_age_seconds
-                .ok_or_else(|| BuildError::missing_field("latest_call_age_seconds"))?,
-            latest_call_timestamp: self
-                .latest_call_timestamp
-                .ok_or_else(|| BuildError::missing_field("latest_call_timestamp"))?,
-            latest_call_timestamp_str: self
-                .latest_call_timestamp_str
-                .ok_or_else(|| BuildError::missing_field("latest_call_timestamp_str"))?,
-            losses: self
-                .losses
-                .ok_or_else(|| BuildError::missing_field("losses"))?,
-            multiplier_buckets: self
-                .multiplier_buckets
-                .ok_or_else(|| BuildError::missing_field("multiplier_buckets"))?,
-            performance_score: self
-                .performance_score
-                .ok_or_else(|| BuildError::missing_field("performance_score"))?,
-            timeframe: self
-                .timeframe
-                .ok_or_else(|| BuildError::missing_field("timeframe"))?,
+            average_multiplier: self.average_multiplier.ok_or_else(|| BuildError::missing_field("average_multiplier"))?,
+            highest_multiplier: self.highest_multiplier.ok_or_else(|| BuildError::missing_field("highest_multiplier"))?,
+            latest_call_age_seconds: self.latest_call_age_seconds.ok_or_else(|| BuildError::missing_field("latest_call_age_seconds"))?,
+            latest_call_timestamp: self.latest_call_timestamp.ok_or_else(|| BuildError::missing_field("latest_call_timestamp"))?,
+            latest_call_timestamp_str: self.latest_call_timestamp_str.ok_or_else(|| BuildError::missing_field("latest_call_timestamp_str"))?,
+            losses: self.losses.ok_or_else(|| BuildError::missing_field("losses"))?,
+            multiplier_buckets: self.multiplier_buckets.ok_or_else(|| BuildError::missing_field("multiplier_buckets"))?,
+            performance_score: self.performance_score.ok_or_else(|| BuildError::missing_field("performance_score"))?,
+            timeframe: self.timeframe.ok_or_else(|| BuildError::missing_field("timeframe"))?,
             top_call: self.top_call,
-            top_calls: self
-                .top_calls
-                .ok_or_else(|| BuildError::missing_field("top_calls"))?,
-            total_calls: self
-                .total_calls
-                .ok_or_else(|| BuildError::missing_field("total_calls"))?,
-            win_rate_pct: self
-                .win_rate_pct
-                .ok_or_else(|| BuildError::missing_field("win_rate_pct"))?,
+            top_calls: self.top_calls.ok_or_else(|| BuildError::missing_field("top_calls"))?,
+            total_calls: self.total_calls.ok_or_else(|| BuildError::missing_field("total_calls"))?,
+            win_rate_pct: self.win_rate_pct.ok_or_else(|| BuildError::missing_field("win_rate_pct"))?,
             wins: self.wins.ok_or_else(|| BuildError::missing_field("wins"))?,
         })
     }

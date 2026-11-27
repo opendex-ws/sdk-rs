@@ -66,12 +66,8 @@ impl WatchlistCallSourceThreeBuilder {
     /// - [`name`](WatchlistCallSourceThreeBuilder::name)
     pub fn build(self) -> Result<WatchlistCallSourceThree, BuildError> {
         Ok(WatchlistCallSourceThree {
-            list_call_context_fields: self
-                .list_call_context_fields
-                .ok_or_else(|| BuildError::missing_field("list_call_context_fields"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            list_call_context_fields: self.list_call_context_fields.ok_or_else(|| BuildError::missing_field("list_call_context_fields"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
             photo_id: self.photo_id,

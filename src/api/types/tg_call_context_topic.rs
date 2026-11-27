@@ -41,12 +41,8 @@ impl TgCallContextTopicBuilder {
     /// - [`topic_name`](TgCallContextTopicBuilder::topic_name)
     pub fn build(self) -> Result<TgCallContextTopic, BuildError> {
         Ok(TgCallContextTopic {
-            topic_id: self
-                .topic_id
-                .ok_or_else(|| BuildError::missing_field("topic_id"))?,
-            topic_name: self
-                .topic_name
-                .ok_or_else(|| BuildError::missing_field("topic_name"))?,
+            topic_id: self.topic_id.ok_or_else(|| BuildError::missing_field("topic_id"))?,
+            topic_name: self.topic_name.ok_or_else(|| BuildError::missing_field("topic_name"))?,
         })
     }
 }

@@ -29,7 +29,7 @@ pub struct ProfileReceipts {
     /// rounded public-unit number token for this relative field.
     #[serde(rename = "soldWithin24hPercent")]
     #[serde(with = "crate::core::number_serializers")]
-    pub sold_within24h_percent: f64,
+    pub sold_within_24_h_percent: f64,
     /// Bought theses stamped `STAGED_HOLD`.
     #[serde(rename = "stagedHoldCount")]
     pub staged_hold_count: i64,
@@ -60,7 +60,7 @@ pub struct ProfileReceiptsBuilder {
     best_call_percent: Option<f64>,
     bought_count: Option<i64>,
     held_after_post_percent: Option<f64>,
-    sold_within24h_percent: Option<f64>,
+    sold_within_24_h_percent: Option<f64>,
     staged_hold_count: Option<i64>,
     theses_count: Option<i64>,
     trust_score: Option<i64>,
@@ -83,8 +83,8 @@ impl ProfileReceiptsBuilder {
         self
     }
 
-    pub fn sold_within24h_percent(mut self, value: f64) -> Self {
-        self.sold_within24h_percent = Some(value);
+    pub fn sold_within_24_h_percent(mut self, value: f64) -> Self {
+        self.sold_within_24_h_percent = Some(value);
         self
     }
 
@@ -112,31 +112,19 @@ impl ProfileReceiptsBuilder {
     /// This method will fail if any of the following fields are not set:
     /// - [`bought_count`](ProfileReceiptsBuilder::bought_count)
     /// - [`held_after_post_percent`](ProfileReceiptsBuilder::held_after_post_percent)
-    /// - [`sold_within24h_percent`](ProfileReceiptsBuilder::sold_within24h_percent)
+    /// - [`sold_within_24_h_percent`](ProfileReceiptsBuilder::sold_within_24_h_percent)
     /// - [`staged_hold_count`](ProfileReceiptsBuilder::staged_hold_count)
     /// - [`theses_count`](ProfileReceiptsBuilder::theses_count)
     /// - [`trust_score`](ProfileReceiptsBuilder::trust_score)
     pub fn build(self) -> Result<ProfileReceipts, BuildError> {
         Ok(ProfileReceipts {
             best_call_percent: self.best_call_percent,
-            bought_count: self
-                .bought_count
-                .ok_or_else(|| BuildError::missing_field("bought_count"))?,
-            held_after_post_percent: self
-                .held_after_post_percent
-                .ok_or_else(|| BuildError::missing_field("held_after_post_percent"))?,
-            sold_within24h_percent: self
-                .sold_within24h_percent
-                .ok_or_else(|| BuildError::missing_field("sold_within24h_percent"))?,
-            staged_hold_count: self
-                .staged_hold_count
-                .ok_or_else(|| BuildError::missing_field("staged_hold_count"))?,
-            theses_count: self
-                .theses_count
-                .ok_or_else(|| BuildError::missing_field("theses_count"))?,
-            trust_score: self
-                .trust_score
-                .ok_or_else(|| BuildError::missing_field("trust_score"))?,
+            bought_count: self.bought_count.ok_or_else(|| BuildError::missing_field("bought_count"))?,
+            held_after_post_percent: self.held_after_post_percent.ok_or_else(|| BuildError::missing_field("held_after_post_percent"))?,
+            sold_within_24_h_percent: self.sold_within_24_h_percent.ok_or_else(|| BuildError::missing_field("sold_within_24_h_percent"))?,
+            staged_hold_count: self.staged_hold_count.ok_or_else(|| BuildError::missing_field("staged_hold_count"))?,
+            theses_count: self.theses_count.ok_or_else(|| BuildError::missing_field("theses_count"))?,
+            trust_score: self.trust_score.ok_or_else(|| BuildError::missing_field("trust_score"))?,
             worst_call_percent: self.worst_call_percent,
         })
     }

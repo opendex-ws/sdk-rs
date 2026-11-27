@@ -69,15 +69,9 @@ impl PendingTradeSwapRowBuilder {
     /// - [`status`](PendingTradeSwapRowBuilder::status)
     pub fn build(self) -> Result<PendingTradeSwapRow, BuildError> {
         Ok(PendingTradeSwapRow {
-            pending_trade_swap_base_fields: self
-                .pending_trade_swap_base_fields
-                .ok_or_else(|| BuildError::missing_field("pending_trade_swap_base_fields"))?,
-            created_at: self
-                .created_at
-                .ok_or_else(|| BuildError::missing_field("created_at"))?,
-            status: self
-                .status
-                .ok_or_else(|| BuildError::missing_field("status"))?,
+            pending_trade_swap_base_fields: self.pending_trade_swap_base_fields.ok_or_else(|| BuildError::missing_field("pending_trade_swap_base_fields"))?,
+            created_at: self.created_at.ok_or_else(|| BuildError::missing_field("created_at"))?,
+            status: self.status.ok_or_else(|| BuildError::missing_field("status"))?,
             submitted_at: self.submitted_at,
             tx_hash: self.tx_hash,
         })

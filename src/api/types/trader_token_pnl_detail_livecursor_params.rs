@@ -31,9 +31,7 @@ impl TraderTokenPnlDetailLivecursorParamsBuilder {
     /// - [`time_range`](TraderTokenPnlDetailLivecursorParamsBuilder::time_range)
     pub fn build(self) -> Result<TraderTokenPnlDetailLivecursorParams, BuildError> {
         Ok(TraderTokenPnlDetailLivecursorParams {
-            time_range: self
-                .time_range
-                .ok_or_else(|| BuildError::missing_field("time_range"))?,
+            time_range: self.time_range.ok_or_else(|| BuildError::missing_field("time_range"))?,
         })
     }
 }

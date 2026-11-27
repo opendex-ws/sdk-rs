@@ -70,15 +70,11 @@ impl ActiveTradesResponseBuilder {
     /// - [`trades`](ActiveTradesResponseBuilder::trades)
     pub fn build(self) -> Result<ActiveTradesResponse, BuildError> {
         Ok(ActiveTradesResponse {
-            cursor_pagination_fields: self
-                .cursor_pagination_fields
-                .ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
+            cursor_pagination_fields: self.cursor_pagination_fields.ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
             total_active_count: self.total_active_count,
             total_count: self.total_count,
             total_pending_count: self.total_pending_count,
-            trades: self
-                .trades
-                .ok_or_else(|| BuildError::missing_field("trades"))?,
+            trades: self.trades.ok_or_else(|| BuildError::missing_field("trades"))?,
         })
     }
 }

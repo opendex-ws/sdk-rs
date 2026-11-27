@@ -37,12 +37,8 @@ impl PendingTradeSwapTriggerValueBuilder {
     /// - [`price`](PendingTradeSwapTriggerValueBuilder::price)
     pub fn build(self) -> Result<PendingTradeSwapTriggerValue, BuildError> {
         Ok(PendingTradeSwapTriggerValue {
-            market_cap: self
-                .market_cap
-                .ok_or_else(|| BuildError::missing_field("market_cap"))?,
-            price: self
-                .price
-                .ok_or_else(|| BuildError::missing_field("price"))?,
+            market_cap: self.market_cap.ok_or_else(|| BuildError::missing_field("market_cap"))?,
+            price: self.price.ok_or_else(|| BuildError::missing_field("price"))?,
         })
     }
 }

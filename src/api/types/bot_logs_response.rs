@@ -49,9 +49,7 @@ impl BotLogsResponseBuilder {
     /// - [`logs`](BotLogsResponseBuilder::logs)
     pub fn build(self) -> Result<BotLogsResponse, BuildError> {
         Ok(BotLogsResponse {
-            cursor_pagination_fields: self
-                .cursor_pagination_fields
-                .ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
+            cursor_pagination_fields: self.cursor_pagination_fields.ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
             logs: self.logs.ok_or_else(|| BuildError::missing_field("logs"))?,
             total_count: self.total_count,
         })

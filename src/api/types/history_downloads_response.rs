@@ -89,21 +89,13 @@ impl HistoryDownloadsResponseBuilder {
     /// - [`to`](HistoryDownloadsResponseBuilder::to)
     pub fn build(self) -> Result<HistoryDownloadsResponse, BuildError> {
         Ok(HistoryDownloadsResponse {
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
             coverage_start: self.coverage_start,
-            expires_at: self
-                .expires_at
-                .ok_or_else(|| BuildError::missing_field("expires_at"))?,
+            expires_at: self.expires_at.ok_or_else(|| BuildError::missing_field("expires_at"))?,
             from: self.from.ok_or_else(|| BuildError::missing_field("from"))?,
             kind: self.kind.ok_or_else(|| BuildError::missing_field("kind"))?,
-            missing: self
-                .missing
-                .ok_or_else(|| BuildError::missing_field("missing"))?,
-            objects: self
-                .objects
-                .ok_or_else(|| BuildError::missing_field("objects"))?,
+            missing: self.missing.ok_or_else(|| BuildError::missing_field("missing"))?,
+            objects: self.objects.ok_or_else(|| BuildError::missing_field("objects"))?,
             to: self.to.ok_or_else(|| BuildError::missing_field("to"))?,
         })
     }

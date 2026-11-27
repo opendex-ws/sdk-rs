@@ -4,13 +4,17 @@ pub use crate::prelude::*;
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct TokenMarketStatsTimeframes {
     /// Market statistics for the previous 1 hour.
-    pub _1h: TokenMarketTimeframeStats,
+    #[serde(rename = "1h")]
+    pub _1_h: TokenMarketTimeframeStats,
     /// Market statistics for the previous 24 hours.
-    pub _24h: TokenMarketTimeframeStats,
+    #[serde(rename = "24h")]
+    pub _24_h: TokenMarketTimeframeStats,
     /// Market statistics for the previous 5 minutes.
-    pub _5m: TokenMarketTimeframeStats,
+    #[serde(rename = "5m")]
+    pub _5_m: TokenMarketTimeframeStats,
     /// Market statistics for the previous 6 hours.
-    pub _6h: TokenMarketTimeframeStats,
+    #[serde(rename = "6h")]
+    pub _6_h: TokenMarketTimeframeStats,
 }
 
 impl TokenMarketStatsTimeframes {
@@ -22,45 +26,45 @@ impl TokenMarketStatsTimeframes {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct TokenMarketStatsTimeframesBuilder {
-    _1h: Option<TokenMarketTimeframeStats>,
-    _24h: Option<TokenMarketTimeframeStats>,
-    _5m: Option<TokenMarketTimeframeStats>,
-    _6h: Option<TokenMarketTimeframeStats>,
+    _1_h: Option<TokenMarketTimeframeStats>,
+    _24_h: Option<TokenMarketTimeframeStats>,
+    _5_m: Option<TokenMarketTimeframeStats>,
+    _6_h: Option<TokenMarketTimeframeStats>,
 }
 
 impl TokenMarketStatsTimeframesBuilder {
-    pub fn _1h(mut self, value: TokenMarketTimeframeStats) -> Self {
-        self._1h = Some(value);
+    pub fn _1_h(mut self, value: TokenMarketTimeframeStats) -> Self {
+        self._1_h = Some(value);
         self
     }
 
-    pub fn _24h(mut self, value: TokenMarketTimeframeStats) -> Self {
-        self._24h = Some(value);
+    pub fn _24_h(mut self, value: TokenMarketTimeframeStats) -> Self {
+        self._24_h = Some(value);
         self
     }
 
-    pub fn _5m(mut self, value: TokenMarketTimeframeStats) -> Self {
-        self._5m = Some(value);
+    pub fn _5_m(mut self, value: TokenMarketTimeframeStats) -> Self {
+        self._5_m = Some(value);
         self
     }
 
-    pub fn _6h(mut self, value: TokenMarketTimeframeStats) -> Self {
-        self._6h = Some(value);
+    pub fn _6_h(mut self, value: TokenMarketTimeframeStats) -> Self {
+        self._6_h = Some(value);
         self
     }
 
     /// Consumes the builder and constructs a [`TokenMarketStatsTimeframes`].
     /// This method will fail if any of the following fields are not set:
-    /// - [`_1h`](TokenMarketStatsTimeframesBuilder::_1h)
-    /// - [`_24h`](TokenMarketStatsTimeframesBuilder::_24h)
-    /// - [`_5m`](TokenMarketStatsTimeframesBuilder::_5m)
-    /// - [`_6h`](TokenMarketStatsTimeframesBuilder::_6h)
+    /// - [`_1_h`](TokenMarketStatsTimeframesBuilder::_1_h)
+    /// - [`_24_h`](TokenMarketStatsTimeframesBuilder::_24_h)
+    /// - [`_5_m`](TokenMarketStatsTimeframesBuilder::_5_m)
+    /// - [`_6_h`](TokenMarketStatsTimeframesBuilder::_6_h)
     pub fn build(self) -> Result<TokenMarketStatsTimeframes, BuildError> {
         Ok(TokenMarketStatsTimeframes {
-            _1h: self._1h.ok_or_else(|| BuildError::missing_field("_1h"))?,
-            _24h: self._24h.ok_or_else(|| BuildError::missing_field("_24h"))?,
-            _5m: self._5m.ok_or_else(|| BuildError::missing_field("_5m"))?,
-            _6h: self._6h.ok_or_else(|| BuildError::missing_field("_6h"))?,
+            _1_h: self._1_h.ok_or_else(|| BuildError::missing_field("_1_h"))?,
+            _24_h: self._24_h.ok_or_else(|| BuildError::missing_field("_24_h"))?,
+            _5_m: self._5_m.ok_or_else(|| BuildError::missing_field("_5_m"))?,
+            _6_h: self._6_h.ok_or_else(|| BuildError::missing_field("_6_h"))?,
         })
     }
 }

@@ -49,15 +49,9 @@ impl ReferralWithdrawableBalanceBuilder {
     /// - [`chain`](ReferralWithdrawableBalanceBuilder::chain)
     pub fn build(self) -> Result<ReferralWithdrawableBalance, BuildError> {
         Ok(ReferralWithdrawableBalance {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
-            balance: self
-                .balance
-                .ok_or_else(|| BuildError::missing_field("balance"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
+            balance: self.balance.ok_or_else(|| BuildError::missing_field("balance"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
         })
     }
 }

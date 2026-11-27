@@ -111,9 +111,7 @@ impl BotsPageResponseBuilder {
             completed_trades: self.completed_trades,
             logs: self.logs,
             meta: self.meta.ok_or_else(|| BuildError::missing_field("meta"))?,
-            sources: self
-                .sources
-                .ok_or_else(|| BuildError::missing_field("sources"))?,
+            sources: self.sources.ok_or_else(|| BuildError::missing_field("sources"))?,
             stats: self.stats,
             wallets: self.wallets,
         })

@@ -39,12 +39,8 @@ impl WsAuthCommandBuilder {
     /// - [`r#type`](WsAuthCommandBuilder::r#type)
     pub fn build(self) -> Result<WsAuthCommand, BuildError> {
         Ok(WsAuthCommand {
-            token: self
-                .token
-                .ok_or_else(|| BuildError::missing_field("token"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            token: self.token.ok_or_else(|| BuildError::missing_field("token"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

@@ -104,9 +104,7 @@ impl ManagedTransferRequestBuilder {
     /// - [`to`](ManagedTransferRequestBuilder::to)
     pub fn build(self) -> Result<ManagedTransferRequest, BuildError> {
         Ok(ManagedTransferRequest {
-            amount: self
-                .amount
-                .ok_or_else(|| BuildError::missing_field("amount"))?,
+            amount: self.amount.ok_or_else(|| BuildError::missing_field("amount"))?,
             dry_run: self.dry_run,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             key_id: self.key_id,
@@ -118,3 +116,4 @@ impl ManagedTransferRequestBuilder {
         })
     }
 }
+

@@ -113,9 +113,7 @@ impl SocialCommunityBuilder {
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             join_policy: self.join_policy,
             member_count: self.member_count,
-            member_preview: self
-                .member_preview
-                .ok_or_else(|| BuildError::missing_field("member_preview"))?,
+            member_preview: self.member_preview.ok_or_else(|| BuildError::missing_field("member_preview"))?,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
         })
     }

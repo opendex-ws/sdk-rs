@@ -97,33 +97,15 @@ impl RingsSummaryResponseBuilder {
     /// - [`usdc_in_pool`](RingsSummaryResponseBuilder::usdc_in_pool)
     pub fn build(self) -> Result<RingsSummaryResponse, BuildError> {
         Ok(RingsSummaryResponse {
-            active_wallets: self
-                .active_wallets
-                .ok_or_else(|| BuildError::missing_field("active_wallets"))?,
-            bot_wallets: self
-                .bot_wallets
-                .ok_or_else(|| BuildError::missing_field("bot_wallets"))?,
-            funded: self
-                .funded
-                .ok_or_else(|| BuildError::missing_field("funded"))?,
-            pairs: self
-                .pairs
-                .ok_or_else(|| BuildError::missing_field("pairs"))?,
-            registered: self
-                .registered
-                .ok_or_else(|| BuildError::missing_field("registered"))?,
-            sent_privately: self
-                .sent_privately
-                .ok_or_else(|| BuildError::missing_field("sent_privately"))?,
-            sol_in_pool: self
-                .sol_in_pool
-                .ok_or_else(|| BuildError::missing_field("sol_in_pool"))?,
-            transactions: self
-                .transactions
-                .ok_or_else(|| BuildError::missing_field("transactions"))?,
-            usdc_in_pool: self
-                .usdc_in_pool
-                .ok_or_else(|| BuildError::missing_field("usdc_in_pool"))?,
+            active_wallets: self.active_wallets.ok_or_else(|| BuildError::missing_field("active_wallets"))?,
+            bot_wallets: self.bot_wallets.ok_or_else(|| BuildError::missing_field("bot_wallets"))?,
+            funded: self.funded.ok_or_else(|| BuildError::missing_field("funded"))?,
+            pairs: self.pairs.ok_or_else(|| BuildError::missing_field("pairs"))?,
+            registered: self.registered.ok_or_else(|| BuildError::missing_field("registered"))?,
+            sent_privately: self.sent_privately.ok_or_else(|| BuildError::missing_field("sent_privately"))?,
+            sol_in_pool: self.sol_in_pool.ok_or_else(|| BuildError::missing_field("sol_in_pool"))?,
+            transactions: self.transactions.ok_or_else(|| BuildError::missing_field("transactions"))?,
+            usdc_in_pool: self.usdc_in_pool.ok_or_else(|| BuildError::missing_field("usdc_in_pool"))?,
         })
     }
 }

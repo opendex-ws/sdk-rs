@@ -40,12 +40,8 @@ impl TgChatFilterBuilder {
     /// - [`filter_id`](TgChatFilterBuilder::filter_id)
     pub fn build(self) -> Result<TgChatFilter, BuildError> {
         Ok(TgChatFilter {
-            tg_chat_filter_config_fields: self
-                .tg_chat_filter_config_fields
-                .ok_or_else(|| BuildError::missing_field("tg_chat_filter_config_fields"))?,
-            filter_id: self
-                .filter_id
-                .ok_or_else(|| BuildError::missing_field("filter_id"))?,
+            tg_chat_filter_config_fields: self.tg_chat_filter_config_fields.ok_or_else(|| BuildError::missing_field("tg_chat_filter_config_fields"))?,
+            filter_id: self.filter_id.ok_or_else(|| BuildError::missing_field("filter_id"))?,
         })
     }
 }

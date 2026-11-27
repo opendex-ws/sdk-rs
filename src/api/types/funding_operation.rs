@@ -117,26 +117,14 @@ impl FundingOperationBuilder {
             error: self.error,
             expected_credit_atomic: self.expected_credit_atomic,
             next_retry_at: self.next_retry_at,
-            operation_id: self
-                .operation_id
-                .ok_or_else(|| BuildError::missing_field("operation_id"))?,
-            phase: self
-                .phase
-                .ok_or_else(|| BuildError::missing_field("phase"))?,
+            operation_id: self.operation_id.ok_or_else(|| BuildError::missing_field("operation_id"))?,
+            phase: self.phase.ok_or_else(|| BuildError::missing_field("phase"))?,
             source_amount_atomic: self.source_amount_atomic,
             source_transaction: self.source_transaction,
-            state: self
-                .state
-                .ok_or_else(|| BuildError::missing_field("state"))?,
-            updated_at: self
-                .updated_at
-                .ok_or_else(|| BuildError::missing_field("updated_at"))?,
-            venue: self
-                .venue
-                .ok_or_else(|| BuildError::missing_field("venue"))?,
-            version: self
-                .version
-                .ok_or_else(|| BuildError::missing_field("version"))?,
+            state: self.state.ok_or_else(|| BuildError::missing_field("state"))?,
+            updated_at: self.updated_at.ok_or_else(|| BuildError::missing_field("updated_at"))?,
+            venue: self.venue.ok_or_else(|| BuildError::missing_field("venue"))?,
+            version: self.version.ok_or_else(|| BuildError::missing_field("version"))?,
         })
     }
 }

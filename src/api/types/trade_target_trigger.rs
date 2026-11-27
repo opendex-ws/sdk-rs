@@ -4,36 +4,38 @@ pub use crate::prelude::*;
 #[serde(tag = "type")]
 #[non_exhaustive]
 pub enum TradeTargetTrigger {
-    #[serde(rename = "MULTIPLIER")]
-    #[non_exhaustive]
-    Multiplier { multiplier: Multiplier },
+        #[serde(rename = "MULTIPLIER")]
+        #[non_exhaustive]
+        Multiplier {
+            multiplier: Multiplier,
+        },
 
-    #[serde(rename = "PERCENT")]
-    #[non_exhaustive]
-    Percent {
-        #[serde(rename = "changePct")]
-        change_pct: ChangePercent,
-    },
+        #[serde(rename = "PERCENT")]
+        #[non_exhaustive]
+        Percent {
+            #[serde(rename = "changePct")]
+            change_pct: ChangePercent,
+        },
 
-    #[serde(rename = "PRICE")]
-    #[non_exhaustive]
-    Price {
-        #[serde(rename = "priceUsd")]
-        price_usd: PositiveDecimalNumber,
-    },
+        #[serde(rename = "PRICE")]
+        #[non_exhaustive]
+        Price {
+            #[serde(rename = "priceUsd")]
+            price_usd: PositiveDecimalNumber,
+        },
 
-    #[serde(rename = "MARKET_CAP_USD")]
-    #[non_exhaustive]
-    MarketCapUsd {
-        #[serde(rename = "marketCapUsd")]
-        market_cap_usd: PositiveDecimalNumber,
-    },
+        #[serde(rename = "MARKET_CAP_USD")]
+        #[non_exhaustive]
+        MarketCapUsd {
+            #[serde(rename = "marketCapUsd")]
+            market_cap_usd: PositiveDecimalNumber,
+        },
 
-    /// Catch-all variant for unrecognized discriminant values.
-    /// If the server sends a discriminant not recognized by the current SDK
-    /// version, the raw payload is captured here so callers can still inspect it.
-    #[serde(untagged)]
-    __Unknown(serde_json::Value),
+        /// Catch-all variant for unrecognized discriminant values.
+        /// If the server sends a discriminant not recognized by the current SDK
+        /// version, the raw payload is captured here so callers can still inspect it.
+        #[serde(untagged)]
+        __Unknown(serde_json::Value),
 }
 
 impl TradeTargetTrigger {

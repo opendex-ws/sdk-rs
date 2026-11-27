@@ -3,17 +3,17 @@ pub use crate::prelude::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(untagged)]
 pub enum WatchlistSourceIdentity {
-    WatchlistSourceIdentityZero(WatchlistSourceIdentityZero),
+        WatchlistSourceIdentityZero(WatchlistSourceIdentityZero),
 
-    WatchlistSourceIdentityOne(WatchlistSourceIdentityOne),
+        WatchlistSourceIdentityOne(WatchlistSourceIdentityOne),
 
-    WatchlistSourceIdentityTwo(WatchlistSourceIdentityTwo),
+        WatchlistSourceIdentityTwo(WatchlistSourceIdentityTwo),
 
-    WatchlistSourceIdentityThree(WatchlistSourceIdentityThree),
+        WatchlistSourceIdentityThree(WatchlistSourceIdentityThree),
 
-    WatchlistSourceIdentityFour(WatchlistSourceIdentityFour),
+        WatchlistSourceIdentityFour(WatchlistSourceIdentityFour),
 
-    WatchlistSourceIdentityFive(WatchlistSourceIdentityFive),
+        WatchlistSourceIdentityFive(WatchlistSourceIdentityFive),
 }
 
 impl WatchlistSourceIdentity {
@@ -41,124 +41,101 @@ impl WatchlistSourceIdentity {
         matches!(self, Self::WatchlistSourceIdentityFive(_))
     }
 
+
     pub fn as_watchlist_source_identity_zero(&self) -> Option<&WatchlistSourceIdentityZero> {
         match self {
-            Self::WatchlistSourceIdentityZero(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistSourceIdentityZero(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_watchlist_source_identity_zero(self) -> Option<WatchlistSourceIdentityZero> {
         match self {
-            Self::WatchlistSourceIdentityZero(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistSourceIdentityZero(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_watchlist_source_identity_one(&self) -> Option<&WatchlistSourceIdentityOne> {
         match self {
-            Self::WatchlistSourceIdentityOne(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistSourceIdentityOne(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_watchlist_source_identity_one(self) -> Option<WatchlistSourceIdentityOne> {
         match self {
-            Self::WatchlistSourceIdentityOne(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistSourceIdentityOne(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_watchlist_source_identity_two(&self) -> Option<&WatchlistSourceIdentityTwo> {
         match self {
-            Self::WatchlistSourceIdentityTwo(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistSourceIdentityTwo(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_watchlist_source_identity_two(self) -> Option<WatchlistSourceIdentityTwo> {
         match self {
-            Self::WatchlistSourceIdentityTwo(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistSourceIdentityTwo(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_watchlist_source_identity_three(&self) -> Option<&WatchlistSourceIdentityThree> {
         match self {
-            Self::WatchlistSourceIdentityThree(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistSourceIdentityThree(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_watchlist_source_identity_three(self) -> Option<WatchlistSourceIdentityThree> {
         match self {
-            Self::WatchlistSourceIdentityThree(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistSourceIdentityThree(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_watchlist_source_identity_four(&self) -> Option<&WatchlistSourceIdentityFour> {
         match self {
-            Self::WatchlistSourceIdentityFour(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistSourceIdentityFour(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_watchlist_source_identity_four(self) -> Option<WatchlistSourceIdentityFour> {
         match self {
-            Self::WatchlistSourceIdentityFour(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistSourceIdentityFour(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn as_watchlist_source_identity_five(&self) -> Option<&WatchlistSourceIdentityFive> {
         match self {
-            Self::WatchlistSourceIdentityFive(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistSourceIdentityFive(value) => Some(value),
+                    _ => None,
+                }
     }
 
     pub fn into_watchlist_source_identity_five(self) -> Option<WatchlistSourceIdentityFive> {
         match self {
-            Self::WatchlistSourceIdentityFive(value) => Some(value),
-            _ => None,
-        }
+                    Self::WatchlistSourceIdentityFive(value) => Some(value),
+                    _ => None,
+                }
     }
 }
 
 impl fmt::Display for WatchlistSourceIdentity {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::WatchlistSourceIdentityZero(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WatchlistSourceIdentityOne(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WatchlistSourceIdentityTwo(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WatchlistSourceIdentityThree(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WatchlistSourceIdentityFour(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
-            Self::WatchlistSourceIdentityFive(value) => write!(
-                f,
-                "{}",
-                serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
-            ),
+            Self::WatchlistSourceIdentityZero(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WatchlistSourceIdentityOne(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WatchlistSourceIdentityTwo(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WatchlistSourceIdentityThree(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WatchlistSourceIdentityFour(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
+            Self::WatchlistSourceIdentityFive(value) => write!(f, "{}", serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))),
         }
     }
 }

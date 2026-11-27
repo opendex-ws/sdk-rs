@@ -39,12 +39,9 @@ impl ContractCallRequestBuilder {
     /// - [`unsigned_transaction`](ContractCallRequestBuilder::unsigned_transaction)
     pub fn build(self) -> Result<ContractCallRequest, BuildError> {
         Ok(ContractCallRequest {
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            unsigned_transaction: self
-                .unsigned_transaction
-                .ok_or_else(|| BuildError::missing_field("unsigned_transaction"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            unsigned_transaction: self.unsigned_transaction.ok_or_else(|| BuildError::missing_field("unsigned_transaction"))?,
         })
     }
 }
+

@@ -4,7 +4,7 @@ pub use crate::prelude::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct WsBroadcastScannerTokensEvent {
     /// Complete scanner snapshot with the current token list and scanner feed statistics.
-    pub data: ScannerListResponse,
+    pub data: ScannerTokensSnapshot,
     /// Event name for this frame; always `SCANNER_TOKENS`.
     pub event: WsBroadcastScannerTokensEventEvent,
     /// Metadata for the scanner subscription. `endCursor` is required; when supplied, `view` identifies the scanner view and `windowId` identifies the subscription. Use `windowId` to distinguish concurrent subscriptions on the same topic.
@@ -22,14 +22,14 @@ impl WsBroadcastScannerTokensEvent {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct WsBroadcastScannerTokensEventBuilder {
-    data: Option<ScannerListResponse>,
+    data: Option<ScannerTokensSnapshot>,
     event: Option<WsBroadcastScannerTokensEventEvent>,
     meta: Option<ScannerWsMeta>,
     topic: Option<String>,
 }
 
 impl WsBroadcastScannerTokensEventBuilder {
-    pub fn data(mut self, value: ScannerListResponse) -> Self {
+    pub fn data(mut self, value: ScannerTokensSnapshot) -> Self {
         self.data = Some(value);
         self
     }
@@ -58,13 +58,9 @@ impl WsBroadcastScannerTokensEventBuilder {
     pub fn build(self) -> Result<WsBroadcastScannerTokensEvent, BuildError> {
         Ok(WsBroadcastScannerTokensEvent {
             data: self.data.ok_or_else(|| BuildError::missing_field("data"))?,
-            event: self
-                .event
-                .ok_or_else(|| BuildError::missing_field("event"))?,
+            event: self.event.ok_or_else(|| BuildError::missing_field("event"))?,
             meta: self.meta.ok_or_else(|| BuildError::missing_field("meta"))?,
-            topic: self
-                .topic
-                .ok_or_else(|| BuildError::missing_field("topic"))?,
+            topic: self.topic.ok_or_else(|| BuildError::missing_field("topic"))?,
         })
     }
 }

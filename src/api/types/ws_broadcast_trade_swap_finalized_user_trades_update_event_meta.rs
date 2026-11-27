@@ -57,10 +57,7 @@ impl WsBroadcastTradeSwapFinalizedUserTradesUpdateEventMetaBuilder {
         self
     }
 
-    pub fn trade_update(
-        mut self,
-        value: WsBroadcastTradeSwapFinalizedUserTradesUpdateEventMetaTradeUpdate,
-    ) -> Self {
+    pub fn trade_update(mut self, value: WsBroadcastTradeSwapFinalizedUserTradesUpdateEventMetaTradeUpdate) -> Self {
         self.trade_update = Some(value);
         self
     }
@@ -72,25 +69,13 @@ impl WsBroadcastTradeSwapFinalizedUserTradesUpdateEventMetaBuilder {
     /// - [`removed_trade_ids`](WsBroadcastTradeSwapFinalizedUserTradesUpdateEventMetaBuilder::removed_trade_ids)
     /// - [`trade_scope`](WsBroadcastTradeSwapFinalizedUserTradesUpdateEventMetaBuilder::trade_scope)
     /// - [`trade_update`](WsBroadcastTradeSwapFinalizedUserTradesUpdateEventMetaBuilder::trade_update)
-    pub fn build(
-        self,
-    ) -> Result<WsBroadcastTradeSwapFinalizedUserTradesUpdateEventMeta, BuildError> {
+    pub fn build(self) -> Result<WsBroadcastTradeSwapFinalizedUserTradesUpdateEventMeta, BuildError> {
         Ok(WsBroadcastTradeSwapFinalizedUserTradesUpdateEventMeta {
-            affected_trade_ids: self
-                .affected_trade_ids
-                .ok_or_else(|| BuildError::missing_field("affected_trade_ids"))?,
-            emitted_at: self
-                .emitted_at
-                .ok_or_else(|| BuildError::missing_field("emitted_at"))?,
-            removed_trade_ids: self
-                .removed_trade_ids
-                .ok_or_else(|| BuildError::missing_field("removed_trade_ids"))?,
-            trade_scope: self
-                .trade_scope
-                .ok_or_else(|| BuildError::missing_field("trade_scope"))?,
-            trade_update: self
-                .trade_update
-                .ok_or_else(|| BuildError::missing_field("trade_update"))?,
+            affected_trade_ids: self.affected_trade_ids.ok_or_else(|| BuildError::missing_field("affected_trade_ids"))?,
+            emitted_at: self.emitted_at.ok_or_else(|| BuildError::missing_field("emitted_at"))?,
+            removed_trade_ids: self.removed_trade_ids.ok_or_else(|| BuildError::missing_field("removed_trade_ids"))?,
+            trade_scope: self.trade_scope.ok_or_else(|| BuildError::missing_field("trade_scope"))?,
+            trade_update: self.trade_update.ok_or_else(|| BuildError::missing_field("trade_update"))?,
         })
     }
 }

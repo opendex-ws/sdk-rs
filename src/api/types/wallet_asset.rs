@@ -116,33 +116,15 @@ impl WalletAssetBuilder {
     /// - [`value_usd_str`](WalletAssetBuilder::value_usd_str)
     pub fn build(self) -> Result<WalletAsset, BuildError> {
         Ok(WalletAsset {
-            is_fiat: self
-                .is_fiat
-                .ok_or_else(|| BuildError::missing_field("is_fiat"))?,
-            is_native: self
-                .is_native
-                .ok_or_else(|| BuildError::missing_field("is_native"))?,
-            price_usd: self
-                .price_usd
-                .ok_or_else(|| BuildError::missing_field("price_usd"))?,
-            price_usd_str: self
-                .price_usd_str
-                .ok_or_else(|| BuildError::missing_field("price_usd_str"))?,
-            token: self
-                .token
-                .ok_or_else(|| BuildError::missing_field("token"))?,
-            tokens_balance: self
-                .tokens_balance
-                .ok_or_else(|| BuildError::missing_field("tokens_balance"))?,
-            tokens_balance_str: self
-                .tokens_balance_str
-                .ok_or_else(|| BuildError::missing_field("tokens_balance_str"))?,
-            value_usd: self
-                .value_usd
-                .ok_or_else(|| BuildError::missing_field("value_usd"))?,
-            value_usd_str: self
-                .value_usd_str
-                .ok_or_else(|| BuildError::missing_field("value_usd_str"))?,
+            is_fiat: self.is_fiat.ok_or_else(|| BuildError::missing_field("is_fiat"))?,
+            is_native: self.is_native.ok_or_else(|| BuildError::missing_field("is_native"))?,
+            price_usd: self.price_usd.ok_or_else(|| BuildError::missing_field("price_usd"))?,
+            price_usd_str: self.price_usd_str.ok_or_else(|| BuildError::missing_field("price_usd_str"))?,
+            token: self.token.ok_or_else(|| BuildError::missing_field("token"))?,
+            tokens_balance: self.tokens_balance.ok_or_else(|| BuildError::missing_field("tokens_balance"))?,
+            tokens_balance_str: self.tokens_balance_str.ok_or_else(|| BuildError::missing_field("tokens_balance_str"))?,
+            value_usd: self.value_usd.ok_or_else(|| BuildError::missing_field("value_usd"))?,
+            value_usd_str: self.value_usd_str.ok_or_else(|| BuildError::missing_field("value_usd_str"))?,
         })
     }
 }

@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 
 /// Subscribe params for the `wallets:thesis` and `wallets:thesis:personal`
 /// topics.
-///
+/// 
 /// Every field is optional and narrows the stream.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct ThesisFilterParams {

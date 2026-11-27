@@ -41,9 +41,7 @@ impl ReferralCodeResponseBuilder {
     pub fn build(self) -> Result<ReferralCodeResponse, BuildError> {
         Ok(ReferralCodeResponse {
             code: self.code.ok_or_else(|| BuildError::missing_field("code"))?,
-            is_username: self
-                .is_username
-                .ok_or_else(|| BuildError::missing_field("is_username"))?,
+            is_username: self.is_username.ok_or_else(|| BuildError::missing_field("is_username"))?,
         })
     }
 }

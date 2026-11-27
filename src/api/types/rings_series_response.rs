@@ -36,12 +36,8 @@ impl RingsSeriesResponseBuilder {
     /// - [`points`](RingsSeriesResponseBuilder::points)
     pub fn build(self) -> Result<RingsSeriesResponse, BuildError> {
         Ok(RingsSeriesResponse {
-            bucket: self
-                .bucket
-                .ok_or_else(|| BuildError::missing_field("bucket"))?,
-            points: self
-                .points
-                .ok_or_else(|| BuildError::missing_field("points"))?,
+            bucket: self.bucket.ok_or_else(|| BuildError::missing_field("bucket"))?,
+            points: self.points.ok_or_else(|| BuildError::missing_field("points"))?,
         })
     }
 }

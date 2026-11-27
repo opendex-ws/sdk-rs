@@ -37,9 +37,7 @@ impl ChartMarkerTwoBuilder {
     /// - [`kind`](ChartMarkerTwoBuilder::kind)
     pub fn build(self) -> Result<ChartMarkerTwo, BuildError> {
         Ok(ChartMarkerTwo {
-            chart_marker_user_swap_fields: self
-                .chart_marker_user_swap_fields
-                .ok_or_else(|| BuildError::missing_field("chart_marker_user_swap_fields"))?,
+            chart_marker_user_swap_fields: self.chart_marker_user_swap_fields.ok_or_else(|| BuildError::missing_field("chart_marker_user_swap_fields"))?,
             kind: self.kind.ok_or_else(|| BuildError::missing_field("kind"))?,
         })
     }

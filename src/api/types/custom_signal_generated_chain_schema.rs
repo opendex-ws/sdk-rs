@@ -37,12 +37,8 @@ impl CustomSignalGeneratedChainSchemaBuilder {
     /// - [`r#enum`](CustomSignalGeneratedChainSchemaBuilder::r#enum)
     pub fn build(self) -> Result<CustomSignalGeneratedChainSchema, BuildError> {
         Ok(CustomSignalGeneratedChainSchema {
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
-            r#enum: self
-                .r#enum
-                .ok_or_else(|| BuildError::missing_field("r#enum"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
+            r#enum: self.r#enum.ok_or_else(|| BuildError::missing_field("r#enum"))?,
         })
     }
 }

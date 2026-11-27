@@ -50,15 +50,9 @@ impl TokenSnapshotBuilder {
     /// - [`auto_slippage`](TokenSnapshotBuilder::auto_slippage)
     pub fn build(self) -> Result<TokenSnapshot, BuildError> {
         Ok(TokenSnapshot {
-            token_snapshot_base_fields: self
-                .token_snapshot_base_fields
-                .ok_or_else(|| BuildError::missing_field("token_snapshot_base_fields"))?,
-            token_market_ath_fields: self
-                .token_market_ath_fields
-                .ok_or_else(|| BuildError::missing_field("token_market_ath_fields"))?,
-            auto_slippage: self
-                .auto_slippage
-                .ok_or_else(|| BuildError::missing_field("auto_slippage"))?,
+            token_snapshot_base_fields: self.token_snapshot_base_fields.ok_or_else(|| BuildError::missing_field("token_snapshot_base_fields"))?,
+            token_market_ath_fields: self.token_market_ath_fields.ok_or_else(|| BuildError::missing_field("token_market_ath_fields"))?,
+            auto_slippage: self.auto_slippage.ok_or_else(|| BuildError::missing_field("auto_slippage"))?,
         })
     }
 }

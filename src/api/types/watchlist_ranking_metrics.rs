@@ -91,24 +91,12 @@ impl WatchlistRankingMetricsBuilder {
     /// - [`wins`](WatchlistRankingMetricsBuilder::wins)
     pub fn build(self) -> Result<WatchlistRankingMetrics, BuildError> {
         Ok(WatchlistRankingMetrics {
-            average_multiplier: self
-                .average_multiplier
-                .ok_or_else(|| BuildError::missing_field("average_multiplier"))?,
-            highest_multiplier: self
-                .highest_multiplier
-                .ok_or_else(|| BuildError::missing_field("highest_multiplier"))?,
-            losses: self
-                .losses
-                .ok_or_else(|| BuildError::missing_field("losses"))?,
-            performance_score: self
-                .performance_score
-                .ok_or_else(|| BuildError::missing_field("performance_score"))?,
-            total_calls: self
-                .total_calls
-                .ok_or_else(|| BuildError::missing_field("total_calls"))?,
-            win_rate_pct: self
-                .win_rate_pct
-                .ok_or_else(|| BuildError::missing_field("win_rate_pct"))?,
+            average_multiplier: self.average_multiplier.ok_or_else(|| BuildError::missing_field("average_multiplier"))?,
+            highest_multiplier: self.highest_multiplier.ok_or_else(|| BuildError::missing_field("highest_multiplier"))?,
+            losses: self.losses.ok_or_else(|| BuildError::missing_field("losses"))?,
+            performance_score: self.performance_score.ok_or_else(|| BuildError::missing_field("performance_score"))?,
+            total_calls: self.total_calls.ok_or_else(|| BuildError::missing_field("total_calls"))?,
+            win_rate_pct: self.win_rate_pct.ok_or_else(|| BuildError::missing_field("win_rate_pct"))?,
             wins: self.wins.ok_or_else(|| BuildError::missing_field("wins"))?,
         })
     }

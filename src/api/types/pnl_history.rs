@@ -97,31 +97,15 @@ impl PnlHistoryBuilder {
     /// - [`unattributed`](PnlHistoryBuilder::unattributed)
     pub fn build(self) -> Result<PnlHistory, BuildError> {
         Ok(PnlHistory {
-            bucket_seconds: self
-                .bucket_seconds
-                .ok_or_else(|| BuildError::missing_field("bucket_seconds"))?,
-            by_address: self
-                .by_address
-                .ok_or_else(|| BuildError::missing_field("by_address"))?,
-            by_chain: self
-                .by_chain
-                .ok_or_else(|| BuildError::missing_field("by_chain"))?,
-            by_dex_protocol: self
-                .by_dex_protocol
-                .ok_or_else(|| BuildError::missing_field("by_dex_protocol"))?,
-            by_launchpad: self
-                .by_launchpad
-                .ok_or_else(|| BuildError::missing_field("by_launchpad"))?,
+            bucket_seconds: self.bucket_seconds.ok_or_else(|| BuildError::missing_field("bucket_seconds"))?,
+            by_address: self.by_address.ok_or_else(|| BuildError::missing_field("by_address"))?,
+            by_chain: self.by_chain.ok_or_else(|| BuildError::missing_field("by_chain"))?,
+            by_dex_protocol: self.by_dex_protocol.ok_or_else(|| BuildError::missing_field("by_dex_protocol"))?,
+            by_launchpad: self.by_launchpad.ok_or_else(|| BuildError::missing_field("by_launchpad"))?,
             gaps: self.gaps.ok_or_else(|| BuildError::missing_field("gaps"))?,
-            timestamps: self
-                .timestamps
-                .ok_or_else(|| BuildError::missing_field("timestamps"))?,
-            totals: self
-                .totals
-                .ok_or_else(|| BuildError::missing_field("totals"))?,
-            unattributed: self
-                .unattributed
-                .ok_or_else(|| BuildError::missing_field("unattributed"))?,
+            timestamps: self.timestamps.ok_or_else(|| BuildError::missing_field("timestamps"))?,
+            totals: self.totals.ok_or_else(|| BuildError::missing_field("totals"))?,
+            unattributed: self.unattributed.ok_or_else(|| BuildError::missing_field("unattributed"))?,
         })
     }
 }

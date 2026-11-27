@@ -119,9 +119,7 @@ impl GetWalletsFeedQueryRequestBuilder {
     /// - [`chains`](GetWalletsFeedQueryRequestBuilder::chains)
     pub fn build(self) -> Result<GetWalletsFeedQueryRequest, BuildError> {
         Ok(GetWalletsFeedQueryRequest {
-            caller_ids: self
-                .caller_ids
-                .ok_or_else(|| BuildError::missing_field("caller_ids"))?,
+            caller_ids: self.caller_ids.ok_or_else(|| BuildError::missing_field("caller_ids"))?,
             cursor: self.cursor,
             min_price: self.min_price,
             max_price: self.max_price,
@@ -129,10 +127,9 @@ impl GetWalletsFeedQueryRequestBuilder {
             max_multiplier: self.max_multiplier,
             min_marketcap: self.min_marketcap,
             max_marketcap: self.max_marketcap,
-            chains: self
-                .chains
-                .ok_or_else(|| BuildError::missing_field("chains"))?,
+            chains: self.chains.ok_or_else(|| BuildError::missing_field("chains"))?,
             swap_type: self.swap_type,
         })
     }
 }
+

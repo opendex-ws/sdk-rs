@@ -148,12 +148,8 @@ impl SocialProfileBuilder {
             profile_banner_url: self.profile_banner_url,
             profile_image_url: self.profile_image_url,
             profile_location: self.profile_location,
-            screen_name: self
-                .screen_name
-                .ok_or_else(|| BuildError::missing_field("screen_name"))?,
-            user_id: self
-                .user_id
-                .ok_or_else(|| BuildError::missing_field("user_id"))?,
+            screen_name: self.screen_name.ok_or_else(|| BuildError::missing_field("screen_name"))?,
+            user_id: self.user_id.ok_or_else(|| BuildError::missing_field("user_id"))?,
             verified_type: self.verified_type,
         })
     }

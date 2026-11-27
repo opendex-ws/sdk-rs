@@ -30,9 +30,7 @@ impl ScannerItemsUpdateBuilder {
     /// - [`tokens`](ScannerItemsUpdateBuilder::tokens)
     pub fn build(self) -> Result<ScannerItemsUpdate, BuildError> {
         Ok(ScannerItemsUpdate {
-            tokens: self
-                .tokens
-                .ok_or_else(|| BuildError::missing_field("tokens"))?,
+            tokens: self.tokens.ok_or_else(|| BuildError::missing_field("tokens"))?,
         })
     }
 }

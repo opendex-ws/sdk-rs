@@ -30,9 +30,7 @@ impl AddTargetRequestBuilder {
     /// - [`target`](AddTargetRequestBuilder::target)
     pub fn build(self) -> Result<AddTargetRequest, BuildError> {
         Ok(AddTargetRequest {
-            target: self
-                .target
-                .ok_or_else(|| BuildError::missing_field("target"))?,
+            target: self.target.ok_or_else(|| BuildError::missing_field("target"))?,
         })
     }
 }

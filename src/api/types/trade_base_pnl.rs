@@ -57,12 +57,8 @@ impl TradeBasePnlBuilder {
     /// - [`usd`](TradeBasePnlBuilder::usd)
     pub fn build(self) -> Result<TradeBasePnl, BuildError> {
         Ok(TradeBasePnl {
-            multiplier: self
-                .multiplier
-                .ok_or_else(|| BuildError::missing_field("multiplier"))?,
-            native: self
-                .native
-                .ok_or_else(|| BuildError::missing_field("native"))?,
+            multiplier: self.multiplier.ok_or_else(|| BuildError::missing_field("multiplier"))?,
+            native: self.native.ok_or_else(|| BuildError::missing_field("native"))?,
             pct: self.pct.ok_or_else(|| BuildError::missing_field("pct"))?,
             usd: self.usd.ok_or_else(|| BuildError::missing_field("usd"))?,
         })

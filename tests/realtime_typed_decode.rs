@@ -61,8 +61,8 @@ fn decodes_scanner_tokens_window_events_from_frames() {
             assert_eq!(data.tokens.len(), 1);
             assert_eq!(data.tokens[0].chain, "SOL");
             assert_eq!(data.tokens[0].pair_address, "pair-1");
-            assert_eq!(data.cursor, "c1");
-            assert_eq!(data.next_cursor.as_deref(), Some("c2"));
+            // The snapshot contract no longer carries cursor fields; paging is
+            // tracked by rule state.
         }
         ScannerTokensWindowEvent::ScannerUpdate(_) => panic!("expected SCANNER_TOKENS"),
     }

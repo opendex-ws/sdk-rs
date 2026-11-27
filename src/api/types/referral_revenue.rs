@@ -61,18 +61,10 @@ impl ReferralRevenueBuilder {
     /// - [`volume_usd`](ReferralRevenueBuilder::volume_usd)
     pub fn build(self) -> Result<ReferralRevenue, BuildError> {
         Ok(ReferralRevenue {
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            revenue_usd: self
-                .revenue_usd
-                .ok_or_else(|| BuildError::missing_field("revenue_usd"))?,
-            username: self
-                .username
-                .ok_or_else(|| BuildError::missing_field("username"))?,
-            volume_usd: self
-                .volume_usd
-                .ok_or_else(|| BuildError::missing_field("volume_usd"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            revenue_usd: self.revenue_usd.ok_or_else(|| BuildError::missing_field("revenue_usd"))?,
+            username: self.username.ok_or_else(|| BuildError::missing_field("username"))?,
+            volume_usd: self.volume_usd.ok_or_else(|| BuildError::missing_field("volume_usd"))?,
         })
     }
 }

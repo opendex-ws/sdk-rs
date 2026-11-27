@@ -70,21 +70,11 @@ impl TokenAthResponseBuilder {
     /// - [`since_timestamp_str`](TokenAthResponseBuilder::since_timestamp_str)
     pub fn build(self) -> Result<TokenAthResponse, BuildError> {
         Ok(TokenAthResponse {
-            token_market_ath_fields: self
-                .token_market_ath_fields
-                .ok_or_else(|| BuildError::missing_field("token_market_ath_fields"))?,
-            ath_timestamp: self
-                .ath_timestamp
-                .ok_or_else(|| BuildError::missing_field("ath_timestamp"))?,
-            ath_timestamp_str: self
-                .ath_timestamp_str
-                .ok_or_else(|| BuildError::missing_field("ath_timestamp_str"))?,
-            since_timestamp: self
-                .since_timestamp
-                .ok_or_else(|| BuildError::missing_field("since_timestamp"))?,
-            since_timestamp_str: self
-                .since_timestamp_str
-                .ok_or_else(|| BuildError::missing_field("since_timestamp_str"))?,
+            token_market_ath_fields: self.token_market_ath_fields.ok_or_else(|| BuildError::missing_field("token_market_ath_fields"))?,
+            ath_timestamp: self.ath_timestamp.ok_or_else(|| BuildError::missing_field("ath_timestamp"))?,
+            ath_timestamp_str: self.ath_timestamp_str.ok_or_else(|| BuildError::missing_field("ath_timestamp_str"))?,
+            since_timestamp: self.since_timestamp.ok_or_else(|| BuildError::missing_field("since_timestamp"))?,
+            since_timestamp_str: self.since_timestamp_str.ok_or_else(|| BuildError::missing_field("since_timestamp_str"))?,
         })
     }
 }

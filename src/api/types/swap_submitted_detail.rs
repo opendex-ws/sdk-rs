@@ -61,12 +61,8 @@ impl SwapSubmittedDetailBuilder {
     pub fn build(self) -> Result<SwapSubmittedDetail, BuildError> {
         Ok(SwapSubmittedDetail {
             side: self.side.ok_or_else(|| BuildError::missing_field("side"))?,
-            submitted_at: self
-                .submitted_at
-                .ok_or_else(|| BuildError::missing_field("submitted_at"))?,
-            swap_id: self
-                .swap_id
-                .ok_or_else(|| BuildError::missing_field("swap_id"))?,
+            submitted_at: self.submitted_at.ok_or_else(|| BuildError::missing_field("submitted_at"))?,
+            swap_id: self.swap_id.ok_or_else(|| BuildError::missing_field("swap_id"))?,
             tx_hash: self.tx_hash,
         })
     }

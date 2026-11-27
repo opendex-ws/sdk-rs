@@ -258,72 +258,30 @@ impl TradeBaseBuilder {
     /// - [`updated_at_timestamp_str`](TradeBaseBuilder::updated_at_timestamp_str)
     pub fn build(self) -> Result<TradeBase, BuildError> {
         Ok(TradeBase {
-            automation: self
-                .automation
-                .ok_or_else(|| BuildError::missing_field("automation"))?,
-            avg_entry_mcap: self
-                .avg_entry_mcap
-                .ok_or_else(|| BuildError::missing_field("avg_entry_mcap"))?,
-            avg_entry_price: self
-                .avg_entry_price
-                .ok_or_else(|| BuildError::missing_field("avg_entry_price"))?,
+            automation: self.automation.ok_or_else(|| BuildError::missing_field("automation"))?,
+            avg_entry_mcap: self.avg_entry_mcap.ok_or_else(|| BuildError::missing_field("avg_entry_mcap"))?,
+            avg_entry_price: self.avg_entry_price.ok_or_else(|| BuildError::missing_field("avg_entry_price"))?,
             best_pair_address: self.best_pair_address,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            created_at_age_seconds: self
-                .created_at_age_seconds
-                .ok_or_else(|| BuildError::missing_field("created_at_age_seconds"))?,
-            created_at_timestamp: self
-                .created_at_timestamp
-                .ok_or_else(|| BuildError::missing_field("created_at_timestamp"))?,
-            created_at_timestamp_str: self
-                .created_at_timestamp_str
-                .ok_or_else(|| BuildError::missing_field("created_at_timestamp_str"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            created_at_age_seconds: self.created_at_age_seconds.ok_or_else(|| BuildError::missing_field("created_at_age_seconds"))?,
+            created_at_timestamp: self.created_at_timestamp.ok_or_else(|| BuildError::missing_field("created_at_timestamp"))?,
+            created_at_timestamp_str: self.created_at_timestamp_str.ok_or_else(|| BuildError::missing_field("created_at_timestamp_str"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
-            met_targets: self
-                .met_targets
-                .ok_or_else(|| BuildError::missing_field("met_targets"))?,
+            met_targets: self.met_targets.ok_or_else(|| BuildError::missing_field("met_targets"))?,
             pnl: self.pnl.ok_or_else(|| BuildError::missing_field("pnl"))?,
-            swaps: self
-                .swaps
-                .ok_or_else(|| BuildError::missing_field("swaps"))?,
-            token_address: self
-                .token_address
-                .ok_or_else(|| BuildError::missing_field("token_address"))?,
-            token_decimals: self
-                .token_decimals
-                .ok_or_else(|| BuildError::missing_field("token_decimals"))?,
-            token_name: self
-                .token_name
-                .ok_or_else(|| BuildError::missing_field("token_name"))?,
-            token_symbol: self
-                .token_symbol
-                .ok_or_else(|| BuildError::missing_field("token_symbol"))?,
-            tokens_remaining: self
-                .tokens_remaining
-                .ok_or_else(|| BuildError::missing_field("tokens_remaining"))?,
-            total_bought: self
-                .total_bought
-                .ok_or_else(|| BuildError::missing_field("total_bought"))?,
-            total_fees: self
-                .total_fees
-                .ok_or_else(|| BuildError::missing_field("total_fees"))?,
-            total_sold: self
-                .total_sold
-                .ok_or_else(|| BuildError::missing_field("total_sold"))?,
-            total_supply: self
-                .total_supply
-                .ok_or_else(|| BuildError::missing_field("total_supply"))?,
-            updated_at_age_seconds: self
-                .updated_at_age_seconds
-                .ok_or_else(|| BuildError::missing_field("updated_at_age_seconds"))?,
-            updated_at_timestamp: self
-                .updated_at_timestamp
-                .ok_or_else(|| BuildError::missing_field("updated_at_timestamp"))?,
-            updated_at_timestamp_str: self
-                .updated_at_timestamp_str
-                .ok_or_else(|| BuildError::missing_field("updated_at_timestamp_str"))?,
+            swaps: self.swaps.ok_or_else(|| BuildError::missing_field("swaps"))?,
+            token_address: self.token_address.ok_or_else(|| BuildError::missing_field("token_address"))?,
+            token_decimals: self.token_decimals.ok_or_else(|| BuildError::missing_field("token_decimals"))?,
+            token_name: self.token_name.ok_or_else(|| BuildError::missing_field("token_name"))?,
+            token_symbol: self.token_symbol.ok_or_else(|| BuildError::missing_field("token_symbol"))?,
+            tokens_remaining: self.tokens_remaining.ok_or_else(|| BuildError::missing_field("tokens_remaining"))?,
+            total_bought: self.total_bought.ok_or_else(|| BuildError::missing_field("total_bought"))?,
+            total_fees: self.total_fees.ok_or_else(|| BuildError::missing_field("total_fees"))?,
+            total_sold: self.total_sold.ok_or_else(|| BuildError::missing_field("total_sold"))?,
+            total_supply: self.total_supply.ok_or_else(|| BuildError::missing_field("total_supply"))?,
+            updated_at_age_seconds: self.updated_at_age_seconds.ok_or_else(|| BuildError::missing_field("updated_at_age_seconds"))?,
+            updated_at_timestamp: self.updated_at_timestamp.ok_or_else(|| BuildError::missing_field("updated_at_timestamp"))?,
+            updated_at_timestamp_str: self.updated_at_timestamp_str.ok_or_else(|| BuildError::missing_field("updated_at_timestamp_str"))?,
         })
     }
 }

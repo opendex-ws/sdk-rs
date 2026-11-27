@@ -1,5 +1,5 @@
-use std::collections::HashMap;
-use std::time::Duration;
+use std::collections::{HashMap};
+use std::time::{Duration};
 
 #[derive(Debug, Clone)]
 pub struct ClientConfig {
@@ -17,22 +17,22 @@ pub struct ClientConfig {
 }
 impl Default for ClientConfig {
     fn default() -> Self {
-        Self {
-            base_url: String::new(),
-            api_key: None,
-            token: None,
-            username: None,
-            password: None,
-            client_id: None,
-            client_secret: None,
-            timeout: Duration::from_secs(60),
-            max_retries: 3,
-            custom_headers: HashMap::from([
-                ("X-Fern-Language".to_string(), "Rust".to_string()),
-                ("X-Fern-SDK-Name".to_string(), "opendex".to_string()),
-                ("X-Fern-SDK-Version".to_string(), "0.1.0".to_string()),
-            ]),
-            user_agent: "Api Rust SDK".to_string(),
-        }
+    Self {
+        base_url: String::new(),
+        api_key: None,
+        token: None,
+        username: None,
+        password: None,
+        client_id: None,
+        client_secret: None,
+        timeout: Duration::from_secs(60),
+        max_retries: 3,
+        custom_headers: HashMap::from([
+            ("X-Fern-Language".to_string(), "Rust".to_string()),
+            ("X-Fern-SDK-Name".to_string(), "opendex".to_string()),
+            ("X-Fern-SDK-Version".to_string(), "0.1.0".to_string()),
+        ]),
+        user_agent: "Api Rust SDK".to_string()
     }
+}
 }

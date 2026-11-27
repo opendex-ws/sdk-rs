@@ -39,9 +39,7 @@ impl TraderTokenPnlDetailResponseBuilder {
     /// - [`item`](TraderTokenPnlDetailResponseBuilder::item)
     pub fn build(self) -> Result<TraderTokenPnlDetailResponse, BuildError> {
         Ok(TraderTokenPnlDetailResponse {
-            trader_token_pnl_snapshot_fields: self
-                .trader_token_pnl_snapshot_fields
-                .ok_or_else(|| BuildError::missing_field("trader_token_pnl_snapshot_fields"))?,
+            trader_token_pnl_snapshot_fields: self.trader_token_pnl_snapshot_fields.ok_or_else(|| BuildError::missing_field("trader_token_pnl_snapshot_fields"))?,
             item: self.item.ok_or_else(|| BuildError::missing_field("item"))?,
         })
     }

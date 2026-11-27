@@ -37,10 +37,9 @@ impl MarketplaceSubscribeRequestBuilder {
     /// - [`chain_configs`](MarketplaceSubscribeRequestBuilder::chain_configs)
     pub fn build(self) -> Result<MarketplaceSubscribeRequest, BuildError> {
         Ok(MarketplaceSubscribeRequest {
-            chain_configs: self
-                .chain_configs
-                .ok_or_else(|| BuildError::missing_field("chain_configs"))?,
+            chain_configs: self.chain_configs.ok_or_else(|| BuildError::missing_field("chain_configs"))?,
             limits: self.limits,
         })
     }
 }
+

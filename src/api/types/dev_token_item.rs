@@ -117,36 +117,16 @@ impl DevTokenItemBuilder {
     /// - [`token_symbol`](DevTokenItemBuilder::token_symbol)
     pub fn build(self) -> Result<DevTokenItem, BuildError> {
         Ok(DevTokenItem {
-            token_migration_summary_fields: self
-                .token_migration_summary_fields
-                .ok_or_else(|| BuildError::missing_field("token_migration_summary_fields"))?,
-            token_market_valuation_fields: self
-                .token_market_valuation_fields
-                .ok_or_else(|| BuildError::missing_field("token_market_valuation_fields"))?,
-            token_market_ath_fields: self
-                .token_market_ath_fields
-                .ok_or_else(|| BuildError::missing_field("token_market_ath_fields"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            created_at_age_seconds: self
-                .created_at_age_seconds
-                .ok_or_else(|| BuildError::missing_field("created_at_age_seconds"))?,
-            created_at_timestamp: self
-                .created_at_timestamp
-                .ok_or_else(|| BuildError::missing_field("created_at_timestamp"))?,
-            created_at_timestamp_str: self
-                .created_at_timestamp_str
-                .ok_or_else(|| BuildError::missing_field("created_at_timestamp_str"))?,
-            token_address: self
-                .token_address
-                .ok_or_else(|| BuildError::missing_field("token_address"))?,
-            token_name: self
-                .token_name
-                .ok_or_else(|| BuildError::missing_field("token_name"))?,
-            token_symbol: self
-                .token_symbol
-                .ok_or_else(|| BuildError::missing_field("token_symbol"))?,
+            token_migration_summary_fields: self.token_migration_summary_fields.ok_or_else(|| BuildError::missing_field("token_migration_summary_fields"))?,
+            token_market_valuation_fields: self.token_market_valuation_fields.ok_or_else(|| BuildError::missing_field("token_market_valuation_fields"))?,
+            token_market_ath_fields: self.token_market_ath_fields.ok_or_else(|| BuildError::missing_field("token_market_ath_fields"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            created_at_age_seconds: self.created_at_age_seconds.ok_or_else(|| BuildError::missing_field("created_at_age_seconds"))?,
+            created_at_timestamp: self.created_at_timestamp.ok_or_else(|| BuildError::missing_field("created_at_timestamp"))?,
+            created_at_timestamp_str: self.created_at_timestamp_str.ok_or_else(|| BuildError::missing_field("created_at_timestamp_str"))?,
+            token_address: self.token_address.ok_or_else(|| BuildError::missing_field("token_address"))?,
+            token_name: self.token_name.ok_or_else(|| BuildError::missing_field("token_name"))?,
+            token_symbol: self.token_symbol.ok_or_else(|| BuildError::missing_field("token_symbol"))?,
         })
     }
 }

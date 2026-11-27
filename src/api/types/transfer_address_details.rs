@@ -50,12 +50,8 @@ impl TransferAddressDetailsBuilder {
     /// - [`entity_type`](TransferAddressDetailsBuilder::entity_type)
     pub fn build(self) -> Result<TransferAddressDetails, BuildError> {
         Ok(TransferAddressDetails {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
-            entity_type: self
-                .entity_type
-                .ok_or_else(|| BuildError::missing_field("entity_type"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
+            entity_type: self.entity_type.ok_or_else(|| BuildError::missing_field("entity_type"))?,
             owner_address: self.owner_address,
         })
     }

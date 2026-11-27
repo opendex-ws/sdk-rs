@@ -161,9 +161,7 @@ impl TraderRankingLivecursorParamsBuilder {
         Ok(TraderRankingLivecursorParams {
             buy_count_max: self.buy_count_max,
             buy_count_min: self.buy_count_min,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
             end_cursor: self.end_cursor,
             latest_swap_age_minutes_max: self.latest_swap_age_minutes_max,
             latest_swap_age_minutes_min: self.latest_swap_age_minutes_min,
@@ -172,9 +170,7 @@ impl TraderRankingLivecursorParamsBuilder {
             sell_count_max: self.sell_count_max,
             sell_count_min: self.sell_count_min,
             sources: self.sources,
-            time_range: self
-                .time_range
-                .ok_or_else(|| BuildError::missing_field("time_range"))?,
+            time_range: self.time_range.ok_or_else(|| BuildError::missing_field("time_range"))?,
             win_rate_pct_max: self.win_rate_pct_max,
             win_rate_pct_min: self.win_rate_pct_min,
         })

@@ -60,9 +60,7 @@ impl SwapConfirmedDetailBuilder {
     pub fn build(self) -> Result<SwapConfirmedDetail, BuildError> {
         Ok(SwapConfirmedDetail {
             side: self.side.ok_or_else(|| BuildError::missing_field("side"))?,
-            swap_id: self
-                .swap_id
-                .ok_or_else(|| BuildError::missing_field("swap_id"))?,
+            swap_id: self.swap_id.ok_or_else(|| BuildError::missing_field("swap_id"))?,
             target: self.target,
             tx_hash: self.tx_hash,
         })

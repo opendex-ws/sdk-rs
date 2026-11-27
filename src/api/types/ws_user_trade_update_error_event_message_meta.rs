@@ -46,10 +46,7 @@ impl WsUserTradeUpdateErrorEventMessageMetaBuilder {
         self
     }
 
-    pub fn trade_update(
-        mut self,
-        value: WsUserTradeUpdateErrorEventMessageMetaTradeUpdate,
-    ) -> Self {
+    pub fn trade_update(mut self, value: WsUserTradeUpdateErrorEventMessageMetaTradeUpdate) -> Self {
         self.trade_update = Some(value);
         self
     }
@@ -62,18 +59,10 @@ impl WsUserTradeUpdateErrorEventMessageMetaBuilder {
     /// - [`trade_update`](WsUserTradeUpdateErrorEventMessageMetaBuilder::trade_update)
     pub fn build(self) -> Result<WsUserTradeUpdateErrorEventMessageMeta, BuildError> {
         Ok(WsUserTradeUpdateErrorEventMessageMeta {
-            affected_trade_ids: self
-                .affected_trade_ids
-                .ok_or_else(|| BuildError::missing_field("affected_trade_ids"))?,
-            emitted_at: self
-                .emitted_at
-                .ok_or_else(|| BuildError::missing_field("emitted_at"))?,
-            removed_trade_ids: self
-                .removed_trade_ids
-                .ok_or_else(|| BuildError::missing_field("removed_trade_ids"))?,
-            trade_update: self
-                .trade_update
-                .ok_or_else(|| BuildError::missing_field("trade_update"))?,
+            affected_trade_ids: self.affected_trade_ids.ok_or_else(|| BuildError::missing_field("affected_trade_ids"))?,
+            emitted_at: self.emitted_at.ok_or_else(|| BuildError::missing_field("emitted_at"))?,
+            removed_trade_ids: self.removed_trade_ids.ok_or_else(|| BuildError::missing_field("removed_trade_ids"))?,
+            trade_update: self.trade_update.ok_or_else(|| BuildError::missing_field("trade_update"))?,
         })
     }
 }

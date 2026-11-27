@@ -39,12 +39,8 @@ impl CursorPaginationWithLimitBuilder {
     /// - [`limit`](CursorPaginationWithLimitBuilder::limit)
     pub fn build(self) -> Result<CursorPaginationWithLimit, BuildError> {
         Ok(CursorPaginationWithLimit {
-            cursor_pagination_fields: self
-                .cursor_pagination_fields
-                .ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
-            limit: self
-                .limit
-                .ok_or_else(|| BuildError::missing_field("limit"))?,
+            cursor_pagination_fields: self.cursor_pagination_fields.ok_or_else(|| BuildError::missing_field("cursor_pagination_fields"))?,
+            limit: self.limit.ok_or_else(|| BuildError::missing_field("limit"))?,
         })
     }
 }

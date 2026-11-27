@@ -28,6 +28,9 @@ impl ProfilesReceiptsQueryRequestBuilder {
 
     /// Consumes the builder and constructs a [`ProfilesReceiptsQueryRequest`].
     pub fn build(self) -> Result<ProfilesReceiptsQueryRequest, BuildError> {
-        Ok(ProfilesReceiptsQueryRequest { chain: self.chain })
+        Ok(ProfilesReceiptsQueryRequest {
+            chain: self.chain,
+        })
     }
 }
+

@@ -38,12 +38,8 @@ impl CustomSignalCallSourceBuilder {
     /// - [`r#type`](CustomSignalCallSourceBuilder::r#type)
     pub fn build(self) -> Result<CustomSignalCallSource, BuildError> {
         Ok(CustomSignalCallSource {
-            integration_source_identity_fields: self
-                .integration_source_identity_fields
-                .ok_or_else(|| BuildError::missing_field("integration_source_identity_fields"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            integration_source_identity_fields: self.integration_source_identity_fields.ok_or_else(|| BuildError::missing_field("integration_source_identity_fields"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

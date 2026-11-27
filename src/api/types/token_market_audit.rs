@@ -214,59 +214,25 @@ impl TokenMarketAuditBuilder {
     /// - [`upgradeable`](TokenMarketAuditBuilder::upgradeable)
     pub fn build(self) -> Result<TokenMarketAudit, BuildError> {
         Ok(TokenMarketAudit {
-            contract_verified: self
-                .contract_verified
-                .ok_or_else(|| BuildError::missing_field("contract_verified"))?,
-            dex_screener_paid: self
-                .dex_screener_paid
-                .ok_or_else(|| BuildError::missing_field("dex_screener_paid"))?,
-            freezable: self
-                .freezable
-                .ok_or_else(|| BuildError::missing_field("freezable"))?,
-            honeypot: self
-                .honeypot
-                .ok_or_else(|| BuildError::missing_field("honeypot"))?,
+            contract_verified: self.contract_verified.ok_or_else(|| BuildError::missing_field("contract_verified"))?,
+            dex_screener_paid: self.dex_screener_paid.ok_or_else(|| BuildError::missing_field("dex_screener_paid"))?,
+            freezable: self.freezable.ok_or_else(|| BuildError::missing_field("freezable"))?,
+            honeypot: self.honeypot.ok_or_else(|| BuildError::missing_field("honeypot"))?,
             hook: self.hook.ok_or_else(|| BuildError::missing_field("hook"))?,
             hook_address: self.hook_address,
-            lp_burned: self
-                .lp_burned
-                .ok_or_else(|| BuildError::missing_field("lp_burned"))?,
-            lp_lock_safe: self
-                .lp_lock_safe
-                .ok_or_else(|| BuildError::missing_field("lp_lock_safe"))?,
-            lp_locked: self
-                .lp_locked
-                .ok_or_else(|| BuildError::missing_field("lp_locked"))?,
-            lp_locked_pct: self
-                .lp_locked_pct
-                .ok_or_else(|| BuildError::missing_field("lp_locked_pct"))?,
-            max_tx_pct: self
-                .max_tx_pct
-                .ok_or_else(|| BuildError::missing_field("max_tx_pct"))?,
-            max_wallet_pct: self
-                .max_wallet_pct
-                .ok_or_else(|| BuildError::missing_field("max_wallet_pct"))?,
-            mintable: self
-                .mintable
-                .ok_or_else(|| BuildError::missing_field("mintable"))?,
-            renounced: self
-                .renounced
-                .ok_or_else(|| BuildError::missing_field("renounced"))?,
-            supply_burnt_pct: self
-                .supply_burnt_pct
-                .ok_or_else(|| BuildError::missing_field("supply_burnt_pct"))?,
-            tax_buy: self
-                .tax_buy
-                .ok_or_else(|| BuildError::missing_field("tax_buy"))?,
-            tax_sell: self
-                .tax_sell
-                .ok_or_else(|| BuildError::missing_field("tax_sell"))?,
-            tax_transfer: self
-                .tax_transfer
-                .ok_or_else(|| BuildError::missing_field("tax_transfer"))?,
-            upgradeable: self
-                .upgradeable
-                .ok_or_else(|| BuildError::missing_field("upgradeable"))?,
+            lp_burned: self.lp_burned.ok_or_else(|| BuildError::missing_field("lp_burned"))?,
+            lp_lock_safe: self.lp_lock_safe.ok_or_else(|| BuildError::missing_field("lp_lock_safe"))?,
+            lp_locked: self.lp_locked.ok_or_else(|| BuildError::missing_field("lp_locked"))?,
+            lp_locked_pct: self.lp_locked_pct.ok_or_else(|| BuildError::missing_field("lp_locked_pct"))?,
+            max_tx_pct: self.max_tx_pct.ok_or_else(|| BuildError::missing_field("max_tx_pct"))?,
+            max_wallet_pct: self.max_wallet_pct.ok_or_else(|| BuildError::missing_field("max_wallet_pct"))?,
+            mintable: self.mintable.ok_or_else(|| BuildError::missing_field("mintable"))?,
+            renounced: self.renounced.ok_or_else(|| BuildError::missing_field("renounced"))?,
+            supply_burnt_pct: self.supply_burnt_pct.ok_or_else(|| BuildError::missing_field("supply_burnt_pct"))?,
+            tax_buy: self.tax_buy.ok_or_else(|| BuildError::missing_field("tax_buy"))?,
+            tax_sell: self.tax_sell.ok_or_else(|| BuildError::missing_field("tax_sell"))?,
+            tax_transfer: self.tax_transfer.ok_or_else(|| BuildError::missing_field("tax_transfer"))?,
+            upgradeable: self.upgradeable.ok_or_else(|| BuildError::missing_field("upgradeable"))?,
         })
     }
 }

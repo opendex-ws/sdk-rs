@@ -5877,6 +5877,8 @@ pub struct RingFeedRow {
     pub mint: Option<String>,
     #[serde(default)]
     pub receiver: Option<RingReceiver>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub relayer: Option<String>,
     #[serde(default)]
     pub slot: i64,
     #[serde(default)]
@@ -5896,6 +5898,8 @@ pub struct RingsFeedFilterParams {
     pub hide_bots: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub kind: Option<RingFeedKind>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_amount: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub min_amount: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -6730,21 +6734,6 @@ pub struct ScannerItemsUpdate {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct ScannerListResponse {
-    #[serde(default)]
-    pub stats: ScannerFeedStats,
-    #[serde(default)]
-    pub tokens: Vec<ScannerItem>,
-    #[serde(default)]
-    pub cursor: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub next_cursor: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub prev_cursor: Option<String>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
-#[serde(rename_all = "camelCase")]
 pub struct ScannerLookupSubscriptionParams {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub end_cursor: Option<String>,
@@ -6792,6 +6781,15 @@ pub struct ScannerPageRequest {
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct ScannerStatsSubscriptionParams {
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct ScannerTokensSnapshot {
+    #[serde(default)]
+    pub stats: ScannerFeedStats,
+    #[serde(default)]
+    pub tokens: Vec<ScannerItem>,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
@@ -11497,7 +11495,7 @@ pub type ReferralCommissionsSummaryData = CommissionSummaryResponse;
 pub type RewardsClaimedConfirmedData = RewardsClaimedConfirmed;
 pub type RingsFeedRowData = RingFeedRow;
 pub type ScannerOverviewData = MarketOverviewResponse;
-pub type ScannerTokensData = ScannerListResponse;
+pub type ScannerTokensData = ScannerTokensSnapshot;
 pub type ScannerUpdateData = ScannerItemsUpdate;
 pub type ThesisData = ThesisItem;
 pub type TokenCandleData = TokenCandleUpdate;
@@ -11677,7 +11675,7 @@ pub type AutoPageMemepoolParams = MemepoolPageRequest;
 #[serde(tag = "event", content = "data")]
 pub enum AutoPageMemepoolEvent {
     #[serde(rename = "SCANNER_TOKENS")]
-    ScannerTokens(ScannerListResponse),
+    ScannerTokens(ScannerTokensSnapshot),
     #[serde(rename = "SCANNER_UPDATE")]
     ScannerUpdate(ScannerItemsUpdate),
 }
@@ -11688,7 +11686,7 @@ pub type AutoPageScannerParams = ScannerPageRequest;
 #[serde(tag = "event", content = "data")]
 pub enum AutoPageScannerEvent {
     #[serde(rename = "SCANNER_TOKENS")]
-    ScannerTokens(ScannerListResponse),
+    ScannerTokens(ScannerTokensSnapshot),
     #[serde(rename = "SCANNER_UPDATE")]
     ScannerUpdate(ScannerItemsUpdate),
 }
@@ -11699,7 +11697,7 @@ pub type AutoPageSearchParams = SearchPageRequest;
 #[serde(tag = "event", content = "data")]
 pub enum AutoPageSearchEvent {
     #[serde(rename = "SCANNER_TOKENS")]
-    ScannerTokens(ScannerListResponse),
+    ScannerTokens(ScannerTokensSnapshot),
     #[serde(rename = "SCANNER_UPDATE")]
     ScannerUpdate(ScannerItemsUpdate),
 }
@@ -12371,7 +12369,7 @@ pub type ScannerTokensWindowParams = serde_json::Value;
 #[serde(tag = "event", content = "data")]
 pub enum ScannerTokensWindowEvent {
     #[serde(rename = "SCANNER_TOKENS")]
-    ScannerTokens(ScannerListResponse),
+    ScannerTokens(ScannerTokensSnapshot),
     #[serde(rename = "SCANNER_UPDATE")]
     ScannerUpdate(ScannerItemsUpdate),
 }

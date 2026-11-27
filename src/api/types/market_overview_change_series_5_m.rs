@@ -31,9 +31,7 @@ impl MarketOverviewChangeSeries5MBuilder {
     /// - [`change_percent`](MarketOverviewChangeSeries5MBuilder::change_percent)
     pub fn build(self) -> Result<MarketOverviewChangeSeries5M, BuildError> {
         Ok(MarketOverviewChangeSeries5M {
-            change_percent: self
-                .change_percent
-                .ok_or_else(|| BuildError::missing_field("change_percent"))?,
+            change_percent: self.change_percent.ok_or_else(|| BuildError::missing_field("change_percent"))?,
         })
     }
 }

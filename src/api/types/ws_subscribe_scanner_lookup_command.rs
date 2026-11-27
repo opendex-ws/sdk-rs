@@ -58,16 +58,10 @@ impl WsSubscribeScannerLookupCommandBuilder {
     /// - [`r#type`](WsSubscribeScannerLookupCommandBuilder::r#type)
     pub fn build(self) -> Result<WsSubscribeScannerLookupCommand, BuildError> {
         Ok(WsSubscribeScannerLookupCommand {
-            params: self
-                .params
-                .ok_or_else(|| BuildError::missing_field("params"))?,
+            params: self.params.ok_or_else(|| BuildError::missing_field("params"))?,
             request_id: self.request_id,
-            topic: self
-                .topic
-                .ok_or_else(|| BuildError::missing_field("topic"))?,
-            r#type: self
-                .r#type
-                .ok_or_else(|| BuildError::missing_field("r#type"))?,
+            topic: self.topic.ok_or_else(|| BuildError::missing_field("topic"))?,
+            r#type: self.r#type.ok_or_else(|| BuildError::missing_field("r#type"))?,
         })
     }
 }

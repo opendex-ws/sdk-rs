@@ -59,18 +59,10 @@ impl ConnectedWalletBuilder {
     /// - [`total_value_usd`](ConnectedWalletBuilder::total_value_usd)
     pub fn build(self) -> Result<ConnectedWallet, BuildError> {
         Ok(ConnectedWallet {
-            address: self
-                .address
-                .ok_or_else(|| BuildError::missing_field("address"))?,
-            assets: self
-                .assets
-                .ok_or_else(|| BuildError::missing_field("assets"))?,
-            chain: self
-                .chain
-                .ok_or_else(|| BuildError::missing_field("chain"))?,
-            total_value_usd: self
-                .total_value_usd
-                .ok_or_else(|| BuildError::missing_field("total_value_usd"))?,
+            address: self.address.ok_or_else(|| BuildError::missing_field("address"))?,
+            assets: self.assets.ok_or_else(|| BuildError::missing_field("assets"))?,
+            chain: self.chain.ok_or_else(|| BuildError::missing_field("chain"))?,
+            total_value_usd: self.total_value_usd.ok_or_else(|| BuildError::missing_field("total_value_usd"))?,
         })
     }
 }

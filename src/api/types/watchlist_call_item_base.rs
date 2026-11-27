@@ -31,9 +31,7 @@ impl WatchlistCallItemBaseBuilder {
     /// - [`call_details`](WatchlistCallItemBaseBuilder::call_details)
     pub fn build(self) -> Result<WatchlistCallItemBase, BuildError> {
         Ok(WatchlistCallItemBase {
-            call_details: self
-                .call_details
-                .ok_or_else(|| BuildError::missing_field("call_details"))?,
+            call_details: self.call_details.ok_or_else(|| BuildError::missing_field("call_details"))?,
         })
     }
 }

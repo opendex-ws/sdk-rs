@@ -40,12 +40,9 @@ impl MobileConnectClaimRequestBuilder {
     /// - [`pairing_secret`](MobileConnectClaimRequestBuilder::pairing_secret)
     pub fn build(self) -> Result<MobileConnectClaimRequest, BuildError> {
         Ok(MobileConnectClaimRequest {
-            pairing_id: self
-                .pairing_id
-                .ok_or_else(|| BuildError::missing_field("pairing_id"))?,
-            pairing_secret: self
-                .pairing_secret
-                .ok_or_else(|| BuildError::missing_field("pairing_secret"))?,
+            pairing_id: self.pairing_id.ok_or_else(|| BuildError::missing_field("pairing_id"))?,
+            pairing_secret: self.pairing_secret.ok_or_else(|| BuildError::missing_field("pairing_secret"))?,
         })
     }
 }
+

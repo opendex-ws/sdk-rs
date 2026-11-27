@@ -61,18 +61,10 @@ impl TraderTokenPnlSparklineBuilder {
     /// - [`starts_at_timestamp_str`](TraderTokenPnlSparklineBuilder::starts_at_timestamp_str)
     pub fn build(self) -> Result<TraderTokenPnlSparkline, BuildError> {
         Ok(TraderTokenPnlSparkline {
-            interval_seconds: self
-                .interval_seconds
-                .ok_or_else(|| BuildError::missing_field("interval_seconds"))?,
-            pnl_usd: self
-                .pnl_usd
-                .ok_or_else(|| BuildError::missing_field("pnl_usd"))?,
-            starts_at_timestamp: self
-                .starts_at_timestamp
-                .ok_or_else(|| BuildError::missing_field("starts_at_timestamp"))?,
-            starts_at_timestamp_str: self
-                .starts_at_timestamp_str
-                .ok_or_else(|| BuildError::missing_field("starts_at_timestamp_str"))?,
+            interval_seconds: self.interval_seconds.ok_or_else(|| BuildError::missing_field("interval_seconds"))?,
+            pnl_usd: self.pnl_usd.ok_or_else(|| BuildError::missing_field("pnl_usd"))?,
+            starts_at_timestamp: self.starts_at_timestamp.ok_or_else(|| BuildError::missing_field("starts_at_timestamp"))?,
+            starts_at_timestamp_str: self.starts_at_timestamp_str.ok_or_else(|| BuildError::missing_field("starts_at_timestamp_str"))?,
         })
     }
 }
