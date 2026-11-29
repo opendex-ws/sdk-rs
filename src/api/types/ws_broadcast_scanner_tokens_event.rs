@@ -4,7 +4,7 @@ pub use crate::prelude::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct WsBroadcastScannerTokensEvent {
     /// Complete scanner snapshot with the current token list and scanner feed statistics.
-    pub data: ScannerTokensSnapshot,
+    pub data: ScannerListResponse,
     /// Event name for this frame; always `SCANNER_TOKENS`.
     pub event: WsBroadcastScannerTokensEventEvent,
     /// Metadata for the scanner subscription. `endCursor` is required; when supplied, `view` identifies the scanner view and `windowId` identifies the subscription. Use `windowId` to distinguish concurrent subscriptions on the same topic.
@@ -22,14 +22,14 @@ impl WsBroadcastScannerTokensEvent {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct WsBroadcastScannerTokensEventBuilder {
-    data: Option<ScannerTokensSnapshot>,
+    data: Option<ScannerListResponse>,
     event: Option<WsBroadcastScannerTokensEventEvent>,
     meta: Option<ScannerWsMeta>,
     topic: Option<String>,
 }
 
 impl WsBroadcastScannerTokensEventBuilder {
-    pub fn data(mut self, value: ScannerTokensSnapshot) -> Self {
+    pub fn data(mut self, value: ScannerListResponse) -> Self {
         self.data = Some(value);
         self
     }

@@ -3,7 +3,7 @@ pub use crate::prelude::*;
 /// WebSocket message carrying `SCANNER_TOKENS` event data.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct WsScannerTokensEventMessage {
-    pub data: ScannerTokensSnapshot,
+    pub data: ScannerListResponse,
     /// Event type. Always `SCANNER_TOKENS`.
     pub event: WsScannerTokensEventMessageEvent,
     pub meta: ScannerWsMeta,
@@ -20,14 +20,14 @@ impl WsScannerTokensEventMessage {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct WsScannerTokensEventMessageBuilder {
-    data: Option<ScannerTokensSnapshot>,
+    data: Option<ScannerListResponse>,
     event: Option<WsScannerTokensEventMessageEvent>,
     meta: Option<ScannerWsMeta>,
     topic: Option<String>,
 }
 
 impl WsScannerTokensEventMessageBuilder {
-    pub fn data(mut self, value: ScannerTokensSnapshot) -> Self {
+    pub fn data(mut self, value: ScannerListResponse) -> Self {
         self.data = Some(value);
         self
     }

@@ -134,7 +134,7 @@ pub enum PageBotsTopicEvent {
 #[serde(tag = "event", content = "data")]
 pub enum PageMemepoolTopicEvent {
     #[serde(rename = "SCANNER_TOKENS")]
-    ScannerTokens(ScannerTokensSnapshot),
+    ScannerTokens(ScannerListResponse),
     #[serde(rename = "SCANNER_UPDATE")]
     ScannerUpdate(ScannerItemsUpdate),
 }
@@ -143,7 +143,7 @@ pub enum PageMemepoolTopicEvent {
 #[serde(tag = "event", content = "data")]
 pub enum PageScannerTopicEvent {
     #[serde(rename = "SCANNER_TOKENS")]
-    ScannerTokens(ScannerTokensSnapshot),
+    ScannerTokens(ScannerListResponse),
     #[serde(rename = "SCANNER_UPDATE")]
     ScannerUpdate(ScannerItemsUpdate),
 }
@@ -152,7 +152,7 @@ pub enum PageScannerTopicEvent {
 #[serde(tag = "event", content = "data")]
 pub enum PageSearchTopicEvent {
     #[serde(rename = "SCANNER_TOKENS")]
-    ScannerTokens(ScannerTokensSnapshot),
+    ScannerTokens(ScannerListResponse),
     #[serde(rename = "SCANNER_UPDATE")]
     ScannerUpdate(ScannerItemsUpdate),
 }
@@ -290,7 +290,7 @@ pub enum RingsFeedTopicEvent {
 #[serde(tag = "event", content = "data")]
 pub enum ScannerLookupTopicEvent {
     #[serde(rename = "SCANNER_TOKENS")]
-    ScannerTokens(ScannerTokensSnapshot),
+    ScannerTokens(ScannerListResponse),
     #[serde(rename = "SCANNER_UPDATE")]
     ScannerUpdate(ScannerItemsUpdate),
 }
@@ -306,7 +306,7 @@ pub enum ScannerStatsTopicEvent {
 #[serde(tag = "event", content = "data")]
 pub enum ScannerTokensTopicEvent {
     #[serde(rename = "SCANNER_TOKENS")]
-    ScannerTokens(ScannerTokensSnapshot),
+    ScannerTokens(ScannerListResponse),
     #[serde(rename = "SCANNER_UPDATE")]
     ScannerUpdate(ScannerItemsUpdate),
 }
@@ -315,7 +315,7 @@ pub enum ScannerTokensTopicEvent {
 #[serde(tag = "event", content = "data")]
 pub enum ScannerTrenchesTopicEvent {
     #[serde(rename = "SCANNER_TOKENS")]
-    ScannerTokens(ScannerTokensSnapshot),
+    ScannerTokens(ScannerListResponse),
     #[serde(rename = "SCANNER_UPDATE")]
     ScannerUpdate(ScannerItemsUpdate),
 }
