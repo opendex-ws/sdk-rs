@@ -10,6 +10,7 @@ homepage = "https://docs.opendex.ws/docs/sdk/rust"
 documentation = "https://docs.rs/opendex"
 keywords = ["opendex", "sdk", "api", "trading", "websocket"]
 categories = ["api-bindings", "asynchronous"]
+exclude = [".github"]
 
 [lib]
 doctest = false
