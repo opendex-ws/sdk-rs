@@ -1,12 +1,12 @@
 [package]
 name = "opendex"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
 description = "OpenDEX REST and realtime SDK"
 license = "MIT"
 readme = "README.md"
 repository = "https://github.com/opendex-ws/sdk-rust"
-homepage = "https://docs.opendex.ws/docs/sdk/rust"
+homepage = "https://portal.opendex.ws/docs/sdk/rust"
 documentation = "https://docs.rs/opendex"
 keywords = ["opendex", "sdk", "api", "trading", "websocket"]
 categories = ["api-bindings", "asynchronous"]
